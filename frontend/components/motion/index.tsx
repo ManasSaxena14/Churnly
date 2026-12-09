@@ -36,52 +36,6 @@ export function SmoothScroll() {
   return null;
 }
 
-/* ── Top scroll-progress bar ─────────────────────────────────────────── */
-export function ScrollProgress() {
-  const bar = useRef<HTMLDivElement>(null);
-  useGSAP(() => {
-    gsap.to(bar.current, {
-      scaleX: 1, ease: "none",
-      scrollTrigger: { start: 0, end: "max", scrub: 0.3 },
-    });
-  });
-  return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px]">
-      <div ref={bar} className="h-full origin-left scale-x-0 bg-brand " />
-    </div>
-  );
-}
-
-/* ── Cursor glow: a soft light that trails the pointer (fine pointers only) ─ */
-export function CursorGlow() {
-  const dot = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = dot.current;
-    if (!el || prefersReducedMotion() || !window.matchMedia("(pointer: fine)").matches) return;
-    const xTo = gsap.quickTo(el, "x", { duration: 0.6, ease: "power3.out" });
-    const yTo = gsap.quickTo(el, "y", { duration: 0.6, ease: "power3.out" });
-    const move = (e: PointerEvent) => {
-      xTo(e.clientX);
-      yTo(e.clientY);
-      el.style.opacity = "1";
-    };
-    const leave = () => { el.style.opacity = "0"; };
-    window.addEventListener("pointermove", move, { passive: true });
-    document.addEventListener("pointerleave", leave);
-    return () => {
-      window.removeEventListener("pointermove", move);
-      document.removeEventListener("pointerleave", leave);
-    };
-  }, []);
-  return (
-    <div
-      ref={dot}
-      aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[1] will-change-transform -ml-[220px] -mt-[220px] h-[440px] w-[440px] rounded-full bg-[radial-gradient(closest-side,rgba(134,184,171,0.10),rgba(45,212,191,0.05)_45%,transparent)] opacity-0 transition-opacity duration-500"
-    />
-  );
-}
-
 /* ── Reveal: fade/rise/blur children in, on mount or on scroll ────────── */
 export function Reveal({
   children, className, as: Tag = "div", stagger = 0.08, y = 22, delay = 0, onScroll = false, blur = false, selector,

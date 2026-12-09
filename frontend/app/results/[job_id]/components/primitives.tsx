@@ -11,7 +11,7 @@ import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 
 export type Tone = "amber" | "blue" | "purple" | "violet" | "teal" | "emerald" | "red" | "zinc";
 
-export const toneText: Record<Tone, string> = {
+const toneText: Record<Tone, string> = {
   amber: "text-amber-500",
   blue: "text-blue-500",
   purple: "text-purple-500",
