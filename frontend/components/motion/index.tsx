@@ -47,7 +47,7 @@ export function ScrollProgress() {
   });
   return (
     <div className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px]">
-      <div ref={bar} className="h-full origin-left scale-x-0 bg-gradient-to-r from-brand via-brand-2 to-brand-3 shadow-[0_0_12px_rgba(129,140,248,0.8)]" />
+      <div ref={bar} className="h-full origin-left scale-x-0 bg-brand " />
     </div>
   );
 }
@@ -77,7 +77,7 @@ export function CursorGlow() {
     <div
       ref={dot}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[1] will-change-transform -ml-[220px] -mt-[220px] h-[440px] w-[440px] rounded-full bg-[radial-gradient(closest-side,rgba(129,140,248,0.10),rgba(94,234,212,0.05)_45%,transparent)] opacity-0 transition-opacity duration-500"
+      className="pointer-events-none fixed left-0 top-0 z-[1] will-change-transform -ml-[220px] -mt-[220px] h-[440px] w-[440px] rounded-full bg-[radial-gradient(closest-side,rgba(134,184,171,0.10),rgba(45,212,191,0.05)_45%,transparent)] opacity-0 transition-opacity duration-500"
     />
   );
 }

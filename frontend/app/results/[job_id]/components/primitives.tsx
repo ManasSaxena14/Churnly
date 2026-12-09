@@ -168,7 +168,7 @@ export function Chip({
 const dotTone: Record<Tone, string> = {
   amber: "bg-amber-500 [--glow:rgba(245,158,11,0.5)]",
   blue: "bg-blue-500 [--glow:rgba(59,130,246,0.5)]",
-  purple: "bg-purple-500 [--glow:rgba(168,85,247,0.5)]",
+  purple: "bg-purple-500 [--glow:rgba(217,196,143,0.5)]",
   violet: "bg-violet-600 [--glow:rgba(124,58,237,0.55)]",
   teal: "bg-teal-500 [--glow:rgba(20,184,166,0.5)]",
   emerald: "bg-emerald-500 [--glow:rgba(16,185,129,0.5)]",

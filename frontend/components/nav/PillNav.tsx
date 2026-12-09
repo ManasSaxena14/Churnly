@@ -40,7 +40,7 @@ export function PillLinks({ items, active, className }: { items: NavItem[]; acti
           "relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13.5px] transition-colors duration-300",
           active === key ? "text-zinc-50" : "text-zinc-400 hover:text-zinc-100",
         );
-        const inner = (<>{Icon && <Icon className="h-3.5 w-3.5" />}{label}{active === key && <span className="absolute -bottom-[3px] left-1/2 h-[3px] w-3 -translate-x-1/2 rounded-full bg-gradient-to-r from-brand to-brand-3" />}</>);
+        const inner = (<>{Icon && <Icon className="h-3.5 w-3.5" />}{label}{active === key && <span className="absolute -bottom-[3px] left-1/2 h-[3px] w-3 -translate-x-1/2 rounded-full bg-brand" />}</>);
         return isAnchor(href) ? (
           <a key={key} data-key={key} href={href} onMouseEnter={() => setHover(key)} onFocus={() => setHover(key)} className={cls} aria-current={active === key ? "true" : undefined}>{inner}</a>
         ) : (
@@ -86,7 +86,7 @@ export function NavProgress() {
   });
   return (
     <span aria-hidden="true" className="pointer-events-none absolute inset-x-6 bottom-0 h-px overflow-hidden">
-      <span ref={bar} className="block h-full origin-left scale-x-0 bg-gradient-to-r from-brand via-brand-2 to-brand-3" />
+      <span ref={bar} className="block h-full origin-left scale-x-0 bg-brand" />
     </span>
   );
 }
@@ -120,7 +120,7 @@ export function MobileMenu({ items, footer }: { items: NavItem[]; footer?: React
       </button>
       {open && (
         <div ref={sheet} className="fixed inset-0 z-[90] flex flex-col bg-[#07080b] px-6 pb-10 pt-24 [clip-path:circle(150%_at_92%_4%)]">
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_80%_0%,rgba(129,140,248,0.14),transparent_70%)]" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_80%_0%,rgba(134,184,171,0.14),transparent_70%)]" />
           <nav className="relative flex flex-col gap-1">
             {items.map(({ key, label, href }, i) => (
               <a key={key} data-mm="link" href={href} onClick={() => setOpen(false)}

@@ -65,7 +65,7 @@ export function ProductPreview() {
   return (
     <section ref={root} id="product" className="relative mx-auto max-w-site px-4 py-28 sm:px-8">
       <div className="mx-auto max-w-3xl text-center">
-        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-brand">What you get</p>
+        <p className="font-mono text-[12px] text-brand">What you get</p>
         <SplitReveal className="mt-3 font-display text-[34px] font-semibold leading-[1.05] tracking-[-0.035em] text-zinc-50 sm:text-[48px]">
           From a spreadsheet to a <span data-keep className="inline-block font-serif font-normal italic text-brand-gradient">clear plan</span>.
         </SplitReveal>
@@ -76,7 +76,7 @@ export function ProductPreview() {
       </div>
 
       <div className="mt-16 [perspective:1600px]">
-        <div ref={frame} className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-[#0a0b0f] shadow-[0_60px_140px_-40px_rgba(129,140,248,0.35),0_0_0_1px_rgba(255,255,255,0.03)]">
+        <div ref={frame} className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-[#0a0b0f] shadow-[0_60px_140px_-40px_rgba(134,184,171,0.35),0_0_0_1px_rgba(255,255,255,0.03)]">
           {/* window chrome */}
           <div className="flex items-center gap-2 border-b border-white/6 bg-white/[0.02] px-4 py-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
@@ -102,8 +102,8 @@ export function ProductPreview() {
                     <stop offset="100%" stopColor="rgba(56,189,248,0)" />
                   </linearGradient>
                   <linearGradient id="pp-km-line" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#5eead4" />
-                    <stop offset="100%" stopColor="#818cf8" />
+                    <stop offset="0%" stopColor="#2dd4bf" />
+                    <stop offset="100%" stopColor="#86b8ab" />
                   </linearGradient>
                 </defs>
                 {[0.25, 0.5, 0.75].map((g) => <line key={g} x1="0" x2={W} y1={g * H} y2={g * H} stroke="rgba(255,255,255,0.05)" vectorEffect="non-scaling-stroke" />)}
@@ -114,7 +114,7 @@ export function ProductPreview() {
                 {[["At risk", "1,284"], ["Model accuracy", "74%"], ["Real patterns", "9 of 24"]].map(([k, v]) => (
                   <div key={k} data-pp="stat" className="rounded-lg bg-white/[0.03] px-2.5 py-2">
                     <div className="text-[9.5px] uppercase tracking-[0.1em] text-zinc-500">{k}</div>
-                    <div className="font-display text-[17px] font-semibold text-zinc-50">{v}</div>
+                    <div className="font-sans text-[17px] font-semibold text-zinc-50">{v}</div>
                   </div>
                 ))}
               </div>
@@ -132,7 +132,7 @@ export function ProductPreview() {
                         <span className={d.ns ? "text-zinc-600" : "text-zinc-400"}>{d.ns ? "not significant" : `${d.hr}× risk`}</span>
                       </div>
                       <div className="mt-1 h-1.5 rounded-full bg-white/[0.04]">
-                        <div data-pp="bar" className={`h-full rounded-full ${d.ns ? "bg-zinc-700" : "bg-gradient-to-r from-brand-2 to-brand-3"}`} style={{ width: `${d.w * 100}%` }} />
+                        <div data-pp="bar" className={`h-full rounded-full ${d.ns ? "bg-zinc-700" : "bg-brand-2"}`} style={{ width: `${d.w * 100}%` }} />
                       </div>
                     </div>
                   ))}
@@ -156,7 +156,7 @@ export function ProductPreview() {
             <div className="grid grid-cols-3 gap-3 md:col-span-2">
               {PLAN.map((p) => (
                 <div key={p.d} data-pp="plan" className="rounded-xl border border-white/6 bg-gradient-to-b from-emerald-400/[0.05] to-transparent p-3.5">
-                  <div className="font-display text-[20px] font-semibold text-emerald-300">{p.d}<span className="ml-1 text-[11px] font-normal text-zinc-500">days</span></div>
+                  <div className="font-sans text-[20px] font-semibold text-emerald-300">{p.d}<span className="ml-1 text-[11px] font-normal text-zinc-500">days</span></div>
                   <ul className="mt-2 space-y-1.5 text-[11.5px] text-zinc-300">
                     {p.items.map((it) => <li key={it} className="flex gap-1.5"><span className="text-emerald-400">›</span>{it}</li>)}
                   </ul>

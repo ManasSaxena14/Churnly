@@ -99,7 +99,7 @@ export function LineChart({
 }
 
 /* ── Sparkline ────────────────────────────────────────────────────── */
-export function Sparkline({ values, color = "#5eead4", className }: { values: number[]; color?: string; className?: string }) {
+export function Sparkline({ values, color = "#2dd4bf", className }: { values: number[]; color?: string; className?: string }) {
   const W = 120, H = 32;
   if (values.length < 2) return <div className={cn("h-8 w-[120px]", className)} />;
   const min = Math.min(...values), max = Math.max(...values);

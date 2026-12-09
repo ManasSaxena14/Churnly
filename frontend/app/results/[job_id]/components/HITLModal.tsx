@@ -28,7 +28,7 @@ export function HITLModal({
 
   return (
     <div ref={root} data-lenis-prevent className="fixed inset-0 z-[60] grid place-items-center bg-[rgba(5,5,7,0.55)] p-4 backdrop-blur-[14px] backdrop-saturate-120 sm:p-10">
-      <div data-hitl="card" className="w-full max-w-[720px] overflow-hidden rounded-2xl border border-white/12 bg-[#0d0d10] shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(129,140,248,0.2),0_0_80px_-20px_rgba(129,140,248,0.4)]">
+      <div data-hitl="card" className="w-full max-w-[720px] overflow-hidden rounded-2xl border border-white/12 bg-[#0d0d10] shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(134,184,171,0.2),0_0_80px_-20px_rgba(134,184,171,0.4)]">
         <div className="h-[3px] animate-rail-slide bg-[linear-gradient(90deg,transparent,#7c3aed,#7c3aed,transparent)] bg-[length:200%_100%]" />
         <div className="border-b border-white/6 px-8 pb-[18px] pt-7">
           <div className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-violet-600">

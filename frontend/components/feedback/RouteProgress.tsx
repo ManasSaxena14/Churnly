@@ -58,7 +58,7 @@ export function RouteProgress() {
 
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[110] h-[2.5px]">
-      <div ref={bar} className="h-full origin-left bg-gradient-to-r from-brand via-brand-2 to-brand-3 opacity-0 shadow-[0_0_14px_rgba(129,140,248,0.9)]" style={{ transform: "scaleX(0)" }}>
+      <div ref={bar} className="h-full origin-left bg-brand opacity-0 " style={{ transform: "scaleX(0)" }}>
         <span className="absolute right-0 top-1/2 h-3 w-16 -translate-y-1/2 rounded-full bg-brand-3/60 blur-[6px]" />
       </div>
     </div>

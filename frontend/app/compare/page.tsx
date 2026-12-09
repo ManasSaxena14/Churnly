@@ -37,7 +37,7 @@ function Picker() {
         </label>
       ))}
       <button type="button" disabled={!a || !b || a === b} onClick={() => router.push(`/compare?a=${a}&b=${b}`)}
-        className="inline-flex h-10 items-center gap-2 rounded-full bg-gradient-to-r from-brand via-brand-2 to-brand-3 px-5 text-[13px] font-semibold text-ink disabled:opacity-40">
+        className="inline-flex h-10 items-center gap-2 rounded-full bg-brand px-5 text-[13px] font-semibold text-ink disabled:opacity-40">
         <GitCompareArrows className="h-4 w-4" /> Compare
       </button>
     </div>
@@ -119,8 +119,8 @@ function Report() {
         <div data-cmp className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
           <div className="mb-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sky-300">Customers staying over time</div>
           <LineChart xLabel="tenure" series={[
-            { name: "A", color: "#5eead4", points: data.km.a.map((p) => ({ x: p.t, y: p.s })), area: true },
-            { name: "B", color: "#e879f9", points: data.km.b.map((p) => ({ x: p.t, y: p.s })) },
+            { name: "A", color: "#2dd4bf", points: data.km.a.map((p) => ({ x: p.t, y: p.s })), area: true },
+            { name: "B", color: "#d9c48f", points: data.km.b.map((p) => ({ x: p.t, y: p.s })) },
           ]} />
         </div>
         <div data-cmp className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
@@ -157,9 +157,9 @@ function Report() {
 export default function ComparePage() {
   return (
     <AppShell>
-      <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand">Compare analyses</p>
-      <SplitReveal as="h1" className="mt-2 font-display text-[34px] font-semibold tracking-[-0.035em] sm:text-[44px]">
-        What changed <span data-keep className="inline-block text-zinc-500">between runs?</span>
+      <p className="font-mono text-[12px] text-brand">Compare analyses</p>
+      <SplitReveal as="h1" className="mt-2 font-display text-[48px] leading-[1.02] sm:text-[72px]">
+        What changed <em data-keep className="inline-block text-brand">between runs?</em>
       </SplitReveal>
       <p className="mb-8 mt-2 max-w-2xl text-[14.5px] leading-[1.7] text-zinc-400">
         We compare every customer group between the two datasets and filter out changes that could be chance — so you only see what really moved.

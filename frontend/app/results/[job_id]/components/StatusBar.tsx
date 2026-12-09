@@ -20,7 +20,7 @@ export function StatusBar({
       <div className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-px overflow-hidden">
         <div
           className={cn(
-            "h-full bg-gradient-to-r from-brand via-brand-2 to-brand-3 shadow-[0_0_10px_rgba(129,140,248,0.9)] transition-[width] duration-1000 ease-out",
+            "h-full bg-brand  transition-[width] duration-1000 ease-out",
             !complete && "animate-pulse",
           )}
           style={{ width: `${(Math.min(completedCount, 6) / 6) * 100}%` }}

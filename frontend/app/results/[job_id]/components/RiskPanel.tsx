@@ -94,7 +94,7 @@ export function RiskPanel({ jobId }: { jobId: string }) {
       <div className="grid gap-3 lg:grid-cols-[auto_1fr_1fr]">
         <div className="flex items-center gap-5 rounded-2xl border border-white/8 bg-white/[0.02] p-5">
           <Ring parts={(["high", "medium", "low"] as const).map((t) => ({ label: t, value: s.tiers[t], color: TIER[t].color }))}
-            center={<div><div className="font-display text-[22px] font-semibold tnum"><CountUp value={s.active_customers.toLocaleString()} /></div><div className="text-[10px] uppercase tracking-[0.12em] text-zinc-500">customers</div></div>} />
+            center={<div><div className="font-sans text-[22px] font-semibold tnum"><CountUp value={s.active_customers.toLocaleString()} /></div><div className="text-[10px] uppercase tracking-[0.12em] text-zinc-500">customers</div></div>} />
           <div className="flex flex-col gap-2 text-[12.5px]">
             {(["high", "medium", "low"] as const).map((t) => (
               <button key={t} type="button" onClick={() => setTier(tier === t ? "" : t)}

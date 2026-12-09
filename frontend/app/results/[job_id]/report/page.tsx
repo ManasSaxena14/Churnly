@@ -64,7 +64,7 @@ async function loadReport(jobId: string): Promise<ReportData | null> {
 const pct = (n?: number | null, d = 0) => (n == null ? "—" : `${(n * 100).toFixed(d)}%`);
 
 function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-3 mt-10 break-after-avoid border-b border-zinc-200 pb-2 font-display text-[19px] font-semibold tracking-[-0.02em] text-zinc-900">{children}</h2>;
+  return <h2 className="mb-3 mt-10 break-after-avoid border-b border-zinc-200 pb-2 font-sans text-[19px] font-semibold tracking-[-0.02em] text-zinc-900">{children}</h2>;
 }
 
 function Table({ head, rows }: { head: string[]; rows: (React.ReactNode)[][] }) {
@@ -90,7 +90,7 @@ function Problem({ p }: { p: ProblemSolution }) {
   const s = ch?.stat;
   return (
     <section className="mb-8 break-inside-avoid-page">
-      <h3 className="font-display text-[16px] font-semibold text-zinc-900">
+      <h3 className="font-sans text-[16px] font-semibold text-zinc-900">
         <span className="mr-2 text-teal-700">{p.priority}.</span>{p.problem.title}
       </h3>
       <p className="mt-1.5 text-[12.5px] leading-[1.6] text-zinc-700">{p.problem.description}</p>

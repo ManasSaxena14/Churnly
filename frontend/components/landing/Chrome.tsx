@@ -239,7 +239,7 @@ export function SiteFooter() {
         <div data-ft="letter" className="mx-auto w-full max-w-[1180px]">
           <div
             data-ft="fill"
-            className="aspect-[1002/298] w-full bg-[linear-gradient(100deg,#5eead4_0%,#818cf8_30%,#e879f9_50%,rgba(255,255,255,0.06)_60%,rgba(255,255,255,0.06)_100%)] bg-[length:250%_100%] [mask-image:url(/brand/churnly-wordmark.svg)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] [-webkit-mask-image:url(/brand/churnly-wordmark.svg)] [-webkit-mask-position:center] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:contain]"
+            className="aspect-[1002/298] w-full bg-[linear-gradient(100deg,#2dd4bf_0%,#86b8ab_30%,#d9c48f_50%,rgba(255,255,255,0.06)_60%,rgba(255,255,255,0.06)_100%)] bg-[length:250%_100%] [mask-image:url(/brand/churnly-wordmark.svg)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] [-webkit-mask-image:url(/brand/churnly-wordmark.svg)] [-webkit-mask-position:center] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:contain]"
           />
         </div>
       </div>

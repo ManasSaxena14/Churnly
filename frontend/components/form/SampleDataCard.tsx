@@ -39,7 +39,7 @@ export function SampleDataCard({ onUse }: { onUse: (file: File) => void }) {
   return (
     <div className="mt-4 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.035] to-transparent">
       <div className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5">
-        <div className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand/20 via-brand-2/15 to-brand-3/20 ring-1 ring-inset ring-white/10">
+        <div className="grid h-11 w-11 flex-shrink-0 place-items-center rounded-xl bg-brand/12 ring-1 ring-inset ring-white/10">
           <Database className="h-5 w-5 text-brand" />
         </div>
         <div className="min-w-0 flex-1">

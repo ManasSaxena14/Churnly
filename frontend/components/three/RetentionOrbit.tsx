@@ -172,7 +172,7 @@ export function RetentionOrbit({
       uTime: { value: 0 },
       uRetain: { value: 0 },
       uPixelRatio: { value: pixelRatio },
-      uColorA: { value: new THREE.Color("#5eead4") },
+      uColorA: { value: new THREE.Color("#2dd4bf") },
       uColorB: { value: new THREE.Color("#a78bfa") },
       uColorC: { value: new THREE.Color("#fb923c") },
     };
@@ -207,7 +207,7 @@ export function RetentionOrbit({
     const glowGeo = new THREE.SphereGeometry(0.7, 64, 64);
     const glowMat = new THREE.ShaderMaterial({
       vertexShader: GLOW_VERT, fragmentShader: GLOW_FRAG,
-      uniforms: { uColor: { value: new THREE.Color("#5eead4") }, uIntensity: { value: 1.4 } },
+      uniforms: { uColor: { value: new THREE.Color("#2dd4bf") }, uIntensity: { value: 1.4 } },
       transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
     });
     const glowInner = new THREE.Mesh(glowGeo, glowMat);
@@ -219,8 +219,8 @@ export function RetentionOrbit({
     const hctx = haloCanvas.getContext("2d")!;
     const grad = hctx.createRadialGradient(128, 128, 0, 128, 128, 128);
     grad.addColorStop(0, "rgba(167,139,250,0.55)");
-    grad.addColorStop(0.25, "rgba(94,234,212,0.22)");
-    grad.addColorStop(0.6, "rgba(94,234,212,0.05)");
+    grad.addColorStop(0.25, "rgba(45,212,191,0.22)");
+    grad.addColorStop(0.6, "rgba(45,212,191,0.05)");
     grad.addColorStop(1, "rgba(0,0,0,0)");
     hctx.fillStyle = grad;
     hctx.fillRect(0, 0, 256, 256);
@@ -321,7 +321,7 @@ export function RetentionOrbit({
       ref={mountRef}
       aria-hidden="true"
       className={
-        "pointer-events-none data-[fallback=true]:bg-[radial-gradient(ellipse_at_center,rgba(94,234,212,0.12),transparent_60%)] " +
+        "pointer-events-none data-[fallback=true]:bg-[radial-gradient(ellipse_at_center,rgba(45,212,191,0.12),transparent_60%)] " +
         (className ?? "")
       }
     />

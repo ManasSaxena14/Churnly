@@ -62,7 +62,7 @@ export default function RootLayout({
           position="bottom-center"
           toastOptions={{
             style: { background: "#0f1115", color: "#f4f4f5", border: "1px solid rgba(255,255,255,0.08)", fontSize: 13 },
-            success: { iconTheme: { primary: "#5eead4", secondary: "#0f1115" } },
+            success: { iconTheme: { primary: "#2dd4bf", secondary: "#0f1115" } },
             error: { iconTheme: { primary: "#f87171", secondary: "#0f1115" } },
           }}
         />

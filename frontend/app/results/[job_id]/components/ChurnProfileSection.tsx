@@ -198,7 +198,7 @@ export function ChurnProfileSection({ data, ctx, visible }: { data: ChurnProfile
                   key={i}
                   className={cn(
                     "flex min-w-0 flex-1 items-center justify-between gap-3.5 rounded-[10px] border border-white/6 bg-white/[0.02] px-4 py-3",
-                    isFocus && "border-purple-500/50 shadow-[inset_0_0_0_1px_rgba(168,85,247,0.15)]",
+                    isFocus && "border-purple-500/50 shadow-[inset_0_0_0_1px_rgba(217,196,143,0.15)]",
                   )}
                 >
                   <div className="flex min-w-0 flex-col gap-[3px]">

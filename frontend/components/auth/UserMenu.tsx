@@ -52,7 +52,7 @@ export function UserMenu({ className, compactAuthLinks }: { className?: string; 
   return (
     <div ref={root} className={cn("relative", className)}>
       <button type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label="Account menu"
-        className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-brand via-brand-2 to-brand-3 p-[1.5px] transition-transform hover:scale-105">
+        className="grid h-9 w-9 place-items-center rounded-full bg-brand p-[1.5px] transition-transform hover:scale-105">
         <span className="grid h-full w-full place-items-center rounded-full bg-[#0d0f14] text-[12px] font-semibold text-zinc-50">{initials(user.name)}</span>
       </button>
       {open && (

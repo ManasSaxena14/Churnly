@@ -14,7 +14,7 @@ const PARTICLES = 10;
 function TaskToast({ c, onDone }: { c: Celebration; onDone: (id: number) => void }) {
   const root = useRef<HTMLDivElement>(null);
   const [leaving, setLeaving] = useState(false);
-  const color = c.tone === "success" ? "#5eead4" : "#818cf8";
+  const color = c.tone === "success" ? "#2dd4bf" : "#86b8ab";
 
   useGSAP(
     () => {
@@ -45,11 +45,11 @@ function TaskToast({ c, onDone }: { c: Celebration; onDone: (id: number) => void
 
   return (
     <div ref={root} role="status"
-      className="pointer-events-auto relative w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f14]/97 p-3.5 pr-10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8),0_0_0_1px_rgba(94,234,212,0.06)]">
+      className="pointer-events-auto relative w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f14]/97 p-3.5 pr-10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8),0_0_0_1px_rgba(45,212,191,0.06)]">
       <div className="flex items-start gap-3">
         <div className="relative grid h-9 w-9 flex-shrink-0 place-items-center">
           {Array.from({ length: PARTICLES }).map((_, i) => (
-            <span key={i} data-tt="p" className="absolute h-1.5 w-1.5 rounded-full opacity-0" style={{ background: i % 2 ? color : "#e879f9" }} />
+            <span key={i} data-tt="p" className="absolute h-1.5 w-1.5 rounded-full opacity-0" style={{ background: i % 2 ? color : "#d9c48f" }} />
           ))}
           <span data-tt="ring" className="grid h-9 w-9 place-items-center rounded-full" style={{ background: `${color}22`, boxShadow: `0 0 0 1px ${color}55` }}>
             <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke={color} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
@@ -67,7 +67,7 @@ function TaskToast({ c, onDone }: { c: Celebration; onDone: (id: number) => void
         <X className="h-3.5 w-3.5" />
       </button>
       <span className="absolute inset-x-0 bottom-0 h-[2px] bg-white/[0.04]">
-        <span className={cn("task-countdown block h-full origin-left", c.tone === "success" ? "bg-gradient-to-r from-brand to-brand-2" : "bg-gradient-to-r from-brand-2 to-brand-3")}
+        <span className={cn("task-countdown block h-full origin-left", c.tone === "success" ? "bg-brand" : "bg-brand-2")}
           style={{ animationDuration: `${c.durationMs}ms` }} />
       </span>
     </div>

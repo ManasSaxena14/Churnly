@@ -125,7 +125,7 @@ export function WhatIfPanel({ jobId }: { jobId: string }) {
                       </select>
                     </div>
                     <label className="flex items-center gap-3 text-[12px] text-zinc-400">
-                      <input type="range" min={0.05} max={1} step={0.05} value={l.share} onChange={(e) => update(i, { share: Number(e.target.value) } as Partial<Lever>)} className="flex-1 accent-[#5eead4]" />
+                      <input type="range" min={0.05} max={1} step={0.05} value={l.share} onChange={(e) => update(i, { share: Number(e.target.value) } as Partial<Lever>)} className="flex-1 accent-[#2dd4bf]" />
                       <span className="tnum w-10 text-right text-zinc-100">{Math.round(l.share * 100)}%</span>
                     </label>
                   </>
@@ -137,7 +137,7 @@ export function WhatIfPanel({ jobId }: { jobId: string }) {
                   </select>
                   {l.kind === "scale" ? (
                     <label className="flex items-center gap-3 text-[12px] text-zinc-400">
-                      <input type="range" min={0.1} max={2} step={0.05} value={l.factor} onChange={(e) => update(i, { factor: Number(e.target.value) } as Partial<Lever>)} className="flex-1 accent-[#5eead4]" />
+                      <input type="range" min={0.1} max={2} step={0.05} value={l.factor} onChange={(e) => update(i, { factor: Number(e.target.value) } as Partial<Lever>)} className="flex-1 accent-[#2dd4bf]" />
                       <span className="tnum w-12 text-right text-zinc-100">×{l.factor.toFixed(2)}</span>
                     </label>
                   ) : (
@@ -159,7 +159,7 @@ export function WhatIfPanel({ jobId }: { jobId: string }) {
             {[3, 6, 12].map((h) => <option key={h} value={h}>over the next {h}</option>)}
           </select>
           <button type="button" disabled={!levers.length || running} onClick={() => run()}
-            className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand via-brand-2 to-brand-3 text-[13px] font-semibold text-ink disabled:opacity-40">
+            className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-full bg-brand text-[13px] font-semibold text-ink disabled:opacity-40">
             {running ? <Loader2 className="h-4 w-4 animate-spin" /> : <FlaskConical className="h-4 w-4" />} See the impact
           </button>
         </div>
@@ -172,7 +172,7 @@ export function WhatIfPanel({ jobId }: { jobId: string }) {
           <div className="grid h-full min-h-[320px] place-items-center rounded-2xl border border-dashed border-white/10 text-center">
             <div className="max-w-sm px-6">
               <FlaskConical className="mx-auto h-8 w-8 text-zinc-600" />
-              <p className="mt-3 font-display text-[17px] font-semibold text-zinc-200">Test an idea before you try it</p>
+              <p className="mt-3 font-sans text-[17px] font-semibold text-zinc-200">Test an idea before you try it</p>
               <p className="mt-1.5 text-[13px] leading-[1.6] text-zinc-500">Pick a suggestion or build your own change — we&apos;ll estimate how many customers it could keep.</p>
             </div>
           </div>
@@ -205,7 +205,7 @@ export function WhatIfPanel({ jobId }: { jobId: string }) {
               <div className="mb-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sky-300">Customers staying over time · today vs with this change</div>
               <LineChart xLabel="tenure" series={[
                 { name: "Today", color: "#71717a", dashed: true, points: result.curve.map((p) => ({ x: p.t, y: p.baseline })) },
-                { name: "With this change", color: "#5eead4", area: true, points: result.curve.map((p) => ({ x: p.t, y: p.scenario })) },
+                { name: "With this change", color: "#2dd4bf", area: true, points: result.curve.map((p) => ({ x: p.t, y: p.scenario })) },
               ]} />
             </div>
             <div data-wi="out" className="rounded-2xl border border-white/8 bg-white/[0.02] p-4 text-[12.5px] text-zinc-400">

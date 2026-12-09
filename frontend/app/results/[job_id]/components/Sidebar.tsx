@@ -128,7 +128,7 @@ export function Sidebar({
                             className={cn(
                               "h-1.5 w-1.5 rounded-full border transition-all duration-300",
                               filled
-                                ? "border-purple-500 bg-purple-500 shadow-[0_0_6px_rgba(168,85,247,0.45)]"
+                                ? "border-purple-500 bg-purple-500 shadow-[0_0_6px_rgba(217,196,143,0.45)]"
                                 : "border-purple-500/32 bg-purple-500/16",
                               active && "animate-pulse",
                             )}
