@@ -127,7 +127,7 @@ export function Histogram({ bins, colorFor, label }: { bins: { label: string; va
     <div ref={root}>
       <div className="flex h-28 items-end gap-1.5">
         {bins.map((b, i) => (
-          <div key={i} className="group relative flex flex-1 flex-col items-center justify-end">
+          <div key={i} className="group relative flex h-full flex-1 flex-col items-center justify-end">
             <span className="tnum pointer-events-none absolute -top-5 font-mono text-[10px] text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100">{label ? label(b.value) : b.value}</span>
             <div data-hist="bar" className="w-full rounded-t-md" style={{ height: `${Math.max(2, (b.value / max) * 100)}%`, background: colorFor(i) }} />
           </div>

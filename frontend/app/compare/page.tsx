@@ -19,12 +19,14 @@ function Picker() {
   const [runs, setRuns] = useState<RunSummary[]>([]);
   const [a, setA] = useState(params.get("a") ?? "");
   const [b, setB] = useState(params.get("b") ?? "");
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    getWorkspace().then((w) => setRuns(w.runs.filter((r) => r.data_available))).catch(() => setRuns([]));
+    getWorkspace().then((w) => setRuns(w.runs.filter((r) => r.data_available))).catch(() => setRuns([])).finally(() => setLoaded(true));
   }, []);
 
   return (
+    <>
     <div className="flex flex-wrap items-end gap-3">
       {[["Before (A)", a, setA], ["After (B)", b, setB]].map(([lbl, val, set]) => (
         <label key={lbl as string} className="flex w-full flex-col gap-1.5 sm:w-auto">
@@ -41,6 +43,27 @@ function Picker() {
         <GitCompareArrows className="h-4 w-4" /> Compare
       </button>
     </div>
+    {runs.length < 2 && loaded && (
+      <p className="mt-4 max-w-xl text-[13px] leading-[1.6] text-zinc-500">
+        Comparing needs two finished analyses. Run another one on a newer export and it will show up here.
+      </p>
+    )}
+    {!params.get("a") && (
+      <ol className="mt-14 grid max-w-4xl border-t border-white/12 sm:grid-cols-3">
+        {[
+          ["New", "Customer groups that only look risky in the later run."],
+          ["Gone", "Problems that were fixed or no longer show up."],
+          ["Shifted", "Groups whose churn moved by more than chance would explain."],
+        ].map(([t, d], i) => (
+          <li key={t} className="border-b border-white/8 py-6 sm:border-b-0 sm:pr-8">
+            <span className="font-mono text-[11px] text-zinc-600">0{i + 1}</span>
+            <h3 className="mt-2 font-display text-[28px] leading-none text-zinc-50">{t}</h3>
+            <p className="mt-2 text-[13px] leading-[1.6] text-zinc-400">{d}</p>
+          </li>
+        ))}
+      </ol>
+    )}
+    </>
   );
 }
 
