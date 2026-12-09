@@ -209,9 +209,9 @@ export function AuthScreen({ mode }: { mode: Mode }) {
           <Link href="/" className="group hidden items-center gap-1.5 text-[13px] text-zinc-500 transition-colors hover:text-zinc-100 lg:inline-flex">
             <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" /> Back to home
           </Link>
-          <span className="text-[13px] text-zinc-500">
+          <span className="flex items-center gap-3 text-[14px] text-zinc-400">
             {isSignup ? "Already have an account?" : "New to " + BRAND.name + "?"}{" "}
-            <Link href={`/${isSignup ? "login" : "signup"}${params.get("next") ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-medium text-zinc-100 underline decoration-white/20 underline-offset-4 hover:decoration-brand">
+            <Link href={`/${isSignup ? "login" : "signup"}${params.get("next") ? `?next=${encodeURIComponent(next)}` : ""}`} className="inline-flex h-10 items-center rounded-full border border-brand/50 bg-brand/10 px-5 text-[14px] font-medium text-brand transition-[background-color,border-color] duration-200 hover:border-brand hover:bg-brand/20">
               {isSignup ? "Log in" : "Create an account"}
             </Link>
           </span>

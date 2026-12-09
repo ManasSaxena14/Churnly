@@ -16,11 +16,11 @@ function ContextChip({ k, v, why }: { k: string; v: string; why: React.ReactNode
         <span className="text-zinc-500">{k}</span>
         <span className="text-[11px] font-medium normal-case tracking-normal text-zinc-50">{v}</span>
       </span>
-      <div className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 z-[100] w-60 -translate-x-1/2 translate-y-[2px] rounded-md border border-white/12 bg-zinc-900 px-2.5 py-2 text-[11px] font-normal normal-case leading-[1.45] tracking-normal text-zinc-300 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-[opacity,transform] duration-150 group-hover:translate-y-0 group-hover:opacity-100">
+      <div className="pointer-events-none absolute bottom-[calc(100%+8px)] left-0 z-[100] w-[204px] translate-y-[2px] rounded-md border border-white/12 bg-zinc-900 px-2.5 py-2 text-[11px] font-normal normal-case leading-[1.45] tracking-normal text-zinc-300 opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-[opacity,transform] duration-150 group-hover:translate-y-0 group-hover:opacity-100">
         <b className="font-semibold text-zinc-50">Why this matters</b>
         <br />
         {why}
-        <span className="absolute left-1/2 top-full -translate-x-1/2 border-[5px] border-transparent border-t-zinc-900" aria-hidden="true" />
+        <span className="absolute left-5 top-full border-[5px] border-transparent border-t-zinc-900" aria-hidden="true" />
       </div>
     </div>
   );
