@@ -58,7 +58,7 @@ export function Sidebar({
       <div className="flex items-center gap-2.5">
         <Link href="/" aria-label={`${BRAND.name} home`}><LogoMark className="h-6 w-6" /></Link>
         <div>
-          <Wordmark className="block text-sm" />
+          <Wordmark className="block text-[15px]" />
           <div className="tnum text-[10px] tracking-[0.05em] text-zinc-500">job · {jobId?.split("-")[0]}</div>
         </div>
       </div>

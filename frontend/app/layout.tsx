@@ -42,9 +42,9 @@ export const metadata: Metadata = {
     siteName: BRAND.name,
     title: `${BRAND.name} — ${BRAND.tagline}`,
     description: BRAND.description,
-    images: [{ url: "/brand/churnly-mark.svg" }],
+    images: [{ url: "/brand/churnly-og.png", width: 1200, height: 630, alt: BRAND.name }],
   },
-  twitter: { card: "summary", title: `${BRAND.name} — ${BRAND.tagline}`, description: BRAND.description },
+  twitter: { card: "summary_large_image", images: ["/brand/churnly-og.png"], title: `${BRAND.name} — ${BRAND.tagline}`, description: BRAND.description },
 };
 
 export default function RootLayout({

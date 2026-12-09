@@ -205,7 +205,7 @@ export function SiteFooter() {
       if (prefersReducedMotion()) return;
       // Giant wordmark: letters rise in, then the gradient sweeps across.
       gsap.from("[data-ft='letter']", {
-        yPercent: 100, opacity: 0, stagger: 0.05, duration: 1.1, ease: "expo.out",
+        yPercent: 40, opacity: 0, duration: 1.2, ease: "expo.out",
         scrollTrigger: { trigger: root.current, start: "top 85%" },
       });
       gsap.fromTo("[data-ft='fill']", { backgroundPosition: "100% 0" }, {
@@ -215,7 +215,6 @@ export function SiteFooter() {
     },
     { scope: root },
   );
-  const word = BRAND.name.split("");
   return (
     <footer ref={root} className="relative overflow-hidden border-t border-white/6">
       <div className="mx-auto grid max-w-site gap-10 px-4 pt-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -236,14 +235,12 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="mx-auto mt-10 max-w-site select-none overflow-hidden px-2 sm:px-6">
-        <div
-          data-ft="fill"
-          className="flex justify-center bg-[linear-gradient(100deg,#5eead4_0%,#818cf8_30%,#e879f9_50%,rgba(255,255,255,0.05)_60%,rgba(255,255,255,0.05)_100%)] bg-[length:250%_100%] bg-clip-text font-display text-[22vw] font-bold leading-[0.82] tracking-[-0.07em] text-transparent lg:text-[260px]"
-        >
-          {word.map((ch, i) => (
-            <span key={i} data-ft="letter" className="inline-block">{ch}</span>
-          ))}
+      <div aria-hidden="true" className="mx-auto mt-10 max-w-site select-none overflow-hidden px-4 sm:px-8">
+        <div data-ft="letter" className="mx-auto w-full max-w-[1180px]">
+          <div
+            data-ft="fill"
+            className="aspect-[1358/224] w-full bg-[linear-gradient(100deg,#5eead4_0%,#818cf8_30%,#e879f9_50%,rgba(255,255,255,0.06)_60%,rgba(255,255,255,0.06)_100%)] bg-[length:250%_100%] [mask-image:url(/brand/churnly-wordmark.svg)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] [-webkit-mask-image:url(/brand/churnly-wordmark.svg)] [-webkit-mask-position:center] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:contain]"
+          />
         </div>
       </div>
 

@@ -1,44 +1,61 @@
 "use client";
 
+import { useId } from "react";
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 import { cn } from "@/lib/utils";
+import { COLORS, MARK, WORDMARK, WORDMARK_D } from "@/lib/logoGeometry.mjs";
 
-/* Churnly mark — the magnet C. A horseshoe magnet bent into a "C" whose
-   teal poles pull leaving customers back in. 32-unit grid: arc centre
-   (16,16) r 8, stroke 5, opening ±45° around 0°; the outer 20° at each end
-   are the poles. Butt caps keep the poles square, like a real magnet. */
-export const MARK = {
-  body: "M23.25 12.62A8 8 0 1 0 23.25 19.38",
-  poles: "M21.66 10.34A8 8 0 0 1 23.25 12.62M23.25 19.38A8 8 0 0 1 21.66 21.66",
-  stroke: 5,
-};
+/* Churnly identity — the "Orbit" mark and custom CHURNLY lettering.
+   Geometry lives in lib/logoGeometry.mjs and also generates every static asset
+   (npm run brand), so the app, favicon, social card and README always match. */
 
-export function LogoMark({ className, mono = false }: { className?: string; mono?: boolean }) {
-  const glyph = mono ? "#09090b" : "#fafafa";
+/** The mark on its own: a ring (the customer base) with the retained customer
+   as a point in its opening. tone "dark" suits dark UI (default), "ink" suits
+   light paper/print, `mono` uses currentColor for a single-colour render. */
+export function LogoMark({ className, mono = false, tone = "dark" }: { className?: string; mono?: boolean; tone?: "dark" | "ink" }) {
+  const ring = mono ? "currentColor" : tone === "ink" ? COLORS.ink : COLORS.paper;
+  const dot = mono ? "currentColor" : tone === "ink" ? "#0f9d8e" : COLORS.teal;
   return (
     <svg viewBox="0 0 32 32" className={cn("h-7 w-7 flex-shrink-0", className)} aria-hidden="true">
-      <rect width="32" height="32" rx="8" fill={mono ? "#fafafa" : "#14161c"} />
-      {!mono && <rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="none" stroke="#fff" strokeOpacity="0.1" />}
-      <path d={MARK.body} fill="none" stroke={glyph} strokeWidth={MARK.stroke} />
-      <path d={MARK.poles} fill="none" stroke={mono ? glyph : "#2dd4bf"} strokeWidth={MARK.stroke} />
+      <path d={MARK.ring} fill="none" stroke={ring} strokeWidth={MARK.ringStroke} />
+      <circle cx={MARK.dot.cx} cy={MARK.dot.cy} r={MARK.dot.r} fill={dot} />
     </svg>
   );
 }
 
+/** Custom monoline CHURNLY lettering, drawn in currentColor. Sized by font-size:
+   cap height is 0.72em, so existing `text-*` classes keep controlling it. */
 export function Wordmark({ className }: { className?: string }) {
+  const id = useId();
+  const clip = `cap-${id.replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
-    <span className={cn("font-display font-semibold tracking-[-0.03em] text-zinc-50", className)}>
-      {BRAND.name}
-    </span>
+    <svg
+      role="img"
+      aria-label={BRAND.name}
+      viewBox={`0 0 ${WORDMARK.width} ${WORDMARK.height}`}
+      className={cn("inline-block flex-shrink-0 text-zinc-50", className)}
+      style={{ height: "0.72em", width: `${(0.72 * WORDMARK.width) / WORDMARK.height}em` }}
+    >
+      <defs>
+        <clipPath id={clip}>
+          <rect x="-1" y="0" width={WORDMARK.width + 2} height={WORDMARK.height} />
+        </clipPath>
+      </defs>
+      <g fill="none" stroke="currentColor" strokeWidth={WORDMARK.stroke} clipPath={`url(#${clip})`}>
+        {WORDMARK_D.map((g, i) => (
+          <path key={i} transform={`translate(${g.x} 0)`} d={g.d} />
+        ))}
+      </g>
+    </svg>
   );
 }
 
 export function Logo({ href = "/", className, compact }: { href?: string; className?: string; compact?: boolean }) {
   return (
-    <Link href={href} className={cn("group inline-flex items-center gap-2.5", className)} aria-label={`${BRAND.name} home`}>
-      <LogoMark className="transition-transform duration-300 group-hover:scale-105" />
-      {!compact && <Wordmark className="text-[17.5px]" />}
+    <Link href={href} className={cn("group inline-flex items-center gap-3", className)} aria-label={`${BRAND.name} home`}>
+      <LogoMark className="h-[26px] w-[26px] transition-transform duration-500 ease-out group-hover:rotate-[24deg]" />
+      {!compact && <Wordmark className="text-[18px]" />}
     </Link>
   );
 }

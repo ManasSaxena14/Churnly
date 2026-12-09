@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
 import { ArrowLeft, Download, FileText, Printer } from "lucide-react";
-import { LogoMark } from "@/components/brand/Logo";
+import { LogoMark, Wordmark } from "@/components/brand/Logo";
 import { BRAND } from "@/lib/brand";
 import { API_BASE, fetchCachedDemo } from "@/lib/demo";
 import { cn } from "@/lib/utils";
@@ -215,7 +215,7 @@ export default function ReportPage() {
               {pb.company ? `${pb.company} · ` : ""}{created} · job <code>{jobId.split("-")[0]}</code>{data.demo ? " · cached demo run" : ""}
             </div>
           </div>
-          <div className="flex items-center gap-2 text-[13px] font-semibold"><LogoMark className="h-6 w-6" /> {BRAND.name}</div>
+          <div className="flex items-center gap-2 text-[13px] font-semibold"><LogoMark tone="ink" className="h-6 w-6" /> <Wordmark className="text-[15px] text-zinc-900" /></div>
         </header>
 
         <H2>Executive summary</H2>
