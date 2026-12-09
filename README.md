@@ -340,3 +340,7 @@ No data yet? Click **Try the demo** on the landing page — it replays the cache
 ---
 
 <sub>Further reading: [Pipeline overview](./docs/pipeline-overview.md) · [State schema](./docs/state.md) · [Nodes](./docs/nodes/) · [Agents](./docs/agents/) · [RAG](./docs/rag.md) · [HyDE](./docs/rag/hyde.md) · [LLM factory](./docs/llm-factory.md) · [UI flow](./docs/ui-flow.md)</sub>
+
+## License
+
+Released under the [MIT License](./LICENSE).
