@@ -68,7 +68,7 @@ def _tenure_hazard_buckets(df, tenure_col: str, churn_col: str, buckets) -> dict
         events = int(((t >= lo) & (t < top) & (e == 1)).sum())
         if at_risk == 0 or exposure <= 0:
             continue
-        rest_events, rest_exposure = total_events - events, total_exposure - exposure
+        rest_exposure = total_exposure - exposure
         p = None
         if rest_exposure > 0:
             p = float(binomtest(events, total_events, exposure / total_exposure).pvalue)

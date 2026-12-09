@@ -115,9 +115,8 @@ def simulation_node(state: RetentionGraphState) -> dict:
     try:
         strategy_outputs = state.get("strategy_outputs", {})
         merged_strategies = strategy_outputs.get("merged_strategies", [])
-        roi_projections = state.get("unit_economist_output", {}).get("roi_projections", {})
 
-        simulations = run_monte_carlo_simulation(merged_strategies, roi_projections)
+        simulations = run_monte_carlo_simulation(merged_strategies)
         lift_percent = simulations.get("expected_lift", 15.0)
 
         return {
@@ -138,7 +137,6 @@ def simulation_node(state: RetentionGraphState) -> dict:
 
 def run_monte_carlo_simulation(
     strategies: list,
-    roi_data: dict,
     iterations: int = 10000,
 ) -> dict:
     """Monte Carlo simulation. Each strategy's μ comes from RAG when parseable;
