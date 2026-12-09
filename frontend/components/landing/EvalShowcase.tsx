@@ -74,7 +74,7 @@ export function EvalShowcase() {
             <div key={r.label} data-eval="row">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="text-[15px] font-medium text-zinc-100">{r.label}</h3>
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-500">
+                <span className="font-mono text-[10.5px] text-zinc-500">
                   {r.better === "lower" ? "lower is better" : "higher is better"}
                 </span>
               </div>
@@ -100,7 +100,7 @@ export function EvalShowcase() {
               </div>
             </div>
           ))}
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-600">source · {EVAL_RESULTS.source}</p>
+          <p className="font-mono text-[10.5px] text-zinc-600">source · {EVAL_RESULTS.source}</p>
         </div>
       </div>
     </section>

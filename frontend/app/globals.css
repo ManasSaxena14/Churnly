@@ -93,6 +93,39 @@
   --color-pink-800: #625028;
   --color-pink-900: #483c1e;
   --color-pink-950: #2b2412;
+  --color-amber-50: #f8f6f1;
+  --color-amber-100: #f0ebe0;
+  --color-amber-200: #ebdcbc;
+  --color-amber-300: #e0c894;
+  --color-amber-400: #d6b671;
+  --color-amber-500: #cba34d;
+  --color-amber-600: #b28a34;
+  --color-amber-700: #92712a;
+  --color-amber-800: #735921;
+  --color-amber-900: #534018;
+  --color-amber-950: #33280f;
+  --color-orange-50: #f8f6f1;
+  --color-orange-100: #f0ebe0;
+  --color-orange-200: #ebdcbc;
+  --color-orange-300: #e0c894;
+  --color-orange-400: #d6b671;
+  --color-orange-500: #cba34d;
+  --color-orange-600: #b28a34;
+  --color-orange-700: #92712a;
+  --color-orange-800: #735921;
+  --color-orange-900: #534018;
+  --color-orange-950: #33280f;
+  --color-yellow-50: #f8f6f1;
+  --color-yellow-100: #f0ebe0;
+  --color-yellow-200: #ebdcbc;
+  --color-yellow-300: #e0c894;
+  --color-yellow-400: #d6b671;
+  --color-yellow-500: #cba34d;
+  --color-yellow-600: #b28a34;
+  --color-yellow-700: #92712a;
+  --color-yellow-800: #735921;
+  --color-yellow-900: #534018;
+  --color-yellow-950: #33280f;
   --color-emerald-50: #f1f9f7;
   --color-emerald-100: #e0f1ed;
   --color-emerald-200: #b9efe4;
@@ -298,6 +331,27 @@
   @keyframes drawer-in {
     from { transform: translateX(28px); opacity: 0; }
     to { transform: translateX(0); opacity: 1; }
+  }
+}
+
+html, body { overflow-x: clip; }
+
+/* Interaction baseline: every button and pill link presses in, and keyboard
+   focus is always visible and instant. */
+:where(button, a[class*="rounded-full"], [role="button"]):not(:disabled):active {
+  transform: scale(0.97);
+}
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid rgba(45, 212, 191, 0.7);
+  outline-offset: 2px;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

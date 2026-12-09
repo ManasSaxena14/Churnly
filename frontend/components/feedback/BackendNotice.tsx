@@ -23,7 +23,7 @@ export function BackendNotice() {
       show ? "translate-y-0 opacity-100" : "-translate-y-3 opacity-0",
     )}>
       {show && (
-        <div className="pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-3 rounded-full border border-white/10 bg-[#0d0f14] px-4 py-2.5 text-[12.5px] text-zinc-300 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.8)]">
+        <div className="pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-3 rounded-full border border-white/10 bg-[#0e1312] px-4 py-2.5 text-[12.5px] text-zinc-300 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.8)]">
           {status === "waking" ? (
             <>
               <Loader2 className="h-4 w-4 flex-shrink-0 animate-spin text-brand" />

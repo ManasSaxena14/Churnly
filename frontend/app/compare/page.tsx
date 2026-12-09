@@ -28,7 +28,7 @@ function Picker() {
     <div className="flex flex-wrap items-end gap-3">
       {[["Before (A)", a, setA], ["After (B)", b, setB]].map(([lbl, val, set]) => (
         <label key={lbl as string} className="flex w-full flex-col gap-1.5 sm:w-auto">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-500">{lbl as string}</span>
+          <span className="font-mono text-[10.5px] text-zinc-500">{lbl as string}</span>
           <select value={val as string} onChange={(e) => (set as (v: string) => void)(e.target.value)}
             className="h-10 w-full min-w-0 max-w-full rounded-xl sm:w-auto sm:min-w-[240px] border border-white/10 bg-ink px-3 text-[13.5px] text-zinc-100 outline-none focus:border-brand/50">
             <option value="">Choose an analysis…</option>
@@ -84,7 +84,7 @@ function Report() {
     <div ref={root} className="mt-10 flex flex-col gap-4">
       <div data-cmp className="grid gap-3 md:grid-cols-[1.2fr_1fr_1fr]">
         <div className={cn("relative overflow-hidden rounded-2xl border p-5", up ? "border-rose-500/25 bg-rose-500/[0.04]" : "border-emerald-500/25 bg-emerald-500/[0.04]")}>
-          <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-400">
+          <div className="flex items-center gap-2 font-mono text-[10.5px] text-zinc-400">
             {up ? <TrendingUp className="h-3.5 w-3.5 text-rose-300" /> : <TrendingDown className="h-3.5 w-3.5 text-emerald-300" />} Overall churn
           </div>
           <div className="mt-3 flex items-baseline gap-3 font-display text-[34px] font-semibold tracking-[-0.03em]">
@@ -95,12 +95,12 @@ function Report() {
           <div className="mt-1 font-mono text-[11px] text-zinc-500">{data.overall.delta_pp > 0 ? "+" : ""}{data.overall.delta_pp} percentage points · {data.overall.p_value != null && data.overall.p_value < 0.05 ? "a real change" : "could be chance"}</div>
         </div>
         <div className="rounded-2xl border border-white/8 bg-white/[0.025] p-5">
-          <div className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-400">Real changes</div>
+          <div className="font-mono text-[10.5px] text-zinc-400">Real changes</div>
           <div className="mt-3 font-display text-[34px] font-semibold tnum"><CountUp value={String(data.significant_changes)} /><span className="text-[16px] text-zinc-500"> / {data.tests_run}</span></div>
           <div className="mt-1 font-mono text-[11px] text-zinc-500">customer groups that truly changed (not chance)</div>
         </div>
         <div className="rounded-2xl border border-white/8 bg-white/[0.025] p-5 text-[12.5px]">
-          <div className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-400">Analyses</div>
+          <div className="font-mono text-[10.5px] text-zinc-400">Analyses</div>
           <div className="mt-3 flex flex-col gap-2">
             <span><b className="mr-2 text-brand">A</b>{label(data.a)} · {data.a.rows.toLocaleString()} customers</span>
             <span><b className="mr-2 text-fuchsia-300">B</b>{label(data.b)} · {data.b.rows.toLocaleString()} customers</span>
@@ -109,7 +109,7 @@ function Report() {
       </div>
 
       <div data-cmp className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-        <div className="mb-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-brand">What changed</div>
+        <div className="mb-3 font-mono text-[10.5px] text-brand">What changed</div>
         <ul className="flex flex-col gap-1.5 text-[14px] text-zinc-200">
           {data.headline.map((h) => <li key={h} className="flex gap-2"><span className="text-brand">›</span>{h}</li>)}
         </ul>
@@ -117,14 +117,14 @@ function Report() {
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div data-cmp className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-          <div className="mb-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sky-300">Customers staying over time</div>
+          <div className="mb-4 font-mono text-[10.5px] text-sky-300">Customers staying over time</div>
           <LineChart xLabel="tenure" series={[
             { name: "A", color: "#2dd4bf", points: data.km.a.map((p) => ({ x: p.t, y: p.s })), area: true },
             { name: "B", color: "#d9c48f", points: data.km.b.map((p) => ({ x: p.t, y: p.s })) },
           ]} />
         </div>
         <div data-cmp className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-          <div className="mb-4 flex items-center justify-between font-mono text-[10.5px] uppercase tracking-[0.14em]">
+          <div className="mb-4 flex items-center justify-between font-mono text-[10.5px]">
             <span className="text-fuchsia-300">Groups that changed more than average</span>
             <span className="text-zinc-600">grey = no real change</span>
           </div>
@@ -134,7 +134,7 @@ function Report() {
 
       {data.drivers.length > 0 && (
         <div data-cmp className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-          <div className="mb-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-indigo-300">What raises churn · before → after</div>
+          <div className="mb-4 font-mono text-[10.5px] text-indigo-300">What raises churn · before → after</div>
           <div className="grid gap-x-8 gap-y-2.5 md:grid-cols-2">
             {data.drivers.map((d) => (
               <div key={d.feature} className="flex items-center gap-3 text-[12.5px]">

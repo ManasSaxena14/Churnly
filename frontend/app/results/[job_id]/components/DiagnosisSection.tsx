@@ -21,7 +21,7 @@ function DxCard({ title, badge, className, children }: { title: string; badge: R
   return (
     <div className={cn("rounded-[10px] border border-white/6 bg-white/[0.02] px-4 py-3.5", className)}>
       <div className="mb-2.5 flex items-center justify-between">
-        <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-500">{title}</div>
+        <div className="font-mono text-[11px] font-normal text-zinc-500">{title}</div>
         {badge}
       </div>
       {children}
@@ -48,7 +48,7 @@ export function DiagnosisSection({
     >
       {data.significance_summary?.tests_run ? (
         <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-lg border border-teal-500/20 bg-teal-500/[0.04] px-3.5 py-2.5 text-xs text-zinc-300">
-          <span className="text-[9.5px] font-semibold uppercase tracking-[0.12em] text-teal-400">Data check</span>
+          <span className="font-mono text-[9.5px] font-normal text-teal-400">Data check</span>
           <span className="tnum">{data.significance_summary.tests_run} patterns tested</span>
           <span className="text-zinc-600">·</span>
           <span className="tnum">{data.significance_summary.significant_after_correction ?? 0} are real</span>
@@ -87,7 +87,7 @@ export function DiagnosisSection({
                 {(h.supported_by ?? []).map((t) => <HypTag key={t}>supported by · {t}</HypTag>)}
                 {(h.citations?.length ?? 0) > 0 && <HypTag>{h.citations!.length} citations</HypTag>}
               </div>
-              <span className="translate-x-[-4px] text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-500 opacity-0 transition-[opacity,transform,color] duration-200 group-hover:translate-x-0 group-hover:text-purple-500 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:text-purple-500 group-focus-visible:opacity-100">
+              <span className="font-mono translate-x-[-4px] text-[10px] font-normal text-zinc-500 opacity-0 transition-[opacity,transform,color] duration-200 group-hover:translate-x-0 group-hover:text-purple-500 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:text-purple-500 group-focus-visible:opacity-100">
                 open evidence&nbsp;→
               </span>
             </div>
@@ -97,7 +97,7 @@ export function DiagnosisSection({
 
       {competitorText && (
         <div className="mt-3.5 flex items-center gap-2.5 rounded-lg border border-amber-500/25 bg-amber-500/[0.04] px-3 py-2.5 text-xs">
-          <span className="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-amber-500">Losing to</span>
+          <span className="font-mono text-[9.5px] font-normal text-amber-500">Losing to</span>
           <span className="text-zinc-50">{competitorText}</span>
           <span className="text-[11px] text-zinc-500">· where most leaving customers go</span>
         </div>

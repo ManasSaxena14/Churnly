@@ -119,7 +119,7 @@ export function MobileMenu({ items, footer }: { items: NavItem[]; footer?: React
         {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
       </button>
       {open && (
-        <div ref={sheet} className="fixed inset-0 z-[90] flex flex-col bg-[#07080b] px-6 pb-10 pt-24 [clip-path:circle(150%_at_92%_4%)]">
+        <div ref={sheet} className="fixed inset-0 z-[90] flex flex-col bg-[#07090a] px-6 pb-10 pt-24 [clip-path:circle(150%_at_92%_4%)]">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_50%_at_80%_0%,rgba(134,184,171,0.14),transparent_70%)]" />
           <nav className="relative flex flex-col gap-1">
             {items.map(({ key, label, href }, i) => (

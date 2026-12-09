@@ -65,7 +65,7 @@ function StatsVisual() {
   return (
     <Screen className="grid grid-cols-[1fr_1.15fr]">
       <div className="relative border-r border-white/6 p-3">
-        <div className="font-mono text-[9px] uppercase tracking-[0.12em] text-teal-300/80">customers staying</div>
+        <div className="font-mono text-[9px] text-teal-300/80">customers staying</div>
         <svg viewBox="0 0 154 70" className="mt-2 h-[100px] w-full" preserveAspectRatio="none">
           {[18, 36, 54].map((y) => <line key={y} x1="0" x2="154" y1={y} y2={y} stroke="rgba(255,255,255,0.05)" vectorEffect="non-scaling-stroke" />)}
           <path className="sv sv-draw" d={km} fill="none" stroke="url(#sv-km)" strokeWidth="2" pathLength={1} strokeDasharray="1" vectorEffect="non-scaling-stroke" />
@@ -86,7 +86,7 @@ function StatsVisual() {
         <div className="sv sv-fade flex items-center justify-between rounded-md bg-teal-400/[0.07] px-2 py-1.5" style={d(1.6)}>
           <span className="text-zinc-300">support::4+</span><span className="text-teal-300">p .003 ✓</span>
         </div>
-        <div className="text-center text-[8.5px] uppercase tracking-[0.14em] text-zinc-600">chance patterns removed</div>
+        <div className="font-mono text-center text-[8.5px] text-zinc-600">chance patterns removed</div>
       </div>
     </Screen>
   );
@@ -143,7 +143,7 @@ function HitlVisual() {
       <div className="sv sv-fade ml-auto rounded-2xl rounded-br-md bg-brand/25 px-3 py-1.5 text-[11px] text-zinc-50" style={d(1.8)}>
         About $15k — no discounts though.
       </div>
-      <div className="sv sv-fade flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-teal-300" style={d(2.4)}>
+      <div className="sv sv-fade flex items-center gap-1.5 font-mono text-[9px] text-teal-300" style={d(2.4)}>
         <span className="h-1.5 w-1.5 rounded-full bg-teal-300" /> routed to strategy pod
       </div>
     </Screen>
@@ -162,7 +162,7 @@ function StrategyVisual() {
       {tactics.map((t, i) => (
         <div key={t.who} className="sv sv-fade relative grid grid-cols-[1fr_70px] items-center gap-3 rounded-lg border border-white/8 bg-white/[0.03] px-2.5 py-1.5" style={d(0.2 + i * 0.3)}>
           <div className="min-w-0">
-            <div className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-amber-300/80">{t.who}</div>
+            <div className="font-mono text-[8.5px] text-amber-300/80">{t.who}</div>
             <div className="truncate text-[11px] text-zinc-200">{t.what}</div>
           </div>
           <div className="h-1.5 rounded-full bg-white/[0.06]">

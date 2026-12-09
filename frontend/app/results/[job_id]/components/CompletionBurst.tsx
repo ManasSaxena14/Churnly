@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { celebrate } from "@/lib/celebrate";
 
-const COLORS = ["#2dd4bf", "#86b8ab", "#d9c48f", "#a5f3fc", "#fde68a"];
+const COLORS = ["#2dd4bf", "#86b8ab", "#d9c48f", "#99f6e4", "#ece8df"];
 
 /* One-shot celebration when a run finishes while you're watching it —
    not when a finished run is restored from cache or replayed after load. */

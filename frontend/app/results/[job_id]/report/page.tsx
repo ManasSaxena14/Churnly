@@ -64,12 +64,13 @@ async function loadReport(jobId: string): Promise<ReportData | null> {
 const pct = (n?: number | null, d = 0) => (n == null ? "—" : `${(n * 100).toFixed(d)}%`);
 
 function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-3 mt-10 break-after-avoid border-b border-zinc-200 pb-2 font-sans text-[19px] font-semibold tracking-[-0.02em] text-zinc-900">{children}</h2>;
+  return <h2 className="mb-3 mt-10 break-after-avoid border-b border-zinc-200 pb-2 font-display text-[26px] text-zinc-900">{children}</h2>;
 }
 
 function Table({ head, rows }: { head: string[]; rows: (React.ReactNode)[][] }) {
   if (!rows.length) return null;
   return (
+    <div className="overflow-x-auto print:overflow-visible">
     <table className="w-full border-collapse text-[11.5px]">
       <thead>
         <tr>{head.map((h) => <th key={h} className="border-b border-zinc-300 px-2 py-1.5 text-left font-semibold text-zinc-600">{h}</th>)}</tr>
@@ -82,6 +83,7 @@ function Table({ head, rows }: { head: string[]; rows: (React.ReactNode)[][] }) 
         ))}
       </tbody>
     </table>
+    </div>
   );
 }
 

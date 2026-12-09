@@ -66,7 +66,7 @@ export function ReceiptChain() {
             </div>
           ))}
         </div>
-        <p className="mt-5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-600">example · illustrative numbers</p>
+        <p className="mt-5 font-mono text-[10.5px] text-zinc-600">example · illustrative numbers</p>
       </div>
     </section>
   );

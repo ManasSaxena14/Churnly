@@ -37,7 +37,7 @@ export function StatusBar({
             {fmtElapsed((complete && jobEndTs ? jobEndTs : now) - jobStartTs)}
           </span>
         )}
-        <span className="hidden text-[11px] uppercase tracking-[0.04em] text-zinc-500 sm:inline">{completedCount} of 6 steps done</span>
+        <span className="font-mono hidden text-[11px] text-zinc-500 sm:inline">{completedCount} of 6 steps done</span>
         {!complete && connectionStatus !== "cancelled" && connectionStatus !== "error" && (
           <StatusBtn variant="danger" onClick={onCancel} disabled={isCancelling} title="Cancel the running analysis">
             {isCancelling ? "■ Cancelling…" : "■ Cancel"}

@@ -245,11 +245,11 @@ export default function ResultsPage() {
           <div className="mx-auto w-full max-w-app px-4 pb-20 sm:px-10 2xl:px-14">
             <div className="flex flex-wrap items-end justify-between gap-6 pb-8 pt-10">
               <div>
-                <p data-hdr className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-brand">
+                <p data-hdr className="font-mono text-[12px] text-brand">
                   {isDemo ? "Cached demo run · replayed" : complete ? "Analysis complete" : "Live analysis"}
                 </p>
-                <h1 data-hdr className="mt-2 font-display text-[30px] font-semibold tracking-[-0.035em]">
-                  Retention <span className="text-zinc-500">report</span>
+                <h1 data-hdr className="mt-2 font-display text-[56px] leading-[1] sm:text-[72px]">
+                  Retention <em className="text-brand">report</em>
                 </h1>
                 <div data-hdr className="mt-1.5 flex flex-wrap items-center gap-2.5 text-xs text-zinc-400">
                   <span className="tnum font-mono">job · {jobId?.split("-")[0]}</span>

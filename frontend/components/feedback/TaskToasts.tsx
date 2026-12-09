@@ -45,7 +45,7 @@ function TaskToast({ c, onDone }: { c: Celebration; onDone: (id: number) => void
 
   return (
     <div ref={root} role="status"
-      className="pointer-events-auto relative w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f14]/97 p-3.5 pr-10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8),0_0_0_1px_rgba(45,212,191,0.06)]">
+      className="pointer-events-auto relative w-[340px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-white/10 bg-[#0e1312]/97 p-3.5 pr-10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.8),0_0_0_1px_rgba(45,212,191,0.06)]">
       <div className="flex items-start gap-3">
         <div className="relative grid h-9 w-9 flex-shrink-0 place-items-center">
           {Array.from({ length: PARTICLES }).map((_, i) => (

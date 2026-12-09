@@ -138,7 +138,7 @@ export function PipelineScroll() {
                 <s.icon className={cn("h-5 w-5 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6", s.tone)} strokeWidth={1.6} />
               </span>
               <span className="ml-3 mr-auto font-mono text-[12px] text-zinc-600">{s.n}</span>
-              <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">{s.tag}</span>
+              <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] text-zinc-400">{s.tag}</span>
             </div>
             <div data-pipe="reveal" className="mt-5 transition-transform duration-500 group-hover:-translate-y-0.5">
               <Visual />

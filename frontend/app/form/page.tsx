@@ -74,7 +74,7 @@ const STEPS = [
 
 function QuestionTitle({ children, required = true }: { children: React.ReactNode; required?: boolean }) {
   return (
-    <h2 data-step-item className="mb-2 flex flex-wrap items-center gap-1 font-sans text-[22px] font-semibold leading-[1.3] tracking-[-0.02em] text-zinc-50">
+    <h2 data-step-item className="mb-2 flex flex-wrap items-center gap-1 font-display text-[34px] leading-[1.1] text-zinc-50">
       {children}
       {required && <span className="ml-0.5 text-[18px] leading-none text-brand">*</span>}
     </h2>
@@ -86,7 +86,7 @@ function Hint({ children }: { children: React.ReactNode }) {
 }
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <p data-step-item className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">{children}</p>;
+  return <p data-step-item className="mb-3 font-mono text-[11px] text-zinc-500">{children}</p>;
 }
 
 function Divider() {
@@ -438,7 +438,7 @@ export default function FormPage() {
                     <Upload className="h-5 w-5 text-zinc-400 group-hover:text-brand" />
                   </div>
                   <p className="text-[14px] text-zinc-400">Drop a CSV here or <span className="text-zinc-50 underline decoration-white/20 underline-offset-4">browse</span></p>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-600">.csv · up to 25 MB</p>
+                  <p className="font-mono text-[11px] text-zinc-600">.csv · up to 25 MB</p>
                 </div>
               )}
             </div>
@@ -648,7 +648,7 @@ export default function FormPage() {
             </ol>
           </div>
           <div className="mt-10 rounded-2xl border border-white/8 bg-white/[0.02] p-4">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-brand">Why we ask</p>
+            <p className="font-mono text-[10.5px] text-brand">Why we ask</p>
             <p className="mt-2 text-[13px] leading-[1.65] text-zinc-400">{STEPS[step].why}</p>
           </div>
         </aside>
@@ -664,7 +664,7 @@ export default function FormPage() {
         {/* what you get — fills the right side on wide screens */}
         <aside className="sticky top-32 ml-auto hidden h-fit w-72 flex-shrink-0 min-[1440px]:block">
           <div className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-brand">What you&apos;ll get</p>
+            <p className="font-mono text-[10.5px] text-brand">What you&apos;ll get</p>
             <ul className="mt-4 flex flex-col gap-3.5">
               {OUTCOMES.map(([title, body]) => (
                 <li key={title} className="flex gap-3">
@@ -677,8 +677,8 @@ export default function FormPage() {
               ))}
             </ul>
             <div className="mt-5 grid grid-cols-2 gap-2 border-t border-white/6 pt-4">
-              <div><p className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-600">Typical run</p><p className="mt-1 text-[13px] text-zinc-200">~2 minutes</p></div>
-              <div><p className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-600">Your data</p><p className="mt-1 text-[13px] text-zinc-200">Stays private</p></div>
+              <div><p className="font-mono text-[10px] text-zinc-600">Typical run</p><p className="mt-1 text-[13px] text-zinc-200">~2 minutes</p></div>
+              <div><p className="font-mono text-[10px] text-zinc-600">Your data</p><p className="mt-1 text-[13px] text-zinc-200">Stays private</p></div>
             </div>
           </div>
         </aside>

@@ -85,14 +85,14 @@ export function ProductPreview() {
             <div className="mx-auto flex items-center gap-2 rounded-md bg-white/[0.04] px-3 py-1 font-mono text-[10.5px] text-zinc-500">
               <LogoMark className="h-3.5 w-3.5" /> churnly / results / 7f3a…
             </div>
-            <span data-pp="badge" className="rounded-full bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-300">100% evidence-backed</span>
+            <span data-pp="badge" className="rounded-full bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">100% evidence-backed</span>
           </div>
 
           <div className="grid gap-3 p-4 md:grid-cols-[1.25fr_1fr] md:p-5">
             {/* KM curve card */}
             <div className="rounded-xl border border-white/6 bg-white/[0.02] p-4">
               <div className="flex items-baseline justify-between">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-sky-300">How long customers stay</span>
+                <span className="font-mono text-[10px] font-normal text-sky-300">How long customers stay</span>
                 <span className="font-mono text-[10px] text-zinc-500">half leave by month 17</span>
               </div>
               <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="mt-3 h-[150px] w-full overflow-visible">
@@ -113,7 +113,7 @@ export function ProductPreview() {
               <div className="mt-3 grid grid-cols-3 gap-2">
                 {[["At risk", "1,284"], ["Model accuracy", "74%"], ["Real patterns", "9 of 24"]].map(([k, v]) => (
                   <div key={k} data-pp="stat" className="rounded-lg bg-white/[0.03] px-2.5 py-2">
-                    <div className="text-[9.5px] uppercase tracking-[0.1em] text-zinc-500">{k}</div>
+                    <div className="font-mono text-[9.5px] text-zinc-500">{k}</div>
                     <div className="font-sans text-[17px] font-semibold text-zinc-50">{v}</div>
                   </div>
                 ))}
@@ -123,7 +123,7 @@ export function ProductPreview() {
             {/* drivers + causes */}
             <div className="flex flex-col gap-3">
               <div className="rounded-xl border border-white/6 bg-white/[0.02] p-4">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-indigo-300">What raises churn</span>
+                <span className="font-mono text-[10px] font-normal text-indigo-300">What raises churn</span>
                 <div className="mt-3 flex flex-col gap-2.5">
                   {DRIVERS.map((d) => (
                     <div key={d.k}>
@@ -139,7 +139,7 @@ export function ProductPreview() {
                 </div>
               </div>
               <div className="rounded-xl border border-white/6 bg-white/[0.02] p-4">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-fuchsia-300">Main causes</span>
+                <span className="font-mono text-[10px] font-normal text-fuchsia-300">Main causes</span>
                 <div className="mt-2.5 flex flex-col gap-2">
                   {CAUSES.map((c, i) => (
                     <div key={c.t} data-pp="cause" className="flex items-center gap-2.5 rounded-lg bg-white/[0.03] px-2.5 py-2">
@@ -165,7 +165,7 @@ export function ProductPreview() {
             </div>
           </div>
         </div>
-        <p className="mt-4 text-center font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-600">example dashboard · illustrative values</p>
+        <p className="mt-4 text-center font-mono text-[10.5px] text-zinc-600">example dashboard · illustrative values</p>
       </div>
     </section>
   );

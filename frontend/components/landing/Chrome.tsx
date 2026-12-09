@@ -223,13 +223,13 @@ export function SiteFooter() {
           <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-zinc-500">{BRAND.tagline}. Proven statistics and a team of AI agents, with evidence behind every recommendation.</p>
         </div>
         <div className="flex flex-col gap-2.5 text-[13.5px]">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-zinc-600">Product</span>
+          <span className="font-mono text-[10.5px] text-zinc-600">Product</span>
           {[["How it works", "#how"], ["What you get", "#product"], ["Accuracy", "#evals"], ["FAQ", "#faq"]].map(([l, h]) => (
             <a key={h} href={h} className="w-fit text-zinc-400 transition-colors hover:text-zinc-50">{l}</a>
           ))}
         </div>
         <div className="flex flex-col gap-2.5 text-[13.5px]">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-zinc-600">Start</span>
+          <span className="font-mono text-[10.5px] text-zinc-600">Start</span>
           <Link href="/form" className="w-fit text-zinc-400 transition-colors hover:text-zinc-50">Analyze your data</Link>
           <a href="https://github.com/Abhayanthk/Retain_AI" target="_blank" rel="noreferrer" className="w-fit text-zinc-400 transition-colors hover:text-zinc-50">Original Retain AI project ↗</a>
         </div>

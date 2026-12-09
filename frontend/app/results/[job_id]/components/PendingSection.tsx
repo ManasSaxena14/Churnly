@@ -12,7 +12,7 @@ export function PendingSection({ title, tone, label }: { title: string; tone: To
           <SkeletonLine className="w-[85%]" />
           <SkeletonLine className="w-[40%]" />
         </div>
-        <div className="mt-4 flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-600">
+        <div className="mt-4 flex items-center gap-1.5 font-mono text-[10.5px] text-zinc-600">
           agents working
           <span className="inline-flex gap-0.5">
             <span className="h-1 w-1 animate-bounce rounded-full bg-zinc-500 [animation-delay:-0.3s]" />

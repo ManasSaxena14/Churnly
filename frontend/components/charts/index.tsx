@@ -80,7 +80,7 @@ export function LineChart({
           <g>
             <line x1={sx(base[hover].x)} x2={sx(base[hover].x)} y1={PT} y2={H - PB} stroke="rgba(255,255,255,0.18)" strokeDasharray="2 3" />
             {series.map((s, i) => s.points[hover] && (
-              <circle key={i} cx={sx(s.points[hover].x)} cy={sy(s.points[hover].y)} r="4" fill={s.color} stroke="#07080b" strokeWidth="2" />
+              <circle key={i} cx={sx(s.points[hover].x)} cy={sy(s.points[hover].y)} r="4" fill={s.color} stroke="#07090a" strokeWidth="2" />
             ))}
           </g>
         )}

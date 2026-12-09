@@ -117,7 +117,7 @@ function BrandPanel({ mode }: { mode: Mode }) {
             </li>
           ))}
         </ul>
-        <p className="mt-8 font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-600">Free · self-hosted accounts · your data stays on your server</p>
+        <p className="mt-8 font-mono text-[10.5px] text-zinc-600">Free · self-hosted accounts · your data stays on your server</p>
       </div>
     </aside>
   );
@@ -311,7 +311,7 @@ export function AuthScreen({ mode }: { mode: Mode }) {
               </button>
             </form>
 
-            <div data-auth className="my-7 flex items-center gap-3 text-[11px] uppercase tracking-[0.16em] text-zinc-600">
+            <div data-auth className="font-mono my-7 flex items-center gap-3 text-[11px] text-zinc-600">
               <span className="h-px flex-1 bg-white/8" /> or <span className="h-px flex-1 bg-white/8" />
             </div>
 

@@ -58,10 +58,10 @@ export function SimulationSection({ data, visible }: { data: SimulationData; vis
       {nInterventions > 0 && (
         <div className="rounded-[10px] border border-white/6 bg-white/[0.02] px-5 py-[18px]">
           <div className="mb-4 flex items-center justify-between">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-500">
+            <div className="font-mono text-[11px] font-normal text-zinc-500">
               What each intervention could realistically add
             </div>
-            <div className="text-[10px] uppercase tracking-[0.04em] text-zinc-600">0% — {Math.round(maxX)}% retention lift</div>
+            <div className="font-mono text-[10px] text-zinc-600">0% — {Math.round(maxX)}% retention lift</div>
           </div>
           {data.interventions.map((it, i) => {
             const startPct = (it.p10 / maxX) * 100;
@@ -72,7 +72,7 @@ export function SimulationSection({ data, visible }: { data: SimulationData; vis
                 <div>
                   <div className="text-[12.5px] text-zinc-50">{it.name || `Intervention ${i + 1}`}</div>
                   {it.lift_prior_anchor === "rag" && (
-                    <div className="mt-1 inline-flex items-center gap-1 text-[9.5px] uppercase tracking-[0.06em] text-teal-600">
+                    <div className="font-mono mt-1 inline-flex items-center gap-1 text-[9.5px] text-teal-600">
                       <span className="h-1 w-1 rounded-full bg-teal-600" />
                       based on published case studies
                     </div>

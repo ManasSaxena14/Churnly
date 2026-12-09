@@ -87,7 +87,7 @@ export default function DashboardPage() {
         </dl>
 
         <div className="mt-10 overflow-hidden rounded-2xl border border-white/8 bg-white/[0.015]">
-          <div className="grid grid-cols-[28px_minmax(0,2.2fr)_1fr_1fr_1fr_140px_36px] items-center gap-4 border-b border-white/6 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 max-lg:hidden">
+          <div className="grid grid-cols-[28px_minmax(0,2.2fr)_1fr_1fr_1fr_140px_36px] items-center gap-4 border-b border-white/6 px-5 py-3 font-mono text-[10px] text-zinc-500 max-lg:hidden">
             <span /><span>Analysis</span><span>Chance of leaving</span><span>High risk</span><span>Evidence</span><span>Customers staying</span><span />
           </div>
 
@@ -153,7 +153,7 @@ function CompareBar({ count, onCompare }: { count: number; onCompare: () => void
   });
   return (
     <div ref={el} className="fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
-      <div className="flex items-center gap-4 rounded-full border border-white/12 bg-[#0d0f14]/90 py-2 pl-5 pr-2 shadow-[0_20px_60px_-10px_rgba(134,184,171,0.4)] backdrop-blur-xl">
+      <div className="flex items-center gap-4 rounded-full border border-white/12 bg-[#0e1312]/90 py-2 pl-5 pr-2 shadow-[0_20px_60px_-10px_rgba(134,184,171,0.4)] backdrop-blur-xl">
         <span className="text-[13px] text-zinc-300">{count === 2 ? "2 analyses selected" : "Select one more to compare"}</span>
         <button type="button" disabled={count !== 2} onClick={onCompare}
           className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand px-4 text-[13px] font-semibold text-ink transition-opacity disabled:opacity-40">

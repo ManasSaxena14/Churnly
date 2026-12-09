@@ -12,7 +12,7 @@ import { Btn, MicroLabel, StatusDot, type Tone } from "./primitives";
 function ContextChip({ k, v, why }: { k: string; v: string; why: React.ReactNode }) {
   return (
     <div className="group relative inline-flex">
-      <span className="inline-flex max-w-full cursor-help items-center gap-1.5 rounded-full border border-white/6 bg-white/[0.02] px-[9px] py-1 text-[10px] font-medium uppercase tracking-[0.04em] text-zinc-400 transition-colors group-hover:border-white/12 group-hover:text-zinc-50">
+      <span className="font-mono inline-flex max-w-full cursor-help items-center gap-1.5 rounded-full border border-white/6 bg-white/[0.02] px-[9px] py-1 text-[10px] font-medium text-zinc-400 transition-colors group-hover:border-white/12 group-hover:text-zinc-50">
         <span className="text-zinc-500">{k}</span>
         <span className="text-[11px] font-medium normal-case tracking-normal text-zinc-50">{v}</span>
       </span>
@@ -54,7 +54,7 @@ export function Sidebar({
     ...(!ctx.canShip ? [{ k: "Can ship", v: "No", why: <>Steps that need engineering work are marked <em className="not-italic text-violet-600">&quot;Needs eng&quot;</em>.</> }] : []),
   ];
   return (
-    <aside className="sticky top-0 hidden h-screen w-60 flex-shrink-0 lg:flex flex-col gap-6 overflow-y-auto border-r border-white/6 bg-[#0a0b0e]/90 backdrop-blur-xl px-[18px] py-5">
+    <aside className="sticky top-0 hidden h-screen w-60 flex-shrink-0 lg:flex flex-col gap-6 overflow-y-auto border-r border-white/6 bg-[#0a0d0c]/90 backdrop-blur-xl px-[18px] py-5">
       <div className="flex items-center gap-2.5">
         <Link href="/" aria-label={`${BRAND.name} home`}><LogoMark className="h-6 w-6" /></Link>
         <div>
@@ -135,7 +135,7 @@ export function Sidebar({
                           />
                         );
                       })}
-                      <span className="ml-0.5 text-[9px] font-semibold uppercase tracking-[0.06em] text-purple-500">
+                      <span className="font-mono ml-0.5 text-[9px] font-normal text-purple-500">
                         run {forensicProgress.run}/{forensicProgress.total}
                       </span>
                     </span>

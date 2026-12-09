@@ -28,14 +28,14 @@ export function HITLModal({
 
   return (
     <div ref={root} data-lenis-prevent className="fixed inset-0 z-[60] grid place-items-center bg-[rgba(5,5,7,0.55)] p-4 backdrop-blur-[14px] backdrop-saturate-120 sm:p-10">
-      <div data-hitl="card" className="w-full max-w-[720px] overflow-hidden rounded-2xl border border-white/12 bg-[#0d0d10] shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(134,184,171,0.2),0_0_80px_-20px_rgba(134,184,171,0.4)]">
-        <div className="h-[3px] animate-rail-slide bg-[linear-gradient(90deg,transparent,#7c3aed,#7c3aed,transparent)] bg-[length:200%_100%]" />
+      <div data-hitl="card" className="w-full max-w-[720px] overflow-hidden rounded-2xl border border-white/12 bg-[#0e1312] shadow-[0_30px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(134,184,171,0.2),0_0_80px_-20px_rgba(134,184,171,0.4)]">
+        <div className="h-[3px] animate-rail-slide bg-[linear-gradient(90deg,transparent,#2dd4bf,#2dd4bf,transparent)] bg-[length:200%_100%]" />
         <div className="border-b border-white/6 px-8 pb-[18px] pt-7">
-          <div className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-violet-600">
-            <StatusDot tone="violet" pulse />
+          <div className="font-mono mb-3 flex items-center gap-2 text-[10px] font-normal text-brand">
+            <StatusDot tone="teal" pulse />
             Quick question · analysis paused
           </div>
-          <h3 className="mb-1.5 text-[22px] font-semibold leading-[1.25] tracking-[-0.02em]">
+          <h3 className="mb-1.5 font-display text-[32px] leading-[1.1]">
             A few quick questions to make your plan more accurate.
           </h3>
           <div className="text-[13px] text-zinc-400">{questions.length} questions · about 30 seconds · all optional</div>
@@ -43,11 +43,11 @@ export function HITLModal({
         <div className="px-8 py-2">
           {questions.map((q, i) => (
             <div key={i} data-hitl="q" className="flex gap-4 border-t border-white/6 py-[18px] first:border-t-0">
-              <div className="tnum mt-px grid h-6 w-6 flex-shrink-0 place-items-center rounded-md bg-violet-600/18 text-[11px] font-bold text-violet-300">{i + 1}</div>
+              <div className="tnum mt-px grid h-6 w-6 flex-shrink-0 place-items-center rounded-md bg-brand/15 text-[11px] font-bold text-brand">{i + 1}</div>
               <div className="flex-1">
                 <div className="mb-2.5 text-sm leading-normal text-zinc-50">{q}</div>
                 <input
-                  className="w-full border-0 border-b border-white/12 bg-transparent px-0 pb-2 pt-1.5 text-[13.5px] text-zinc-50 outline-none transition-colors duration-200 placeholder:text-zinc-600 focus:border-violet-600"
+                  className="w-full border-0 border-b border-white/12 bg-transparent px-0 pb-2 pt-1.5 text-[13.5px] text-zinc-50 outline-none transition-colors duration-200 placeholder:text-zinc-600 focus:border-brand"
                   placeholder="Your answer (or skip)…"
                   value={answers[i]}
                   disabled={submitting}
@@ -59,7 +59,7 @@ export function HITLModal({
         </div>
         <div className="flex items-center justify-between gap-4 border-t border-white/6 bg-violet-600/[0.025] px-8 pb-6 pt-[18px]">
           <div className="flex items-center gap-3.5">
-            <span className="tnum text-[11px] uppercase tracking-[0.04em] text-zinc-500">{filled} / {questions.length} answered</span>
+            <span className="font-mono tnum text-[11px] text-zinc-500">{filled} / {questions.length} answered</span>
             <button className="cursor-pointer text-xs text-zinc-400 transition-colors duration-150 hover:text-zinc-50 disabled:opacity-50" onClick={onSkipAll} disabled={submitting}>
               skip all →
             </button>

@@ -26,7 +26,7 @@ export const toneText: Record<Tone, string> = {
 
 export function Card({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <div className={cn("rounded-[10px] border border-white/6 bg-white/[0.02]", className)}>
+    <div className={cn("rounded-md border border-white/8 bg-white/[0.015]", className)}>
       {children}
     </div>
   );
@@ -60,7 +60,7 @@ export function Section({
     () => {
       if (!animate || prefersReducedMotion()) return;
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
-      tl.from("[data-sec='rule']", { scaleY: 0, transformOrigin: "top", duration: 0.6 })
+      tl.from("[data-sec='rule']", { scaleX: 0, duration: 0.9, ease: "expo.inOut" })
         .from("[data-sec='title']", { x: -12, opacity: 0, duration: 0.7 }, 0.05)
         .from("[data-sec='meta']", { opacity: 0, duration: 0.6 }, 0.2);
       const body = root.current?.querySelector("[data-sec='body']");
@@ -82,13 +82,13 @@ export function Section({
         className,
       )}
     >
-      <div className="mb-3.5 flex items-center gap-2.5">
-        <span data-sec="rule" className={cn("h-[18px] w-[3px] flex-shrink-0 rounded-full border-l-[3px]", sectionEdge[tone])} />
-        <h2 data-sec="title" className={cn("text-[15px] font-semibold leading-[1.15] tracking-[-0.01em]", titleClassName)}>
+      <div className="relative mb-5 flex items-baseline gap-3 border-t border-white/12 pt-4">
+        <span data-sec="rule" aria-hidden="true" className={cn("absolute -top-px left-0 h-px w-14 origin-left border-t", sectionEdge[tone])} />
+        <h2 data-sec="title" className={cn("font-display text-[30px] leading-[1.1] text-zinc-50", titleClassName)}>
           {title}
         </h2>
         {meta != null && (
-          <span data-sec="meta" className="tnum ml-auto text-[11px] uppercase tracking-[0.04em] text-zinc-500">{meta}</span>
+          <span data-sec="meta" className="tnum ml-auto font-mono text-[11px] text-zinc-500">{meta}</span>
         )}
       </div>
       <div data-sec="body">{children}</div>
@@ -100,7 +100,7 @@ export function Section({
 
 export function MicroLabel({ className, children }: { className?: string; children: React.ReactNode }) {
   return (
-    <div className={cn("text-[10px] font-semibold uppercase tracking-[0.1em] text-zinc-500", className)}>
+    <div className={cn("font-mono text-[11px] text-zinc-500", className)}>
       {children}
     </div>
   );
@@ -115,14 +115,14 @@ export function Stat({
   tone?: Tone; size?: "sm" | "md" | "lg"; className?: string;
 }) {
   const sizeCls = {
-    sm: "text-xl leading-[1.2]",
-    md: "text-[26px] leading-none",
-    lg: "text-[32px] leading-none",
+    sm: "text-[30px] leading-none",
+    md: "text-[42px] leading-none",
+    lg: "text-[56px] leading-none",
   }[size];
   return (
-    <div className={cn("rounded-[10px] border border-white/6 bg-white/[0.02] px-3.5 pb-4 pt-3.5 transition-[border-color,transform,background] duration-300 hover:-translate-y-0.5 hover:border-white/12 hover:bg-white/[0.035]", className)}>
+    <div className={cn("group/stat border-t border-white/12 pb-4 pt-3 transition-colors duration-300 hover:border-brand/60", className)}>
       <MicroLabel className="mb-2">{label}</MicroLabel>
-      <div className={cn("tnum font-bold tracking-[-0.025em] text-zinc-50", sizeCls, tone && toneText[tone])}>
+      <div className={cn("font-display tnum text-zinc-50", sizeCls, tone && toneText[tone])}>
         {typeof value === "string" || typeof value === "number" ? <CountUp value={value} /> : value}
       </div>
       {sub != null && <div className="tnum mt-1.5 text-[11px] text-zinc-500">{sub}</div>}
@@ -152,8 +152,8 @@ export function Chip({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border font-medium uppercase tracking-[0.06em]",
-        sm ? "h-[18px] px-1.5 text-[9px]" : "h-[22px] px-2 text-[10px]",
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border font-mono font-normal",
+        sm ? "h-[18px] px-1.5 text-[10px]" : "h-[22px] px-2.5 text-[11px]",
         chipTone[tone],
         className,
       )}
@@ -211,7 +211,7 @@ export function SkeletonLine({ className }: { className?: string }) {
 
 export function Insight({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mt-3.5 rounded-r-md border-l-2 border-amber-500 bg-amber-500/[0.03] px-3.5 py-2.5 text-[12.5px] leading-[1.55] text-zinc-300">
+    <div className="mt-3.5 border-l border-amber-500/70 bg-amber-500/[0.04] px-3.5 py-2.5 text-[12.5px] leading-[1.55] text-zinc-300">
       {children}
     </div>
   );
@@ -225,7 +225,7 @@ export function StatusBtn({
   return (
     <button
       className={cn(
-        "whitespace-nowrap rounded-md border px-[11px] py-[5px] text-[11px] font-medium tracking-[0.02em] transition-all duration-150 disabled:cursor-not-allowed",
+        "whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[11.5px] font-medium transition-all duration-150 disabled:cursor-not-allowed",
         variant === "ghost" && "border-white/6 bg-transparent text-zinc-400 hover:border-white/12 hover:bg-white/[0.02] hover:text-zinc-50",
         variant === "primary" && "border-zinc-50 bg-zinc-50 font-semibold text-black hover:bg-white",
         variant === "danger" && "border-rose-500/35 text-rose-300 hover:border-rose-500/60 hover:bg-rose-500/12 hover:text-rose-200 disabled:opacity-55",
@@ -246,7 +246,7 @@ export function Btn({
   return (
     <button
       className={cn(
-        "inline-flex h-9 items-center gap-2 rounded-lg border px-4 text-[13px] font-semibold tracking-[-0.005em] transition-all duration-150 disabled:cursor-not-allowed disabled:opacity-40",
+        "inline-flex h-9 items-center gap-2 rounded-full border px-5 text-[13px] font-medium transition-[background-color,border-color,transform] duration-200 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-40",
         variant === "solid" && "border-zinc-50 bg-zinc-50 text-black hover:bg-white",
         variant === "ghost" && "border-white/12 bg-transparent font-normal text-zinc-400 hover:border-white/20 hover:bg-white/[0.02] hover:text-zinc-50",
         className,
