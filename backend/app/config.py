@@ -228,6 +228,8 @@ def classify_error(e: Exception) -> Literal["rate_limit", "bad_key", "model_unav
 
 _MAX_TRANSIENT_RETRIES = int(os.getenv("LLM_MAX_TRANSIENT_RETRIES", "2"))
 LLM_TIMEOUT_S = float(os.getenv("LLM_TIMEOUT_S", "45"))
+# Total time one call may spend across retries, key rotation and fallbacks.
+LLM_CALL_BUDGET_S = float(os.getenv("LLM_CALL_BUDGET_S", "120"))
 # Free tiers limit requests per minute: when every key is rate-limited, wait
 # this long and retry the chain once before failing (0 = fail immediately).
 RATE_LIMIT_WAIT_S = float(os.getenv("LLM_RATE_LIMIT_WAIT_S", "30"))
@@ -354,6 +356,14 @@ class FailoverLLM:
 
         last_err: Exception | None = None
         first = self.chain[0]
+        started = time.monotonic()
+
+        def _check_budget():
+            if time.monotonic() - started > LLM_CALL_BUDGET_S:
+                raise RuntimeError(
+                    f"LLM call gave up after {LLM_CALL_BUDGET_S:g}s without a usable answer."
+                ) from last_err
+
         for target_i in range(self._target, len(self.chain)):
             if target_i != self._target:
                 self._target = target_i
@@ -371,11 +381,17 @@ class FailoverLLM:
             fallback_from = None if (provider, model) == first else f"{first[0]}:{first[1]}"
 
             while True:
+                _check_budget()
                 call_config, capture = obs.build_call_config(agent, config)
                 t0 = time.perf_counter()
                 try:
-                    with _semaphores.setdefault(provider, threading.BoundedSemaphore(_MAX_CONCURRENCY)):
+                    sem = _semaphores.setdefault(provider, threading.BoundedSemaphore(_MAX_CONCURRENCY))
+                    if not sem.acquire(timeout=LLM_CALL_BUDGET_S):
+                        raise RuntimeError(f"No free {provider} slot after {LLM_CALL_BUDGET_S:g}s.")
+                    try:
                         result = fn(self._llm, call_config)
+                    finally:
+                        sem.release()
                     obs.record_llm_call(
                         provider=provider, model=model, agent=agent,
                         latency_s=time.perf_counter() - t0,
