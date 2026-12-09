@@ -42,7 +42,7 @@ export function ResultTabs({ tab, onChange, analyticsReady }: { tab: ResultTab; 
           </button>
         );
       })}
-      <span ref={ind} className="absolute bottom-[-1px] left-0 h-[2px] rounded-full bg-gradient-to-r from-brand via-brand-2 to-brand-3 shadow-[0_0_12px_rgba(129,140,248,0.8)]" style={{ width: 0 }} />
+      <span ref={ind} className="absolute bottom-[-1px] left-0 h-[2px] rounded-full bg-brand " style={{ width: 0 }} />
     </div>
   );
 }

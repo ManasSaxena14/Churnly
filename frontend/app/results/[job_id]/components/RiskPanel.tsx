@@ -11,8 +11,8 @@ import { celebrate } from "@/lib/celebrate";
 
 const TIER = {
   high: { label: "High", cls: "border-rose-400/30 bg-rose-400/10 text-rose-300", bar: "from-rose-500 to-orange-400", color: "#fb7185" },
-  medium: { label: "Medium", cls: "border-amber-400/30 bg-amber-400/10 text-amber-300", bar: "from-amber-500 to-yellow-300", color: "#fbbf24" },
-  low: { label: "Low", cls: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300", bar: "from-emerald-500 to-teal-300", color: "#34d399" },
+  medium: { label: "Medium", cls: "border-amber-400/30 bg-amber-400/10 text-amber-300", bar: "from-amber-500 to-yellow-300", color: "#d9c48f" },
+  low: { label: "Low", cls: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300", bar: "from-emerald-500 to-teal-300", color: "#2dd4bf" },
 } as const;
 
 const money = (n: number) => (n >= 1e6 ? `$${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `$${(n / 1e3).toFixed(1)}k` : `$${n.toFixed(0)}`);
@@ -94,7 +94,7 @@ export function RiskPanel({ jobId }: { jobId: string }) {
       <div className="grid gap-3 lg:grid-cols-[auto_1fr_1fr]">
         <div className="flex items-center gap-5 rounded-2xl border border-white/8 bg-white/[0.02] p-5">
           <Ring parts={(["high", "medium", "low"] as const).map((t) => ({ label: t, value: s.tiers[t], color: TIER[t].color }))}
-            center={<div><div className="font-display text-[22px] font-semibold tnum"><CountUp value={s.active_customers.toLocaleString()} /></div><div className="text-[10px] uppercase tracking-[0.12em] text-zinc-500">customers</div></div>} />
+            center={<div><div className="font-sans text-[22px] font-semibold tnum"><CountUp value={s.active_customers.toLocaleString()} /></div><div className="font-mono text-[10px] text-zinc-500">customers</div></div>} />
           <div className="flex flex-col gap-2 text-[12.5px]">
             {(["high", "medium", "low"] as const).map((t) => (
               <button key={t} type="button" onClick={() => setTier(tier === t ? "" : t)}
@@ -108,12 +108,12 @@ export function RiskPanel({ jobId }: { jobId: string }) {
         </div>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-500">Likely to leave</div>
+            <div className="font-mono text-[10px] font-normal text-zinc-500">Likely to leave</div>
             <div className="mt-2 font-display text-[30px] font-semibold text-rose-300 tnum"><CountUp value={Math.round(s.expected_churners).toLocaleString()} /></div>
             <div className="font-mono text-[11px] text-zinc-500">in the next {report.horizon} · average risk {(s.mean_risk * 100).toFixed(1)}%</div>
           </div>
           <div className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-            <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-500">{s.value_column ? "Revenue at risk" : "Highest risk"}</div>
+            <div className="font-mono text-[10px] font-normal text-zinc-500">{s.value_column ? "Revenue at risk" : "Highest risk"}</div>
             <div className="mt-2 font-display text-[30px] font-semibold text-amber-200 tnum">
               {s.value_at_risk != null ? <CountUp value={money(s.value_at_risk)} /> : `${((rows[0]?.risk ?? 0) * 100).toFixed(0)}%`}
             </div>
@@ -121,17 +121,17 @@ export function RiskPanel({ jobId }: { jobId: string }) {
           </div>
         </div>
         <div className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-          <div className="mb-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-500">How risk is spread</div>
+          <div className="font-mono mb-3 text-[10px] font-normal text-zinc-500">How risk is spread</div>
           <Histogram
             bins={s.histogram.map((b) => ({ label: `${Math.round(b.from * 100)}`, value: b.count }))}
-            colorFor={(i) => (i >= 5 ? "linear-gradient(#fb7185,#f97316)" : i >= 2.5 ? "linear-gradient(#fbbf24,#facc15)" : "linear-gradient(#34d399,#2dd4bf)")}
+            colorFor={(i) => (i >= 5 ? "linear-gradient(#fb7185,#d9c48f)" : i >= 2.5 ? "linear-gradient(#d9c48f,#d9c48f)" : "linear-gradient(#2dd4bf,#2dd4bf)")}
           />
         </div>
       </div>
 
       {s.top_drivers.length > 0 && (
         <div className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-          <div className="mb-3 text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-500">What the riskiest 10% of customers have in common</div>
+          <div className="font-mono mb-3 text-[10px] font-normal text-zinc-500">What the riskiest 10% of customers have in common</div>
           <div className="flex flex-wrap gap-2">
             {s.top_drivers.map((d) => (
               <span key={d.driver} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-[12.5px] text-zinc-200">
@@ -154,7 +154,7 @@ export function RiskPanel({ jobId }: { jobId: string }) {
           {loading && <Loader2 className="h-3.5 w-3.5 animate-spin text-brand" />}
           <span className="ml-auto font-mono text-[11px] text-zinc-500">{report.total.toLocaleString()} customers</span>
         </div>
-        <div className="grid grid-cols-[minmax(0,1fr)_70px_minmax(0,1.2fr)_minmax(0,2fr)] gap-4 border-b border-white/6 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500 max-md:hidden">
+        <div className="grid grid-cols-[minmax(0,1fr)_70px_minmax(0,1.2fr)_minmax(0,2fr)] gap-4 border-b border-white/6 px-4 py-2 font-mono text-[10px] text-zinc-500 max-md:hidden">
           <span>Customer</span><span>Time as customer</span><span>Chance of leaving</span><span>Main reasons</span>
         </div>
         {rows.map((c) => (

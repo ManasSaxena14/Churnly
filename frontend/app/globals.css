@@ -12,13 +12,184 @@
   --container-app: clamp(80rem, 92vw, 132rem);
 }
 
+/* Nocturne Luxe palette: bone-and-ink neutrals, one luminous teal, sage and
+   champagne as the only secondary hues. Remapping Tailwind's scales here
+   re-skins every utility used across the app in one place. */
+@theme {
+  --color-violet-50: #f3f7f6;
+  --color-violet-100: #e4ecea;
+  --color-violet-200: #c8e0db;
+  --color-violet-300: #a7cdc6;
+  --color-violet-400: #86bbb1;
+  --color-violet-500: #66a99b;
+  --color-violet-600: #4f8c80;
+  --color-violet-700: #407268;
+  --color-violet-800: #325850;
+  --color-violet-900: #25413c;
+  --color-violet-950: #162724;
+  --color-indigo-50: #f3f7f6;
+  --color-indigo-100: #e4ecea;
+  --color-indigo-200: #c8e0db;
+  --color-indigo-300: #a7cdc6;
+  --color-indigo-400: #86bbb1;
+  --color-indigo-500: #66a99b;
+  --color-indigo-600: #4f8c80;
+  --color-indigo-700: #407268;
+  --color-indigo-800: #325850;
+  --color-indigo-900: #25413c;
+  --color-indigo-950: #162724;
+  --color-blue-50: #f3f7f6;
+  --color-blue-100: #e4ecea;
+  --color-blue-200: #c8e0db;
+  --color-blue-300: #a7cdc6;
+  --color-blue-400: #86bbb1;
+  --color-blue-500: #66a99b;
+  --color-blue-600: #4f8c80;
+  --color-blue-700: #407268;
+  --color-blue-800: #325850;
+  --color-blue-900: #25413c;
+  --color-blue-950: #162724;
+  --color-sky-50: #f3f7f6;
+  --color-sky-100: #e4ecea;
+  --color-sky-200: #c8e0db;
+  --color-sky-300: #a7cdc6;
+  --color-sky-400: #86bbb1;
+  --color-sky-500: #66a99b;
+  --color-sky-600: #4f8c80;
+  --color-sky-700: #407268;
+  --color-sky-800: #325850;
+  --color-sky-900: #25413c;
+  --color-sky-950: #162724;
+  --color-purple-50: #f7f6f2;
+  --color-purple-100: #eeeae2;
+  --color-purple-200: #e6dbc1;
+  --color-purple-300: #d7c69d;
+  --color-purple-400: #c8b179;
+  --color-purple-500: #b99b55;
+  --color-purple-600: #9c8040;
+  --color-purple-700: #7f6834;
+  --color-purple-800: #625028;
+  --color-purple-900: #483c1e;
+  --color-purple-950: #2b2412;
+  --color-fuchsia-50: #f7f6f2;
+  --color-fuchsia-100: #eeeae2;
+  --color-fuchsia-200: #e6dbc1;
+  --color-fuchsia-300: #d7c69d;
+  --color-fuchsia-400: #c8b179;
+  --color-fuchsia-500: #b99b55;
+  --color-fuchsia-600: #9c8040;
+  --color-fuchsia-700: #7f6834;
+  --color-fuchsia-800: #625028;
+  --color-fuchsia-900: #483c1e;
+  --color-fuchsia-950: #2b2412;
+  --color-pink-50: #f7f6f2;
+  --color-pink-100: #eeeae2;
+  --color-pink-200: #e6dbc1;
+  --color-pink-300: #d7c69d;
+  --color-pink-400: #c8b179;
+  --color-pink-500: #b99b55;
+  --color-pink-600: #9c8040;
+  --color-pink-700: #7f6834;
+  --color-pink-800: #625028;
+  --color-pink-900: #483c1e;
+  --color-pink-950: #2b2412;
+  --color-amber-50: #f8f6f1;
+  --color-amber-100: #f0ebe0;
+  --color-amber-200: #ebdcbc;
+  --color-amber-300: #e0c894;
+  --color-amber-400: #d6b671;
+  --color-amber-500: #cba34d;
+  --color-amber-600: #b28a34;
+  --color-amber-700: #92712a;
+  --color-amber-800: #735921;
+  --color-amber-900: #534018;
+  --color-amber-950: #33280f;
+  --color-orange-50: #f8f6f1;
+  --color-orange-100: #f0ebe0;
+  --color-orange-200: #ebdcbc;
+  --color-orange-300: #e0c894;
+  --color-orange-400: #d6b671;
+  --color-orange-500: #cba34d;
+  --color-orange-600: #b28a34;
+  --color-orange-700: #92712a;
+  --color-orange-800: #735921;
+  --color-orange-900: #534018;
+  --color-orange-950: #33280f;
+  --color-yellow-50: #f8f6f1;
+  --color-yellow-100: #f0ebe0;
+  --color-yellow-200: #ebdcbc;
+  --color-yellow-300: #e0c894;
+  --color-yellow-400: #d6b671;
+  --color-yellow-500: #cba34d;
+  --color-yellow-600: #b28a34;
+  --color-yellow-700: #92712a;
+  --color-yellow-800: #735921;
+  --color-yellow-900: #534018;
+  --color-yellow-950: #33280f;
+  --color-emerald-50: #f1f9f7;
+  --color-emerald-100: #e0f1ed;
+  --color-emerald-200: #b9efe4;
+  --color-emerald-300: #8fe5d4;
+  --color-emerald-400: #66dbc4;
+  --color-emerald-500: #3dd1b4;
+  --color-emerald-600: #2ab296;
+  --color-emerald-700: #22917a;
+  --color-emerald-800: #1a705e;
+  --color-emerald-900: #135346;
+  --color-emerald-950: #0c322a;
+  --color-teal-50: #f1f8f7;
+  --color-teal-100: #e0f0ee;
+  --color-teal-200: #baeee7;
+  --color-teal-300: #91e3d8;
+  --color-teal-400: #68d9ca;
+  --color-teal-500: #3fcfbc;
+  --color-teal-600: #2caf9e;
+  --color-teal-700: #248f81;
+  --color-teal-800: #1c6e63;
+  --color-teal-900: #145249;
+  --color-teal-950: #0c312c;
+  --color-zinc-50: #f2eee5;
+  --color-zinc-100: #e7e3d9;
+  --color-zinc-200: #d2cfc5;
+  --color-zinc-300: #b3b1a8;
+  --color-zinc-400: #8c8b84;
+  --color-zinc-500: #696963;
+  --color-zinc-600: #4b4d49;
+  --color-zinc-700: #313634;
+  --color-zinc-800: #1d2321;
+  --color-zinc-900: #121715;
+  --color-zinc-950: #0a0e0d;
+  --color-neutral-50: #f2eee5;
+  --color-neutral-100: #e7e3d9;
+  --color-neutral-200: #d2cfc5;
+  --color-neutral-300: #b3b1a8;
+  --color-neutral-400: #8c8b84;
+  --color-neutral-500: #696963;
+  --color-neutral-600: #4b4d49;
+  --color-neutral-700: #313634;
+  --color-neutral-800: #1d2321;
+  --color-neutral-900: #121715;
+  --color-neutral-950: #0a0e0d;
+  --color-gray-50: #f2eee5;
+  --color-gray-100: #e7e3d9;
+  --color-gray-200: #d2cfc5;
+  --color-gray-300: #b3b1a8;
+  --color-gray-400: #8c8b84;
+  --color-gray-500: #696963;
+  --color-gray-600: #4b4d49;
+  --color-gray-700: #313634;
+  --color-gray-800: #1d2321;
+  --color-gray-900: #121715;
+  --color-gray-950: #0a0e0d;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
   --font-mono: var(--nf-mono);
   --font-heading: var(--font-inter);
-  --font-display: var(--font-inter);
+  --font-display: var(--nf-serif);
   --font-serif: var(--nf-serif);
   --color-brand: var(--brand);
   --color-brand-2: var(--brand-2);
@@ -63,41 +234,41 @@
 }
 
 :root {
-  --brand: #5eead4;      /* teal — retained */
-  --brand-2: #818cf8;    /* indigo — reasoning */
-  --brand-3: #e879f9;    /* fuchsia — insight */
-  --ink: #07080b;
-  --background: #07080b;
-  --foreground: #fafafa;
-  --card: #141416;
-  --card-foreground: #fafafa;
-  --popover: #141416;
-  --popover-foreground: #fafafa;
-  --primary: #fafafa;
+  --brand: #2dd4bf;      /* teal — the retained */
+  --brand-2: #86b8ab;    /* sage — reasoning */
+  --brand-3: #d9c48f;    /* champagne — insight */
+  --ink: #07090a;
+  --background: #07090a;
+  --foreground: #ece8df;
+  --card: #0e1312;
+  --card-foreground: #ece8df;
+  --popover: #0e1312;
+  --popover-foreground: #ece8df;
+  --primary: #ece8df;
   --primary-foreground: #09090b;
-  --secondary: #141416;
+  --secondary: #0e1312;
   --secondary-foreground: #a1a1aa;
-  --muted: #141416;
+  --muted: #0e1312;
   --muted-foreground: #71717a;
-  --accent: #1e1e21;
+  --accent: #181e1c;
   --accent-foreground: #fafafa;
   --destructive: #dc2626;
-  --border: #1e1e21;
-  --input: #1e1e21;
+  --border: #1b2221;
+  --input: #1b2221;
   --ring: #3f3f46;
   --chart-1: #a1a1aa;
   --chart-2: #71717a;
   --chart-3: #52525b;
   --chart-4: #3f3f46;
   --chart-5: #27272a;
-  --radius: 0.5rem;
-  --sidebar: #141416;
+  --radius: 0.3rem;
+  --sidebar: #0a0d0c;
   --sidebar-foreground: #fafafa;
   --sidebar-primary: #fafafa;
   --sidebar-primary-foreground: #09090b;
-  --sidebar-accent: #1e1e21;
+  --sidebar-accent: #181e1c;
   --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: #1e1e21;
+  --sidebar-border: #1b2221;
   --sidebar-ring: #3f3f46;
 }
 
@@ -110,8 +281,15 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
   }
-  /* Geist display sizes read best slightly tighter. */
-  h1, h2, h3, .font-display { font-feature-settings: "ss01", "ss02"; }
+  /* Display type is Instrument Serif: one weight, so the utility's semibold
+     must never reach it (that would synthesise a faux bold). */
+  h1, h2, h3 { font-feature-settings: "ss01", "ss02"; }
+}
+
+.font-display {
+  font-weight: 400 !important;
+  letter-spacing: -0.012em !important;
+  font-optical-sizing: auto;
 }
 
 /* Tabular numerals for metric-heavy UI — used across the results dashboard. */
@@ -121,7 +299,7 @@
 }
 
 /* Shared animations for the results dashboard. `--glow` is set per element
-   (e.g. [--glow:rgba(168,85,247,0.55)]) so one keyframe serves every accent. */
+   (e.g. [--glow:rgba(217,196,143,0.55)]) so one keyframe serves every accent. */
 @theme {
   --animate-glow-ping: glow-ping 1.6s ease-out infinite;
   --animate-shimmer: shimmer 1.6s linear infinite;
@@ -156,20 +334,41 @@
   }
 }
 
+html, body { overflow-x: clip; }
+
+/* Interaction baseline: every button and pill link presses in, and keyboard
+   focus is always visible and instant. */
+:where(button, a[class*="rounded-full"], [role="button"]):not(:disabled):active {
+  transform: scale(0.97);
+}
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid rgba(45, 212, 191, 0.7);
+  outline-offset: 2px;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #27272a; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
-::selection { background: rgba(255, 255, 255, 0.15); }
+::-webkit-scrollbar-thumb { background: #232b29; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #34403d; }
+::selection { background: rgba(45, 212, 191, 0.28); color: #f2eee5; }
 
 /* ═══════════════════════════════════════════════════
    Churnly — landing + shared effects
    ═══════════════════════════════════════════════════ */
 
 /* App backdrop (class kept as `.grain` so every page root picks it up):
-   a soft light from the top and a fine grid that fades out — calm, static,
-   and the same on every page. Sits behind content via isolation. */
+   a single cold-green pool of light from the top, hairline columns that fade
+   out, and fine film grain. Static, identical on every page. */
 .grain { isolation: isolate; }
 .grain::before,
 .grain::after {
@@ -180,42 +379,20 @@
   pointer-events: none;
 }
 .grain::before {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 64px 64px;
-  background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, #000 10%, transparent 75%);
-  mask-image: radial-gradient(ellipse 75% 55% at 50% 0%, #000 10%, transparent 75%);
+  background-image: linear-gradient(90deg, rgba(236, 232, 223, 0.035) 1px, transparent 1px);
+  background-size: calc(100% / 6) 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
 }
 .grain::after {
   background:
-    radial-gradient(ellipse 70% 45% at 50% -8%, rgba(129, 140, 248, 0.11), transparent 70%),
-    radial-gradient(ellipse 40% 30% at 50% -5%, rgba(255, 255, 255, 0.05), transparent 70%),
-    linear-gradient(to bottom, transparent 60%, rgba(0, 0, 0, 0.35));
+    radial-gradient(ellipse 60% 38% at 50% -10%, rgba(45, 212, 191, 0.07), transparent 70%),
+    linear-gradient(to bottom, transparent 70%, rgba(0, 0, 0, 0.4));
 }
 
-/* Gradient text used for the accent words in headlines. */
-.text-brand-gradient {
-  background: linear-gradient(100deg, #99f6e4 0%, #5eead4 40%, #a5b4fc 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Moving sheen across gradient text — the "AI" shimmer on hero accent words. */
-.text-shimmer {
-  background: linear-gradient(100deg, #5eead4 0%, #a5b4fc 35%, #ffffff 50%, #a5b4fc 65%, #5eead4 100%);
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer-text 9s linear infinite;
-}
-@keyframes shimmer-text {
-  from { background-position: 100% 0; }
-  to { background-position: -150% 0; }
-}
+/* Accent words: solid teal, no gradient. */
+.text-brand-gradient { color: #2dd4bf; }
+.text-shimmer { color: #2dd4bf; }
 
 /* Rotating gradient hairline — badges and the prompt bar. */
 @layer components {
@@ -231,7 +408,7 @@
   padding: 1px;
   border-radius: inherit;
   pointer-events: none;
-  background: conic-gradient(from var(--cta-angle), transparent 0 60%, #5eead4 75%, #a5b4fc 82%, transparent 90%);
+  background: conic-gradient(from var(--cta-angle), transparent 0 65%, #2dd4bf 85%, transparent 95%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -264,7 +441,7 @@
   z-index: -1;
   opacity: 0;
   transition: opacity 0.3s ease;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(94, 234, 212, 0.10), transparent 45%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(45, 212, 191, 0.07), transparent 45%);
 }
 .spotlight:hover::before { opacity: 1; }
 
@@ -279,7 +456,7 @@
   border-radius: inherit;
   padding: 1px;
   pointer-events: none;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(94, 234, 212, 0.55), rgba(255, 255, 255, 0.06) 60%);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(45, 212, 191, 0.5), rgba(236, 232, 223, 0.06) 60%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -305,7 +482,7 @@
   padding: 1px;
   border-radius: inherit;
   pointer-events: none;
-  background: conic-gradient(from var(--cta-angle), #5eead4, #a5b4fc, #5eead4 40%, rgba(255, 255, 255, 0.15) 60%, #5eead4);
+  background: conic-gradient(from var(--cta-angle), #2dd4bf, #99f6e4 30%, #2dd4bf 50%, rgba(236, 232, 223, 0.15) 70%, #2dd4bf);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -320,7 +497,7 @@
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(closest-side, rgba(94, 234, 212, 0.3), transparent);
+  background: radial-gradient(closest-side, rgba(45, 212, 191, 0.28), transparent);
   filter: blur(10px);
   opacity: 0.25;
   transition: opacity 0.3s ease;
@@ -371,8 +548,8 @@
   to { transform: translateY(-100%); visibility: hidden; }
 }
 @keyframes mark-bloom {
-  from { opacity: 0; transform: scale(0.6) rotate(-40deg); filter: drop-shadow(0 0 0 rgba(232,121,249,0)); }
-  to { opacity: 1; transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 18px rgba(232,121,249,0.55)); }
+  from { opacity: 0; transform: scale(0.6) rotate(-40deg); filter: drop-shadow(0 0 0 rgba(45,212,191,0)); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 18px rgba(45,212,191,0.5)); }
 }
 @keyframes glow-bloom { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
 @keyframes sweep { to { left: 120%; } }
@@ -416,7 +593,7 @@
 @keyframes sv-strike { 0%, 28% { transform: scaleX(0); } 36%, 88% { transform: scaleX(1); } 96%, 100% { transform: scaleX(0); } }
 @keyframes sv-travel { 0% { opacity: 0; transform: translate(0, 0); } 6% { opacity: 1; } 30% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 36%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)); } }
 @keyframes sv-dot    { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
-@keyframes sv-glow   { 0%, 100% { box-shadow: 0 0 0 0 rgba(232, 121, 249, 0); } 50% { box-shadow: 0 0 24px 2px rgba(232, 121, 249, 0.35); } }
+@keyframes sv-glow   { 0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0); } 50% { box-shadow: 0 0 24px 2px rgba(45, 212, 191, 0.3); } }
 @keyframes sv-typing { 0%, 12% { opacity: 0; } 16%, 26% { opacity: 1; } 30%, 100% { opacity: 0; } }
 @keyframes sv-grow   { 0%, 3% { transform: scaleY(0); } 30%, 88% { transform: scaleY(1); } 98%, 100% { transform: scaleY(0); } }
 @keyframes sv-grow-x { 0%, 4% { transform: scaleX(0); } 24%, 88% { transform: scaleX(1); } 98%, 100% { transform: scaleX(0); } }

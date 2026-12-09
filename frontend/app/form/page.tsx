@@ -74,7 +74,7 @@ const STEPS = [
 
 function QuestionTitle({ children, required = true }: { children: React.ReactNode; required?: boolean }) {
   return (
-    <h2 data-step-item className="mb-2 flex flex-wrap items-center gap-1 font-display text-[22px] font-semibold leading-[1.3] tracking-[-0.02em] text-zinc-50">
+    <h2 data-step-item className="mb-2 flex flex-wrap items-center gap-1 font-display text-[34px] leading-[1.1] text-zinc-50">
       {children}
       {required && <span className="ml-0.5 text-[18px] leading-none text-brand">*</span>}
     </h2>
@@ -86,7 +86,7 @@ function Hint({ children }: { children: React.ReactNode }) {
 }
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
-  return <p data-step-item className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500">{children}</p>;
+  return <p data-step-item className="mb-3 font-mono text-[11px] text-zinc-500">{children}</p>;
 }
 
 function Divider() {
@@ -115,7 +115,7 @@ function OptionCard({
       className={cn(
         "group relative flex items-start gap-3 rounded-xl border px-4 py-3 text-left text-[14px] transition-all duration-200 active:scale-[0.98]",
         selected
-          ? "border-brand/50 bg-brand/[0.07] text-zinc-50 shadow-[0_0_0_1px_rgba(94,234,212,0.15),0_8px_30px_-12px_rgba(94,234,212,0.35)]"
+          ? "border-brand/50 bg-brand/[0.07] text-zinc-50 shadow-[0_0_0_1px_rgba(45,212,191,0.15),0_8px_30px_-12px_rgba(45,212,191,0.35)]"
           : disabled
             ? "cursor-not-allowed border-white/5 text-zinc-600"
             : "border-white/8 bg-white/[0.015] text-zinc-300 hover:-translate-y-px hover:border-white/16 hover:bg-white/[0.035]",
@@ -438,7 +438,7 @@ export default function FormPage() {
                     <Upload className="h-5 w-5 text-zinc-400 group-hover:text-brand" />
                   </div>
                   <p className="text-[14px] text-zinc-400">Drop a CSV here or <span className="text-zinc-50 underline decoration-white/20 underline-offset-4">browse</span></p>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-600">.csv · up to 25 MB</p>
+                  <p className="font-mono text-[11px] text-zinc-600">.csv · up to 25 MB</p>
                 </div>
               )}
             </div>
@@ -578,7 +578,7 @@ export default function FormPage() {
                     )}>
                     {sel && <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-brand/20 blur-2xl" />}
                     <div className="flex items-center justify-between">
-                      <span className="font-display text-[17px] font-semibold text-zinc-50">{o.t}</span>
+                      <span className="font-sans text-[17px] font-semibold text-zinc-50">{o.t}</span>
                       <span className="font-mono text-[11px] text-zinc-500">{o.time}</span>
                     </div>
                     <p className="mt-2 text-[13px] leading-[1.6] text-zinc-400">{o.d}</p>
@@ -603,7 +603,7 @@ export default function FormPage() {
 
       {/* mobile progress bar */}
       <div className="fixed inset-x-0 top-0 z-50 h-[3px] bg-white/[0.04] lg:hidden">
-        <div data-rail="bar" className="h-full origin-left scale-x-0 bg-gradient-to-r from-brand to-violet-400" />
+        <div data-rail="bar" className="h-full origin-left scale-x-0 bg-brand" />
       </div>
 
       <header className="sticky top-0 z-40 border-b border-white/6 bg-ink/75 backdrop-blur-xl">
@@ -627,7 +627,7 @@ export default function FormPage() {
         <aside className="sticky top-32 hidden h-fit w-64 flex-shrink-0 lg:block 2xl:w-72">
           <div className="relative pl-6">
             <div className="absolute bottom-2 left-[5px] top-2 w-px bg-white/8" />
-            <div data-rail="fill" className="absolute bottom-2 left-[5px] top-2 w-px origin-top scale-y-0 bg-gradient-to-b from-brand to-violet-400" />
+            <div data-rail="fill" className="absolute bottom-2 left-[5px] top-2 w-px origin-top scale-y-0 bg-brand" />
             <ol className="flex flex-col gap-6">
               {STEPS.map((s, i) => {
                 const state = i === step ? "active" : i <= maxStep ? "reachable" : "locked";
@@ -635,7 +635,7 @@ export default function FormPage() {
                   <li key={s.label} className="relative">
                     <span className={cn(
                       "absolute -left-6 top-1 h-[11px] w-[11px] rounded-full border-2 transition-all duration-500",
-                      i < step || (i <= maxStep && i !== step) ? "border-brand bg-brand" : i === step ? "border-brand bg-ink shadow-[0_0_0_4px_rgba(94,234,212,0.15)]" : "border-zinc-700 bg-ink",
+                      i < step || (i <= maxStep && i !== step) ? "border-brand bg-brand" : i === step ? "border-brand bg-ink shadow-[0_0_0_4px_rgba(45,212,191,0.15)]" : "border-zinc-700 bg-ink",
                     )} />
                     <button type="button" onClick={() => { if (i <= maxStep) go(i); }}
                       className={cn("text-left text-[14px] transition-colors", state === "active" ? "font-medium text-zinc-50" : state === "reachable" ? "text-zinc-400 hover:text-zinc-200" : "cursor-default text-zinc-600")}>
@@ -648,14 +648,14 @@ export default function FormPage() {
             </ol>
           </div>
           <div className="mt-10 rounded-2xl border border-white/8 bg-white/[0.02] p-4">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-brand">Why we ask</p>
+            <p className="font-mono text-[10.5px] text-brand">Why we ask</p>
             <p className="mt-2 text-[13px] leading-[1.65] text-zinc-400">{STEPS[step].why}</p>
           </div>
         </aside>
 
         {/* step content */}
         <div ref={panelRef} key={step} className="w-full min-w-0 max-w-[680px] flex-1 xl:max-w-[760px] 2xl:max-w-[880px]">
-          <p data-step-item className="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-brand">
+          <p data-step-item className="mb-3 font-mono text-[12px] text-brand">
             Step {step + 1} · {STEPS[step].label}
           </p>
           {renderStep()}
@@ -664,7 +664,7 @@ export default function FormPage() {
         {/* what you get — fills the right side on wide screens */}
         <aside className="sticky top-32 ml-auto hidden h-fit w-72 flex-shrink-0 min-[1440px]:block">
           <div className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-            <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-brand">What you&apos;ll get</p>
+            <p className="font-mono text-[10.5px] text-brand">What you&apos;ll get</p>
             <ul className="mt-4 flex flex-col gap-3.5">
               {OUTCOMES.map(([title, body]) => (
                 <li key={title} className="flex gap-3">
@@ -677,8 +677,8 @@ export default function FormPage() {
               ))}
             </ul>
             <div className="mt-5 grid grid-cols-2 gap-2 border-t border-white/6 pt-4">
-              <div><p className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-600">Typical run</p><p className="mt-1 text-[13px] text-zinc-200">~2 minutes</p></div>
-              <div><p className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-600">Your data</p><p className="mt-1 text-[13px] text-zinc-200">Stays private</p></div>
+              <div><p className="font-mono text-[10px] text-zinc-600">Typical run</p><p className="mt-1 text-[13px] text-zinc-200">~2 minutes</p></div>
+              <div><p className="font-mono text-[10px] text-zinc-600">Your data</p><p className="mt-1 text-[13px] text-zinc-200">Stays private</p></div>
             </div>
           </div>
         </aside>

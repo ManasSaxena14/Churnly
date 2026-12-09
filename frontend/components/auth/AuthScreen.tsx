@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { AlertCircle, ArrowLeft, ArrowRight, BadgeCheck, Bot, Check, Eye, EyeOff, KeyRound, Loader2, Lock, Mail, Play, Sigma, User, Users } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
-import { NeuralScene } from "@/components/three/lazy";
+import { SurvivalCurve } from "@/components/landing/SurvivalCurve";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { AuthError, safeNext, useAuth } from "@/lib/auth";
 import { BRAND } from "@/lib/brand";
@@ -48,7 +48,7 @@ function Field({
       </div>
       <div className={cn(
         "group relative flex items-center rounded-xl border bg-white/[0.03] transition-all duration-200",
-        error ? "border-rose-400/60 shadow-[0_0_0_3px_rgba(251,113,133,0.12)]" : "border-white/10 focus-within:border-brand/60 focus-within:shadow-[0_0_0_3px_rgba(94,234,212,0.12)] hover:border-white/20",
+        error ? "border-rose-400/60 shadow-[0_0_0_3px_rgba(251,113,133,0.12)]" : "border-white/10 focus-within:border-brand/60 focus-within:shadow-[0_0_0_3px_rgba(45,212,191,0.12)] hover:border-white/20",
       )}>
         <Icon className={cn("pointer-events-none absolute left-3.5 h-4 w-4 transition-colors", error ? "text-rose-300" : "text-zinc-500 group-focus-within:text-brand")} />
         <input
@@ -65,7 +65,6 @@ function Field({
 
 function BrandPanel({ mode }: { mode: Mode }) {
   const root = useRef<HTMLDivElement>(null);
-  const progress = useRef(0.35);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -85,16 +84,16 @@ function BrandPanel({ mode }: { mode: Mode }) {
   );
 
   return (
-    <aside ref={root} className="relative hidden overflow-hidden border-r border-white/8 bg-[#06070a] lg:flex lg:flex-col">
-      <NeuralScene progressRef={progress} className="absolute inset-0 opacity-80" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_30%_60%,rgba(6,7,10,0.92),rgba(6,7,10,0.55)_55%,transparent)]" />
+    <aside ref={root} className="relative hidden overflow-hidden border-r border-white/8 bg-[#07090a] lg:flex lg:flex-col">
+      <SurvivalCurve className="pointer-events-none absolute inset-x-0 top-[6%] h-[46%] w-full opacity-70 [mask-image:linear-gradient(90deg,transparent,#000_18%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_30%_70%,rgba(7,9,10,0.92),rgba(7,9,10,0.5)_55%,transparent)]" />
       <div className="relative z-10 flex flex-1 flex-col p-10 xl:p-14">
         <Logo />
         <div data-bp="head" className="mt-auto max-w-md">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand">{mode === "signup" ? "Start free" : "Welcome back"}</p>
-          <h2 className="mt-3 font-display text-[38px] font-semibold leading-[1.05] tracking-[-0.04em] text-zinc-50">
+          <p className="font-mono text-[12px] text-brand">{mode === "signup" ? "Start free" : "Welcome back"}</p>
+          <h2 className="mt-3 font-display text-[56px] leading-[1] text-zinc-50">
             Find out why customers leave.{" "}
-            <span className="font-serif font-normal italic text-brand-gradient">Keep them.</span>
+            <em className="text-brand">Keep them.</em>
           </h2>
           <p className="mt-4 text-[14.5px] leading-[1.7] text-zinc-400">{BRAND.description}</p>
         </div>
@@ -102,10 +101,10 @@ function BrandPanel({ mode }: { mode: Mode }) {
           {FEATURES.map(({ icon: Icon, title, body }, i) => (
             <li key={title} data-bp="feat">
               <button type="button" onClick={() => setActive(i)}
-                className={cn("flex w-full items-start gap-3 rounded-2xl border px-4 py-3 text-left transition-all duration-500",
+                className={cn("flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-left transition-all duration-500",
                   active === i ? "border-white/12 bg-white/[0.05]" : "border-transparent hover:bg-white/[0.02]")}>
                 <span className={cn("mt-0.5 grid h-8 w-8 flex-shrink-0 place-items-center rounded-xl transition-colors duration-500",
-                  active === i ? "bg-gradient-to-br from-brand via-brand-2 to-brand-3 text-ink" : "bg-white/[0.05] text-zinc-400")}>
+                  active === i ? "bg-brand text-ink" : "bg-white/[0.05] text-zinc-400")}>
                   <Icon className="h-4 w-4" />
                 </span>
                 <span>
@@ -118,7 +117,7 @@ function BrandPanel({ mode }: { mode: Mode }) {
             </li>
           ))}
         </ul>
-        <p className="mt-8 font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-600">Free · self-hosted accounts · your data stays on your server</p>
+        <p className="mt-8 font-mono text-[10.5px] text-zinc-600">Free · self-hosted accounts · your data stays on your server</p>
       </div>
     </aside>
   );
@@ -204,7 +203,7 @@ export function AuthScreen({ mode }: { mode: Mode }) {
       <BrandPanel mode={mode} />
 
       <main className="relative flex flex-col px-4 py-6 sm:px-10">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_70%_0%,rgba(129,140,248,0.08),transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_70%_0%,rgba(134,184,171,0.08),transparent_70%)]" />
         <div className="relative flex items-center justify-between">
           <div className="lg:hidden"><Logo /></div>
           <Link href="/" className="group hidden items-center gap-1.5 text-[13px] text-zinc-500 transition-colors hover:text-zinc-100 lg:inline-flex">
@@ -312,7 +311,7 @@ export function AuthScreen({ mode }: { mode: Mode }) {
               </button>
             </form>
 
-            <div data-auth className="my-7 flex items-center gap-3 text-[11px] uppercase tracking-[0.16em] text-zinc-600">
+            <div data-auth className="font-mono my-7 flex items-center gap-3 text-[11px] text-zinc-600">
               <span className="h-px flex-1 bg-white/8" /> or <span className="h-px flex-1 bg-white/8" />
             </div>
 

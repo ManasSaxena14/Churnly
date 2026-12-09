@@ -6,7 +6,7 @@ export const API_BASE = "/api";
 // Demo defaults — pre-fill the questionnaire so a one-click demo runs the full
 // pipeline against the bundled 300-row churn dataset. Shape mirrors FormData in
 // app/form/page.tsx; sessionStorage key matches the one the form reads on mount.
-export const DEMO_FORM_STATE = {
+const DEMO_FORM_STATE = {
   businessContext:
     "Subscription-based digital service with three plan tiers (Basic / Standard / Premium) and three contract cadences (Monthly / Quarterly / Annual). Customers self-onboard, billing is automated, support is mixed CSM + self-serve. Working with a diagnostic sample of 300 customers — stratified across tenure buckets and Plan×Contract cells, oversampled on the first-90-day cohort, and feature-diverse sampled so every CoxPH driver has meaningful variance.",
   csvFile: null,

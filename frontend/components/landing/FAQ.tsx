@@ -58,7 +58,7 @@ function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; o
   return (
     <div className={cn("rounded-2xl border transition-colors duration-300", open ? "border-white/14 bg-white/[0.035]" : "border-white/6 bg-white/[0.015] hover:border-white/12")}>
       <button type="button" onClick={onToggle} aria-expanded={open} className="flex w-full items-center gap-4 px-6 py-5 text-left">
-        <span className="flex-1 font-display text-[17px] font-medium tracking-[-0.01em] text-zinc-100">{q}</span>
+        <span className="flex-1 font-sans text-[17px] font-medium tracking-[-0.01em] text-zinc-100">{q}</span>
         <span className={cn("grid h-8 w-8 flex-shrink-0 place-items-center rounded-full border transition-colors", open ? "border-brand/50 bg-brand/10" : "border-white/10")}>
           <Plus ref={icon} className={cn("h-4 w-4", open ? "text-brand" : "text-zinc-400")} />
         </span>
@@ -75,7 +75,7 @@ export function FAQ() {
   return (
     <section id="faq" className="mx-auto grid max-w-site gap-12 px-4 py-28 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
       <div>
-        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-brand">FAQ</p>
+        <p className="font-mono text-[12px] text-brand">FAQ</p>
         <SplitReveal className="mt-3 font-display text-[34px] font-semibold leading-[1.05] tracking-[-0.035em] text-zinc-50 sm:text-[44px]">
           Questions, <span data-keep className="inline-block font-serif font-normal italic text-zinc-400">answered.</span>
         </SplitReveal>

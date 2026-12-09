@@ -74,7 +74,7 @@ function SurvivalSparkline({ data, currentMonth }: { data: ChurnProfile; current
         <path d={linePath} fill="none" stroke="rgba(96,165,250,0.95)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
       </g>
       <line x1={cx} y1={PAD_Y} x2={cx} y2={H - PAD_Y} stroke="rgba(255,255,255,0.18)" strokeWidth="1" strokeDasharray="2 3" vectorEffect="non-scaling-stroke" />
-      <circle cx={cx} cy={cy} r="3.5" fill="#60a5fa" stroke="rgba(0,0,0,0.55)" strokeWidth="1" />
+      <circle cx={cx} cy={cy} r="3.5" fill="#2dd4bf" stroke="rgba(0,0,0,0.55)" strokeWidth="1" />
     </svg>
   );
 }
@@ -134,7 +134,7 @@ export function ChurnProfileSection({ data, ctx, visible }: { data: ChurnProfile
               value={month}
               onChange={(e) => setMonth(Number(e.target.value))}
             />
-            <div className="mt-2 flex justify-between text-[10px] uppercase tracking-[0.04em] text-zinc-500">
+            <div className="font-mono mt-2 flex justify-between text-[10px] text-zinc-500">
               <span>Month 1</span>
               <span className="tnum">Month {month}</span>
               <span>Month {data.max_tenure}</span>
@@ -148,7 +148,7 @@ export function ChurnProfileSection({ data, ctx, visible }: { data: ChurnProfile
               { label: "Final retention", val: `${Math.round((1 - data.churn_probability / 100) * 100)}%` },
             ].map((s, i) => (
               <div key={s.label} className={cn("flex min-w-0 flex-1 flex-col gap-[3px]", i > 0 && "ml-3.5 border-l border-white/6 pl-3.5")}>
-                <span className="text-[9.5px] font-semibold uppercase tracking-[0.1em] text-zinc-500">{s.label}</span>
+                <span className="font-mono text-[9.5px] font-normal text-zinc-500">{s.label}</span>
                 <span className="tnum whitespace-nowrap text-[13px] font-semibold text-zinc-50">{s.val}</span>
               </div>
             ))}
@@ -174,7 +174,7 @@ export function ChurnProfileSection({ data, ctx, visible }: { data: ChurnProfile
             >
               {milestones.map((m) => (
                 <div key={m.key} className="rounded-md border border-white/6 bg-white/[0.015] px-1.5 py-2.5 text-center">
-                  <div className="mb-1 text-[10px] uppercase tracking-[0.04em] text-zinc-500">{m.label}</div>
+                  <div className="font-mono mb-1 text-[10px] text-zinc-500">{m.label}</div>
                   <div className={cn("tnum text-[17px] font-bold tracking-[-0.02em]", retentionToneClass(m.val))}>
                     {Math.round(m.val * 100)}%
                   </div>
@@ -198,7 +198,7 @@ export function ChurnProfileSection({ data, ctx, visible }: { data: ChurnProfile
                   key={i}
                   className={cn(
                     "flex min-w-0 flex-1 items-center justify-between gap-3.5 rounded-[10px] border border-white/6 bg-white/[0.02] px-4 py-3",
-                    isFocus && "border-purple-500/50 shadow-[inset_0_0_0_1px_rgba(168,85,247,0.15)]",
+                    isFocus && "border-purple-500/50 shadow-[inset_0_0_0_1px_rgba(217,196,143,0.15)]",
                   )}
                 >
                   <div className="flex min-w-0 flex-col gap-[3px]">

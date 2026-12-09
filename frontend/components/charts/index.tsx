@@ -80,7 +80,7 @@ export function LineChart({
           <g>
             <line x1={sx(base[hover].x)} x2={sx(base[hover].x)} y1={PT} y2={H - PB} stroke="rgba(255,255,255,0.18)" strokeDasharray="2 3" />
             {series.map((s, i) => s.points[hover] && (
-              <circle key={i} cx={sx(s.points[hover].x)} cy={sy(s.points[hover].y)} r="4" fill={s.color} stroke="#07080b" strokeWidth="2" />
+              <circle key={i} cx={sx(s.points[hover].x)} cy={sy(s.points[hover].y)} r="4" fill={s.color} stroke="#07090a" strokeWidth="2" />
             ))}
           </g>
         )}
@@ -99,7 +99,7 @@ export function LineChart({
 }
 
 /* ── Sparkline ────────────────────────────────────────────────────── */
-export function Sparkline({ values, color = "#5eead4", className }: { values: number[]; color?: string; className?: string }) {
+export function Sparkline({ values, color = "#2dd4bf", className }: { values: number[]; color?: string; className?: string }) {
   const W = 120, H = 32;
   if (values.length < 2) return <div className={cn("h-8 w-[120px]", className)} />;
   const min = Math.min(...values), max = Math.max(...values);
@@ -127,7 +127,7 @@ export function Histogram({ bins, colorFor, label }: { bins: { label: string; va
     <div ref={root}>
       <div className="flex h-28 items-end gap-1.5">
         {bins.map((b, i) => (
-          <div key={i} className="group relative flex flex-1 flex-col items-center justify-end">
+          <div key={i} className="group relative flex h-full flex-1 flex-col items-center justify-end">
             <span className="tnum pointer-events-none absolute -top-5 font-mono text-[10px] text-zinc-400 opacity-0 transition-opacity group-hover:opacity-100">{label ? label(b.value) : b.value}</span>
             <div data-hist="bar" className="w-full rounded-t-md" style={{ height: `${Math.max(2, (b.value / max) * 100)}%`, background: colorFor(i) }} />
           </div>

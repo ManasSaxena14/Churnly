@@ -167,22 +167,22 @@ export function EvidenceDrawer({
       aria-modal="true"
     >
       <aside
-        className="relative flex h-screen w-[min(560px,92vw)] animate-drawer-in flex-col overflow-x-hidden overflow-y-auto border-l border-white/12 bg-[linear-gradient(180deg,#0c0c10_0%,#0a0a0d_100%)] shadow-[-32px_0_64px_rgba(0,0,0,0.55)]"
+        className="relative flex h-screen w-[min(560px,92vw)] animate-drawer-in flex-col overflow-x-hidden overflow-y-auto border-l border-white/12 bg-[#0a0d0c] shadow-[-32px_0_64px_rgba(0,0,0,0.55)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Full-height accent spine running the page's section-color spectrum. */}
         <div
-          className="pointer-events-none absolute inset-y-0 left-0 w-[2px] opacity-85 [background-image:linear-gradient(180deg,#f59e0b_0%,#a855f7_33%,#7c3aed_55%,#3b82f6_78%,#10b981_100%)]"
+          className="pointer-events-none absolute inset-y-0 left-0 w-[2px] opacity-85 bg-brand"
           aria-hidden="true"
         />
 
         <header className="border-b border-white/6 px-7 pb-4 pt-[22px]">
           <div className="mb-3 flex items-center justify-between">
-            <span className="tnum text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-500">
+            <span className="font-mono tnum text-[10px] font-normal text-amber-500">
               EVIDENCE&nbsp;·&nbsp;HYPOTHESIS&nbsp;{rank.toString().padStart(2, "0")}
             </span>
             <button
-              className="tnum rounded border border-white/12 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-400 transition-colors hover:border-white/20 hover:text-zinc-50"
+              className="font-mono tnum rounded border border-white/12 px-2.5 py-1 text-[10px] font-normal text-zinc-400 transition-colors hover:border-white/20 hover:text-zinc-50"
               onClick={onClose}
               aria-label="Close evidence"
             >
@@ -191,7 +191,7 @@ export function EvidenceDrawer({
           </div>
           <h3 className="mb-3.5 font-heading text-lg font-semibold leading-[1.35] tracking-[-0.015em] text-zinc-50">{hypothesis.hypothesis}</h3>
           <div className="flex items-center gap-3">
-            <span className="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-zinc-500">confidence</span>
+            <span className="font-mono text-[9.5px] font-normal text-zinc-500">confidence</span>
             <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-purple-500/12">
               <div className="h-full rounded-full bg-purple-500 transition-[width] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)]" style={{ width: `${confPct}%` }} />
             </div>
@@ -207,15 +207,15 @@ export function EvidenceDrawer({
                 <div className="tnum mb-3 inline-block rounded border border-amber-500/25 bg-amber-500/8 px-2 py-1 text-[11px] text-zinc-50">{stat.stat_id}</div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <div>
-                    <div className="mb-[5px] text-[9.5px] font-semibold uppercase tracking-[0.12em] text-zinc-500">{stat.source === "churn_rate_by_tenure_bucket" ? "Monthly churn rate" : "Churn rate"}</div>
+                    <div className="font-mono mb-[5px] text-[9.5px] font-normal text-zinc-500">{stat.source === "churn_rate_by_tenure_bucket" ? "Monthly churn rate" : "Churn rate"}</div>
                     <div className="tnum text-lg font-bold tracking-[-0.02em] text-amber-500">{(stat.churn_rate * 100).toFixed(1)}%</div>
                   </div>
                   <div>
-                    <div className="mb-[5px] text-[9.5px] font-semibold uppercase tracking-[0.12em] text-zinc-500">Customers in group</div>
+                    <div className="font-mono mb-[5px] text-[9.5px] font-normal text-zinc-500">Customers in group</div>
                     <div className="tnum text-lg font-bold tracking-[-0.02em] text-zinc-50">{stat.size.toLocaleString()}</div>
                   </div>
                   <div>
-                    <div className="mb-[5px] text-[9.5px] font-semibold uppercase tracking-[0.12em] text-zinc-500">{typeof stat.churned === "number" ? "Customers lost" : "Customers lost (est.)"}</div>
+                    <div className="font-mono mb-[5px] text-[9.5px] font-normal text-zinc-500">{typeof stat.churned === "number" ? "Customers lost" : "Customers lost (est.)"}</div>
                     <div className="tnum text-lg font-bold tracking-[-0.02em] text-red-500">{typeof stat.churned === "number" ? stat.churned.toLocaleString() : `≈ ${Math.round(stat.churn_rate * stat.size).toLocaleString()}`}</div>
                   </div>
                 </div>
@@ -258,7 +258,7 @@ export function EvidenceDrawer({
               <>
                 <div className="text-[13px] leading-[1.55] text-zinc-300">{counter.counter_argument}</div>
                 {counter.strength && (
-                  <div className="mt-2 flex items-center gap-2.5 text-[10px] uppercase tracking-[0.12em]">
+                  <div className="font-mono mt-2 flex items-center gap-2.5 text-[10px]">
                     <SevChip level={counter.strength}>{counter.strength}</SevChip>
                     <span className="text-[9.5px] normal-case text-zinc-600">— raised by the independent reviewer</span>
                   </div>
@@ -274,7 +274,7 @@ export function EvidenceDrawer({
               <>
                 <div className="text-[13px] leading-[1.55] text-zinc-300">{alt.alternative}</div>
                 {alt.testability && (
-                  <div className="mt-2 flex items-center gap-2.5 text-[10px] uppercase tracking-[0.12em]">
+                  <div className="font-mono mt-2 flex items-center gap-2.5 text-[10px]">
                     <SevChip level={alt.testability}>testability · {alt.testability}</SevChip>
                   </div>
                 )}
@@ -307,7 +307,7 @@ export function EvidenceDrawer({
         </div>
 
         <footer className="mt-auto flex items-center justify-between gap-3 border-t border-white/6 px-7 pb-[22px] pt-3.5">
-          <span className="text-[10px] uppercase tracking-[0.1em] text-zinc-600">press Esc, click outside, or</span>
+          <span className="font-mono text-[10px] text-zinc-600">press Esc, click outside, or</span>
           <button
             className="rounded-md border border-zinc-50 bg-zinc-50 px-4 py-2 text-xs font-semibold tracking-[-0.005em] text-black transition-colors hover:bg-white"
             onClick={onClose}

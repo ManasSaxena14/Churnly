@@ -37,8 +37,8 @@ export function LaunchOverlay({ stage }: { stage: LaunchStage }) {
   return (
     <div ref={root} className="fixed inset-0 z-[90] grid place-items-center bg-ink/90 backdrop-blur-xl" role="status" aria-live="polite">
       <NeuralScene progressRef={progress} className="absolute inset-0 opacity-70" />
-      <div data-lo="card" className="relative w-[min(92vw,420px)] rounded-3xl border border-white/10 bg-[#0b0d12]/85 p-7 shadow-[0_40px_120px_-30px_rgba(129,140,248,0.5)]">
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-brand">{BRAND.name} · starting run</p>
+      <div data-lo="card" className="relative w-[min(92vw,420px)] rounded-3xl border border-white/10 bg-[#0b0d12]/85 p-7 shadow-[0_40px_120px_-30px_rgba(134,184,171,0.5)]">
+        <p className="font-mono text-[10.5px] text-brand">{BRAND.name} · starting run</p>
         <h2 className="mt-2 font-display text-[24px] font-semibold tracking-[-0.03em] text-zinc-50">Launching your analysis</h2>
         <ol className="mt-6 flex flex-col gap-3.5">
           {STEPS.map((s, i) => {
@@ -59,7 +59,7 @@ export function LaunchOverlay({ stage }: { stage: LaunchStage }) {
         </ol>
         <div className="mt-6 h-1 overflow-hidden rounded-full bg-white/[0.05]">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-brand via-brand-2 to-brand-3 transition-[width] duration-700 ease-out"
+            className="h-full rounded-full bg-brand transition-[width] duration-700 ease-out"
             style={{ width: `${((current + 1) / STEPS.length) * 100}%` }}
           />
         </div>

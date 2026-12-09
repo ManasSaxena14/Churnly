@@ -86,7 +86,7 @@ export function WhatIfPanel({ jobId }: { jobId: string }) {
     <div ref={root} className="grid gap-4 xl:grid-cols-[380px_1fr]">
       {/* builder */}
       <div className="flex flex-col gap-4 rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-        <div className="flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.14em] text-brand"><FlaskConical className="h-3.5 w-3.5" /> Try a change</div>
+        <div className="flex items-center gap-2 font-mono text-[10.5px] text-brand"><FlaskConical className="h-3.5 w-3.5" /> Try a change</div>
 
         {suggestions.length > 0 && (
           <div className="flex flex-col gap-1.5">
@@ -104,7 +104,7 @@ export function WhatIfPanel({ jobId }: { jobId: string }) {
           {levers.map((l, i) => (
             <div key={i} className="flex flex-col gap-2 rounded-xl border border-white/8 bg-black/20 p-3">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500">{l.kind === "shift" ? "Move customers" : l.kind === "scale" ? "Change a number" : "Set a maximum"}</span>
+                <span className="font-mono text-[10px] text-zinc-500">{l.kind === "shift" ? "Move customers" : l.kind === "scale" ? "Change a number" : "Set a maximum"}</span>
                 <button type="button" onClick={() => setLevers((ls) => ls.filter((_, j) => j !== i))} className="text-zinc-600 hover:text-rose-300"><Trash2 className="h-3.5 w-3.5" /></button>
               </div>
               {l.kind === "shift" ? (() => {
@@ -125,7 +125,7 @@ export function WhatIfPanel({ jobId }: { jobId: string }) {
                       </select>
                     </div>
                     <label className="flex items-center gap-3 text-[12px] text-zinc-400">
-                      <input type="range" min={0.05} max={1} step={0.05} value={l.share} onChange={(e) => update(i, { share: Number(e.target.value) } as Partial<Lever>)} className="flex-1 accent-[#5eead4]" />
+                      <input type="range" min={0.05} max={1} step={0.05} value={l.share} onChange={(e) => update(i, { share: Number(e.target.value) } as Partial<Lever>)} className="flex-1 accent-[#2dd4bf]" />
                       <span className="tnum w-10 text-right text-zinc-100">{Math.round(l.share * 100)}%</span>
                     </label>
                   </>
@@ -137,7 +137,7 @@ export function WhatIfPanel({ jobId }: { jobId: string }) {
                   </select>
                   {l.kind === "scale" ? (
                     <label className="flex items-center gap-3 text-[12px] text-zinc-400">
-                      <input type="range" min={0.1} max={2} step={0.05} value={l.factor} onChange={(e) => update(i, { factor: Number(e.target.value) } as Partial<Lever>)} className="flex-1 accent-[#5eead4]" />
+                      <input type="range" min={0.1} max={2} step={0.05} value={l.factor} onChange={(e) => update(i, { factor: Number(e.target.value) } as Partial<Lever>)} className="flex-1 accent-[#2dd4bf]" />
                       <span className="tnum w-12 text-right text-zinc-100">×{l.factor.toFixed(2)}</span>
                     </label>
                   ) : (
@@ -159,7 +159,7 @@ export function WhatIfPanel({ jobId }: { jobId: string }) {
             {[3, 6, 12].map((h) => <option key={h} value={h}>over the next {h}</option>)}
           </select>
           <button type="button" disabled={!levers.length || running} onClick={() => run()}
-            className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand via-brand-2 to-brand-3 text-[13px] font-semibold text-ink disabled:opacity-40">
+            className="inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-full bg-brand text-[13px] font-semibold text-ink disabled:opacity-40">
             {running ? <Loader2 className="h-4 w-4 animate-spin" /> : <FlaskConical className="h-4 w-4" />} See the impact
           </button>
         </div>
@@ -172,7 +172,7 @@ export function WhatIfPanel({ jobId }: { jobId: string }) {
           <div className="grid h-full min-h-[320px] place-items-center rounded-2xl border border-dashed border-white/10 text-center">
             <div className="max-w-sm px-6">
               <FlaskConical className="mx-auto h-8 w-8 text-zinc-600" />
-              <p className="mt-3 font-display text-[17px] font-semibold text-zinc-200">Test an idea before you try it</p>
+              <p className="mt-3 font-sans text-[17px] font-semibold text-zinc-200">Test an idea before you try it</p>
               <p className="mt-1.5 text-[13px] leading-[1.6] text-zinc-500">Pick a suggestion or build your own change — we&apos;ll estimate how many customers it could keep.</p>
             </div>
           </div>
@@ -180,12 +180,12 @@ export function WhatIfPanel({ jobId }: { jobId: string }) {
           <>
             <div className="grid gap-3 sm:grid-cols-3">
               <div data-wi="out" className={cn("rounded-2xl border p-5", saved > 0 ? "border-emerald-500/25 bg-emerald-500/[0.05]" : "border-white/8 bg-white/[0.02]")}>
-                <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-500">Customers kept</div>
+                <div className="font-mono text-[10px] font-normal text-zinc-500">Customers kept</div>
                 <div className={cn("mt-2 font-display text-[34px] font-semibold tnum", saved > 0 ? "text-emerald-300" : "text-zinc-200")}><CountUp value={saved.toFixed(1)} /></div>
                 <div className="font-mono text-[11px] text-zinc-500">out of {result.baseline.expected_churners.toLocaleString()} likely to leave</div>
               </div>
               <div data-wi="out" className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-500">Leaving in the next {result.horizon}</div>
+                <div className="font-mono text-[10px] font-normal text-zinc-500">Leaving in the next {result.horizon}</div>
                 <div className="mt-2 flex items-baseline gap-2 font-display text-[28px] font-semibold tnum">
                   <span className="text-zinc-500">{(result.baseline.churn_rate * 100).toFixed(1)}%</span>
                   <span className="text-zinc-600">→</span>
@@ -194,7 +194,7 @@ export function WhatIfPanel({ jobId }: { jobId: string }) {
                 <div className="font-mono text-[11px] text-zinc-500">{(result.relative_change * 100).toFixed(1)}% change</div>
               </div>
               <div data-wi="out" className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-                <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-500">{result.value_column ? "Revenue kept" : "Customers analysed"}</div>
+                <div className="font-mono text-[10px] font-normal text-zinc-500">{result.value_column ? "Revenue kept" : "Customers analysed"}</div>
                 <div className="mt-2 font-display text-[28px] font-semibold text-amber-200 tnum">
                   <CountUp value={result.value_saved != null ? `$${Math.round(result.value_saved).toLocaleString()}` : result.active_customers.toLocaleString()} />
                 </div>
@@ -202,10 +202,10 @@ export function WhatIfPanel({ jobId }: { jobId: string }) {
               </div>
             </div>
             <div data-wi="out" className="rounded-2xl border border-white/8 bg-white/[0.02] p-5">
-              <div className="mb-3 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sky-300">Customers staying over time · today vs with this change</div>
+              <div className="mb-3 font-mono text-[10.5px] text-sky-300">Customers staying over time · today vs with this change</div>
               <LineChart xLabel="tenure" series={[
                 { name: "Today", color: "#71717a", dashed: true, points: result.curve.map((p) => ({ x: p.t, y: p.baseline })) },
-                { name: "With this change", color: "#5eead4", area: true, points: result.curve.map((p) => ({ x: p.t, y: p.scenario })) },
+                { name: "With this change", color: "#2dd4bf", area: true, points: result.curve.map((p) => ({ x: p.t, y: p.scenario })) },
               ]} />
             </div>
             <div data-wi="out" className="rounded-2xl border border-white/8 bg-white/[0.02] p-4 text-[12.5px] text-zinc-400">

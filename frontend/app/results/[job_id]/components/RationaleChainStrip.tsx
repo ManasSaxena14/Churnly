@@ -105,7 +105,7 @@ export function RationaleChainStrip({ chain }: { chain: RationaleChain }) {
   return (
     <div className="mt-4 rounded-lg border border-white/6 bg-white/[0.015] px-4 py-3.5">
       <div className="mb-3 flex flex-wrap items-baseline gap-3">
-        <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-50">Why we recommend this</span>
+        <span className="font-mono text-[10px] font-normal text-zinc-50">Why we recommend this</span>
         <span className="text-[10px] tracking-[0.04em] text-zinc-500">data → cause → action → impact → risk → safeguard</span>
       </div>
       <ol className="relative flex flex-col before:absolute before:bottom-1.5 before:left-[5px] before:top-1.5 before:w-px before:bg-white/6">

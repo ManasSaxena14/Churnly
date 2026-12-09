@@ -51,7 +51,7 @@ function IngestVisual() {
       <div className="absolute bottom-2.5 right-3 flex items-center gap-2 rounded-full border border-white/10 bg-black/60 px-2.5 py-1 font-mono text-[9.5px] text-zinc-300">
         <svg viewBox="0 0 20 20" className="h-4 w-4 -rotate-90">
           <circle cx="10" cy="10" r="8" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="3" />
-          <circle className="sv sv-ring" cx="10" cy="10" r="8" fill="none" stroke="#5eead4" strokeWidth="3" pathLength={1} strokeDasharray="0.92 1" strokeLinecap="round" />
+          <circle className="sv sv-ring" cx="10" cy="10" r="8" fill="none" stroke="#2dd4bf" strokeWidth="3" pathLength={1} strokeDasharray="0.92 1" strokeLinecap="round" />
         </svg>
         quality 0.92
       </div>
@@ -65,12 +65,12 @@ function StatsVisual() {
   return (
     <Screen className="grid grid-cols-[1fr_1.15fr]">
       <div className="relative border-r border-white/6 p-3">
-        <div className="font-mono text-[9px] uppercase tracking-[0.12em] text-teal-300/80">customers staying</div>
+        <div className="font-mono text-[9px] text-teal-300/80">customers staying</div>
         <svg viewBox="0 0 154 70" className="mt-2 h-[100px] w-full" preserveAspectRatio="none">
           {[18, 36, 54].map((y) => <line key={y} x1="0" x2="154" y1={y} y2={y} stroke="rgba(255,255,255,0.05)" vectorEffect="non-scaling-stroke" />)}
           <path className="sv sv-draw" d={km} fill="none" stroke="url(#sv-km)" strokeWidth="2" pathLength={1} strokeDasharray="1" vectorEffect="non-scaling-stroke" />
           <defs>
-            <linearGradient id="sv-km" x1="0" x2="1"><stop offset="0" stopColor="#5eead4" /><stop offset="1" stopColor="#818cf8" /></linearGradient>
+            <linearGradient id="sv-km" x1="0" x2="1"><stop offset="0" stopColor="#2dd4bf" /><stop offset="1" stopColor="#86b8ab" /></linearGradient>
           </defs>
         </svg>
       </div>
@@ -86,7 +86,7 @@ function StatsVisual() {
         <div className="sv sv-fade flex items-center justify-between rounded-md bg-teal-400/[0.07] px-2 py-1.5" style={d(1.6)}>
           <span className="text-zinc-300">support::4+</span><span className="text-teal-300">p .003 ✓</span>
         </div>
-        <div className="text-center text-[8.5px] uppercase tracking-[0.14em] text-zinc-600">chance patterns removed</div>
+        <div className="font-mono text-center text-[8.5px] text-zinc-600">chance patterns removed</div>
       </div>
     </Screen>
   );
@@ -103,7 +103,7 @@ function DiscoveryVisual() {
       <div className="relative mx-auto mt-[5px] h-[158px] w-[284px]">
         <svg viewBox="0 0 284 158" className="absolute inset-0 h-full w-full">
           {runs.map((r, i) => (
-            <line key={i} x1={X1} y1={r.y} x2={VX} y2={VY} stroke="rgba(129,140,248,0.28)" strokeDasharray="3 4" />
+            <line key={i} x1={X1} y1={r.y} x2={VX} y2={VY} stroke="rgba(134,184,171,0.28)" strokeDasharray="3 4" />
           ))}
         </svg>
         {runs.map((r, i) => (
@@ -113,7 +113,7 @@ function DiscoveryVisual() {
           </div>
         ))}
         {runs.map((r, i) => (
-          <span key={i} className="sv sv-travel absolute h-2 w-2 rounded-full bg-indigo-300 shadow-[0_0_10px_#a5b4fc]"
+          <span key={i} className="sv sv-travel absolute h-2 w-2 rounded-full bg-indigo-300 shadow-[0_0_10px_#a9cfc3]"
             style={{ left: X1 - 4, top: r.y - 4, ["--dx" as string]: `${VX - X1}px`, ["--dy" as string]: `${VY - r.y}px`, ...d(0.2 + i * 0.35) }} />
         ))}
         <div className="absolute grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-fuchsia-400/40 bg-fuchsia-400/10 font-mono text-[9px] text-fuchsia-200"
@@ -140,10 +140,10 @@ function HitlVisual() {
       <div className="sv sv-typing ml-auto flex gap-1 rounded-full bg-white/[0.04] px-3 py-2" style={d(0.9)}>
         {[0, 0.15, 0.3].map((t) => <span key={t} className="h-1.5 w-1.5 animate-bounce rounded-full bg-zinc-400" style={{ animationDelay: `${t}s` }} />)}
       </div>
-      <div className="sv sv-fade ml-auto rounded-2xl rounded-br-md bg-gradient-to-br from-brand-2/40 to-brand-3/30 px-3 py-1.5 text-[11px] text-zinc-50" style={d(1.8)}>
+      <div className="sv sv-fade ml-auto rounded-2xl rounded-br-md bg-brand/25 px-3 py-1.5 text-[11px] text-zinc-50" style={d(1.8)}>
         About $15k — no discounts though.
       </div>
-      <div className="sv sv-fade flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-teal-300" style={d(2.4)}>
+      <div className="sv sv-fade flex items-center gap-1.5 font-mono text-[9px] text-teal-300" style={d(2.4)}>
         <span className="h-1.5 w-1.5 rounded-full bg-teal-300" /> routed to strategy pod
       </div>
     </Screen>
@@ -162,7 +162,7 @@ function StrategyVisual() {
       {tactics.map((t, i) => (
         <div key={t.who} className="sv sv-fade relative grid grid-cols-[1fr_70px] items-center gap-3 rounded-lg border border-white/8 bg-white/[0.03] px-2.5 py-1.5" style={d(0.2 + i * 0.3)}>
           <div className="min-w-0">
-            <div className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-amber-300/80">{t.who}</div>
+            <div className="font-mono text-[8.5px] text-amber-300/80">{t.who}</div>
             <div className="truncate text-[11px] text-zinc-200">{t.what}</div>
           </div>
           <div className="h-1.5 rounded-full bg-white/[0.06]">

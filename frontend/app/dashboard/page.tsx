@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Database, GitCompareArrows, Loader2, Plus, Search, ShieldCheck, TrendingUp, Users } from "lucide-react";
 import { AppShell } from "@/components/app/AppShell";
 import { Sparkline } from "@/components/charts";
-import { CountUp, SplitReveal, Tilt } from "@/components/motion";
+import { CountUp, SplitReveal } from "@/components/motion";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { getWorkspace, type RunSummary, type Workspace } from "@/lib/api";
 import { cn } from "@/lib/utils";
@@ -60,9 +60,9 @@ export default function DashboardPage() {
       <div ref={root}>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand">Dashboard</p>
-            <SplitReveal as="h1" className="mt-2 font-display text-[34px] font-semibold tracking-[-0.035em] sm:text-[44px]">
-              All your <span data-keep className="inline-block text-zinc-500">analyses</span> in one place
+            <p className="font-mono text-[12px] text-brand">Dashboard</p>
+            <SplitReveal as="h1" className="mt-2 font-display text-[48px] leading-[1.02] sm:text-[72px]">
+              All your <em data-keep className="inline-block text-brand">analyses</em> in one place
             </SplitReveal>
             <p className="mt-2 max-w-xl text-[14.5px] leading-[1.7] text-zinc-400">
               See every analysis you&apos;ve run — risk, causes and plans. Select two to compare them and see what changed.
@@ -75,22 +75,19 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {kpis.map(({ icon: Icon, label, value, sub }) => (
-            <Tilt key={label} max={5} className="rounded-2xl">
-              <div data-dash="kpi" className="group relative h-full overflow-hidden rounded-2xl border border-white/8 bg-white/[0.025] p-5">
-                <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-brand/10 blur-2xl transition-opacity duration-500 group-hover:opacity-100 opacity-50" />
-                <Icon className="h-4.5 w-4.5 text-brand" />
-                <div className="mt-4 font-display text-[30px] font-semibold tracking-[-0.03em] tnum"><CountUp value={value} /></div>
-                <div className="text-[13px] text-zinc-300">{label}</div>
-                <div className="mt-0.5 font-mono text-[10.5px] text-zinc-500">{sub}</div>
-              </div>
-            </Tilt>
+        <dl className="mt-10 grid grid-cols-2 border-y border-white/12 lg:grid-cols-4">
+          {kpis.map(({ label, value, sub }, i) => (
+            <div key={label} data-dash="kpi" className={"group relative px-1 py-6 sm:px-6 " + (i % 2 === 1 ? "max-lg:border-l max-lg:border-white/8 " : "") + (i > 0 ? "lg:border-l lg:border-white/8" : "lg:pl-0")}>
+              <dd className="font-display text-[56px] leading-none tnum"><CountUp value={value} /></dd>
+              <dt className="mt-3 text-[13px] text-zinc-300">{label}</dt>
+              <dd className="mt-0.5 font-mono text-[10.5px] text-zinc-500">{sub}</dd>
+              <span aria-hidden="true" className="absolute inset-x-0 -top-px h-px origin-left scale-x-0 bg-brand transition-transform duration-500 ease-out group-hover:scale-x-100" />
+            </div>
           ))}
-        </div>
+        </dl>
 
         <div className="mt-10 overflow-hidden rounded-2xl border border-white/8 bg-white/[0.015]">
-          <div className="grid grid-cols-[28px_minmax(0,2.2fr)_1fr_1fr_1fr_140px_36px] items-center gap-4 border-b border-white/6 px-5 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 max-lg:hidden">
+          <div className="grid grid-cols-[28px_minmax(0,2.2fr)_1fr_1fr_1fr_140px_36px] items-center gap-4 border-b border-white/6 px-5 py-3 font-mono text-[10px] text-zinc-500 max-lg:hidden">
             <span /><span>Analysis</span><span>Chance of leaving</span><span>High risk</span><span>Evidence</span><span>Customers staying</span><span />
           </div>
 
@@ -101,7 +98,7 @@ export default function DashboardPage() {
           {data && runs.length === 0 && (
             <div className="flex flex-col items-center px-5 py-16 text-center">
               <div className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[0.03]"><Plus className="h-6 w-6 text-brand" /></div>
-              <p className="mt-4 font-display text-[18px] font-semibold">{query ? "No analyses match that search" : "No analyses yet"}</p>
+              <p className="mt-4 font-sans text-[18px] font-semibold">{query ? "No analyses match that search" : "No analyses yet"}</p>
               <p className="mt-1 text-[13.5px] text-zinc-400">Upload your customer data and your first analysis will appear here.</p>
               <Link href="/form" className="mt-6 inline-flex h-10 items-center gap-2 rounded-full bg-zinc-50 px-5 text-[13px] font-semibold text-ink">Start an analysis <ArrowRight className="h-3.5 w-3.5" /></Link>
             </div>
@@ -156,10 +153,10 @@ function CompareBar({ count, onCompare }: { count: number; onCompare: () => void
   });
   return (
     <div ref={el} className="fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
-      <div className="flex items-center gap-4 rounded-full border border-white/12 bg-[#0d0f14]/90 py-2 pl-5 pr-2 shadow-[0_20px_60px_-10px_rgba(129,140,248,0.4)] backdrop-blur-xl">
+      <div className="flex items-center gap-4 rounded-full border border-white/12 bg-[#0e1312]/90 py-2 pl-5 pr-2 shadow-[0_20px_60px_-10px_rgba(134,184,171,0.4)] backdrop-blur-xl">
         <span className="text-[13px] text-zinc-300">{count === 2 ? "2 analyses selected" : "Select one more to compare"}</span>
         <button type="button" disabled={count !== 2} onClick={onCompare}
-          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-gradient-to-r from-brand via-brand-2 to-brand-3 px-4 text-[13px] font-semibold text-ink transition-opacity disabled:opacity-40">
+          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand px-4 text-[13px] font-semibold text-ink transition-opacity disabled:opacity-40">
           <GitCompareArrows className="h-3.5 w-3.5" /> Compare
         </button>
       </div>

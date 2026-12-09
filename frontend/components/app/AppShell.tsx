@@ -70,9 +70,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div ref={root} className="grain relative min-h-screen bg-ink text-zinc-50">
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div data-aurora className="absolute right-[0%] top-[-25%] h-[60vh] w-[50vw] rounded-full bg-[radial-gradient(closest-side,rgba(94,234,212,0.08),transparent)] will-change-transform" />
-        <div data-aurora className="absolute bottom-[-25%] left-[-10%] h-[60vh] w-[50vw] rounded-full bg-[radial-gradient(closest-side,rgba(129,140,248,0.09),transparent)] will-change-transform" />
-        <div data-aurora className="absolute left-[40%] top-[30%] h-[40vh] w-[30vw] rounded-full bg-[radial-gradient(closest-side,rgba(232,121,249,0.05),transparent)] will-change-transform" />
+        <div data-aurora className="absolute right-[0%] top-[-25%] h-[60vh] w-[50vw] rounded-full bg-[radial-gradient(closest-side,rgba(45,212,191,0.08),transparent)] will-change-transform" />
+        <div data-aurora className="absolute bottom-[-25%] left-[-10%] h-[60vh] w-[50vw] rounded-full bg-[radial-gradient(closest-side,rgba(134,184,171,0.09),transparent)] will-change-transform" />
+        <div data-aurora className="absolute left-[40%] top-[30%] h-[40vh] w-[30vw] rounded-full bg-[radial-gradient(closest-side,rgba(217,196,143,0.05),transparent)] will-change-transform" />
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:radial-gradient(ellipse_70%_50%_at_50%_0%,#000,transparent_80%)]" />
       </div>
       <AppHeader />

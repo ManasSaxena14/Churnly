@@ -3,70 +3,70 @@
    scripts/build-brand-assets.mjs (which writes every static asset), so the
    header, favicon, social card and README can never drift apart.
 
-   THE MARK — "Orbit". A ring that is the customer base; the single dot in
-   its opening is the customer you are keeping. Read as a C, as a cycle, and
-   as a retained point. 32-unit grid, centre (16,16), centreline r 12.2,
-   stroke 3.2 (outer r 13.8). The dot (r 3.1) sits on the centreline, level with
-   the opening, so the ring and the point are one gesture.
+   THE MARK — "Survival". A solid disc is cut by a single decay curve: the
+   survival curve every retention analysis is built on, falling fast and then
+   flattening. Everything above the line is who left; the teal body below
+   it is who stayed. One shape, one cut, one idea — and it holds at 16 px.
+   32-unit grid, disc centre (16,16) r 14, slit 2.6 wide.
 
-   THE LETTERING — monoline geometric capitals drawn on a 20-unit cap height
-   with a 2.4 stroke (12%), butt terminals and one shared optical rhythm.
-   Everything is drawn from paths, so it renders identically everywhere —
-   no font loading, no fallback shift. */
+   THE LETTERING — lowercase geometric monoline, 2.8 stroke, 20-unit ascender,
+   12.5 x-height, butt terminals, round bowls, one shared optical rhythm.
+   Drawn from paths, so it renders identically everywhere — no font loading. */
 
 export const MARK = {
-  ring: "M26.77 10.27A12.2 12.2 0 1 0 26.77 21.73",
-  ringStroke: 3.2,
-  dot: { cx: 28.2, cy: 16, r: 3.1 },
+  disc: { cx: 16, cy: 16, r: 14 },
+  /* the survival curve: steep early drop, long flat tail */
+  cut: "M-1 3.6C7 4.2 9.5 17.6 17.5 19.6S28 20.4 33 20.4",
+  cutWidth: 2.4,
   size: 32,
 };
+/* region below the curve (the retained customers) */
+MARK.below = `${MARK.cut}V33H-1Z`;
 
 export const COLORS = {
   ink: "#0a0c10",
   paper: "#f4f4f5",
   teal: "#2dd4bf",
+  tealOnLight: "#0f9d8e",
 };
 
-const STROKE = 2.4;
-const H = 20;
+const STROKE = 2.8;
+const H = 27; // viewBox height incl. the y descender
+const ASC = 20; // ascender height / baseline y
+const XH = 7.5; // x-height line (top of lowercase body)
 
 /* [advance width, path] — x origin is the letter's left outer edge. */
 const GLYPHS = {
-  C: [17.6, "M16.4 4.1A8.8 8.8 0 1 0 16.4 15.9"],
-  H: [16, "M1.2 0V20M14.8 0V20M1.2 10H14.8"],
-  U: [16, "M1.2 0V12A6.8 6.8 0 0 0 14.8 12V0"],
-  R: [15.4, "M1.2 0V20M1.2 1.2H8.4A4.9 4.9 0 0 1 8.4 11H1.2M7.8 11L14.4 20"],
-  N: [16, "M1.2 0V20M14.8 0V20M1.2 -0.4L14.8 20.4"],
-  L: [12, "M1.2 0V18.8H12"],
-  Y: [17, "M0.9 -0.5L8.5 10.4M16.1 -0.5L8.5 10.4M8.5 10V20"],
+  c: [12, "M9.7 10.3A4.85 4.85 0 1 0 9.7 17.2"],
+  h: [13.6, "M1.4 0V20M1.4 14.3A5.4 5.4 0 0 1 12.2 14.3V20"],
+  u: [13.6, "M1.4 7.5V13.2A5.4 5.4 0 0 0 12.2 13.2M12.2 7.5V20"],
+  r: [9.2, "M1.4 7.5V20M1.4 14.3A5.4 5.4 0 0 1 6.8 8.9H9.2"],
+  n: [13.6, "M1.4 7.5V20M1.4 14.3A5.4 5.4 0 0 1 12.2 14.3V20"],
+  l: [2.8, "M1.4 0V20"],
+  y: [13.6, "M1.4 7.5V13.2A5.4 5.4 0 0 0 12.2 13.2M12.2 7.5V21A4.6 4.6 0 0 1 3 21"],
 };
 
-/* Optical spacing: round–round pairs sit tighter, straight–straight looser. */
-const GAP = { CH: 3.6, HU: 4.4, UR: 4.4, RN: 4.4, NL: 4.4, LY: 2.2 };
+/* Optical spacing between pairs (round–round tighter, straight–straight looser). */
+const GAP = { ch: 2.8, hu: 3.4, ur: 3.4, rn: 2.6, nl: 3.4, ly: 3.4 };
 
-export function buildWordmark(text = "CHURNLY") {
-  let x = 0;
-  const parts = [];
-  const letters = text.split("");
-  letters.forEach((ch, i) => {
-    const [w, d] = GLYPHS[ch];
-    parts.push(`<path transform="translate(${+x.toFixed(2)} 0)" d="${d}"/>`);
-    x += w;
-    if (i < letters.length - 1) x += GAP[ch + letters[i + 1]] ?? 4.4;
-  });
-  return { width: +x.toFixed(2), height: H, stroke: STROKE, paths: parts.join("") };
-}
-
-export const WORDMARK = buildWordmark("CHURNLY");
-export const WORDMARK_D = (() => {
-  // same geometry as one path string per letter, for React rendering
+function layout(text) {
   let x = 0;
   const out = [];
-  const t = "CHURNLY";
-  [...t].forEach((ch, i) => {
+  [...text].forEach((ch, i) => {
     out.push({ x: +x.toFixed(2), d: GLYPHS[ch][1] });
     x += GLYPHS[ch][0];
-    if (i < t.length - 1) x += GAP[ch + t[i + 1]] ?? 4.4;
+    if (i < text.length - 1) x += GAP[ch + text[i + 1]] ?? 3.2;
   });
-  return out;
-})();
+  return { glyphs: out, width: +x.toFixed(2) };
+}
+
+const L = layout("churnly");
+export const WORDMARK_D = L.glyphs;
+export const WORDMARK = {
+  width: L.width,
+  height: H,
+  asc: ASC,
+  xh: XH,
+  stroke: STROKE,
+  paths: L.glyphs.map((g) => `<path transform="translate(${g.x} 0)" d="${g.d}"/>`).join(""),
+};

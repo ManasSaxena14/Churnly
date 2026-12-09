@@ -156,8 +156,8 @@ export function ColumnConfirm({
               <span className="flex items-center gap-2 text-[12px] text-zinc-400">
                 {label}
                 {required && <span className="text-brand">*</span>}
-                {changed && <span className="rounded-full bg-violet-400/10 px-1.5 py-px font-mono text-[9.5px] uppercase tracking-[0.1em] text-violet-300">edited</span>}
-                {!changed && value && <span className="rounded-full bg-brand/10 px-1.5 py-px font-mono text-[9.5px] uppercase tracking-[0.1em] text-brand">auto</span>}
+                {changed && <span className="rounded-full bg-violet-400/10 px-1.5 py-px font-mono text-[9.5px] text-violet-300">edited</span>}
+                {!changed && value && <span className="rounded-full bg-brand/10 px-1.5 py-px font-mono text-[9.5px] text-brand">auto</span>}
               </span>
               <select
                 value={value}

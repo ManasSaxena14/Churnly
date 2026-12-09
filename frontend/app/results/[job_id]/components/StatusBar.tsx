@@ -20,7 +20,7 @@ export function StatusBar({
       <div className="pointer-events-none absolute inset-x-0 bottom-[-1px] h-px overflow-hidden">
         <div
           className={cn(
-            "h-full bg-gradient-to-r from-brand via-brand-2 to-brand-3 shadow-[0_0_10px_rgba(129,140,248,0.9)] transition-[width] duration-1000 ease-out",
+            "h-full bg-brand  transition-[width] duration-1000 ease-out",
             !complete && "animate-pulse",
           )}
           style={{ width: `${(Math.min(completedCount, 6) / 6) * 100}%` }}
@@ -37,7 +37,7 @@ export function StatusBar({
             {fmtElapsed((complete && jobEndTs ? jobEndTs : now) - jobStartTs)}
           </span>
         )}
-        <span className="hidden text-[11px] uppercase tracking-[0.04em] text-zinc-500 sm:inline">{completedCount} of 6 steps done</span>
+        <span className="font-mono hidden text-[11px] text-zinc-500 sm:inline">{completedCount} of 6 steps done</span>
         {!complete && connectionStatus !== "cancelled" && connectionStatus !== "error" && (
           <StatusBtn variant="danger" onClick={onCancel} disabled={isCancelling} title="Cancel the running analysis">
             {isCancelling ? "■ Cancelling…" : "■ Cancel"}

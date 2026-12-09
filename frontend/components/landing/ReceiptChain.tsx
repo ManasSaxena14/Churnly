@@ -36,7 +36,7 @@ export function ReceiptChain() {
   return (
     <section ref={root} id="receipts" className="mx-auto grid max-w-site gap-14 px-4 py-28 sm:px-8 lg:grid-cols-2">
       <div className="lg:sticky lg:top-28 lg:self-start">
-        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-brand">The evidence trail</p>
+        <p className="font-mono text-[12px] text-brand">The evidence trail</p>
         <SplitReveal className="mt-3 font-display text-[34px] font-semibold leading-[1.05] tracking-[-0.035em] text-zinc-50 sm:text-[44px]">
           Click any recommendation. <span data-keep className="inline-block font-serif font-normal italic text-zinc-400">See why.</span>
         </SplitReveal>
@@ -66,7 +66,7 @@ export function ReceiptChain() {
             </div>
           ))}
         </div>
-        <p className="mt-5 font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-600">example · illustrative numbers</p>
+        <p className="mt-5 font-mono text-[10.5px] text-zinc-600">example · illustrative numbers</p>
       </div>
     </section>
   );

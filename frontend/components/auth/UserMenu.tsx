@@ -52,12 +52,12 @@ export function UserMenu({ className, compactAuthLinks }: { className?: string; 
   return (
     <div ref={root} className={cn("relative", className)}>
       <button type="button" onClick={() => setOpen((o) => !o)} aria-haspopup="menu" aria-expanded={open} aria-label="Account menu"
-        className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-brand via-brand-2 to-brand-3 p-[1.5px] transition-transform hover:scale-105">
-        <span className="grid h-full w-full place-items-center rounded-full bg-[#0d0f14] text-[12px] font-semibold text-zinc-50">{initials(user.name)}</span>
+        className="grid h-9 w-9 place-items-center rounded-full bg-brand p-[1.5px] transition-transform hover:scale-105">
+        <span className="grid h-full w-full place-items-center rounded-full bg-[#0e1312] text-[12px] font-semibold text-zinc-50">{initials(user.name)}</span>
       </button>
       {open && (
         <div data-um="panel" role="menu"
-          className="absolute right-0 top-[calc(100%+8px)] z-[80] w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#0d0f14] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)]">
+          className="absolute right-0 top-[calc(100%+8px)] z-[80] w-64 overflow-hidden rounded-2xl border border-white/10 bg-[#0e1312] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.7)]">
           <div className="border-b border-white/8 px-4 py-3">
             <div className="truncate text-[13.5px] font-medium text-zinc-50">{user.name}</div>
             <div className="truncate text-[12px] text-zinc-500">{user.email}</div>

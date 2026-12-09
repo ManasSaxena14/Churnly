@@ -65,7 +65,7 @@ export function ProductPreview() {
   return (
     <section ref={root} id="product" className="relative mx-auto max-w-site px-4 py-28 sm:px-8">
       <div className="mx-auto max-w-3xl text-center">
-        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-brand">What you get</p>
+        <p className="font-mono text-[12px] text-brand">What you get</p>
         <SplitReveal className="mt-3 font-display text-[34px] font-semibold leading-[1.05] tracking-[-0.035em] text-zinc-50 sm:text-[48px]">
           From a spreadsheet to a <span data-keep className="inline-block font-serif font-normal italic text-brand-gradient">clear plan</span>.
         </SplitReveal>
@@ -76,7 +76,7 @@ export function ProductPreview() {
       </div>
 
       <div className="mt-16 [perspective:1600px]">
-        <div ref={frame} className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-[#0a0b0f] shadow-[0_60px_140px_-40px_rgba(129,140,248,0.35),0_0_0_1px_rgba(255,255,255,0.03)]">
+        <div ref={frame} className="relative mx-auto max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-[#0a0b0f] shadow-[0_60px_140px_-40px_rgba(134,184,171,0.35),0_0_0_1px_rgba(255,255,255,0.03)]">
           {/* window chrome */}
           <div className="flex items-center gap-2 border-b border-white/6 bg-white/[0.02] px-4 py-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
@@ -85,14 +85,14 @@ export function ProductPreview() {
             <div className="mx-auto flex items-center gap-2 rounded-md bg-white/[0.04] px-3 py-1 font-mono text-[10.5px] text-zinc-500">
               <LogoMark className="h-3.5 w-3.5" /> churnly / results / 7f3a…
             </div>
-            <span data-pp="badge" className="rounded-full bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-emerald-300">100% evidence-backed</span>
+            <span data-pp="badge" className="rounded-full bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">100% evidence-backed</span>
           </div>
 
           <div className="grid gap-3 p-4 md:grid-cols-[1.25fr_1fr] md:p-5">
             {/* KM curve card */}
             <div className="rounded-xl border border-white/6 bg-white/[0.02] p-4">
               <div className="flex items-baseline justify-between">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-sky-300">How long customers stay</span>
+                <span className="font-mono text-[10px] font-normal text-sky-300">How long customers stay</span>
                 <span className="font-mono text-[10px] text-zinc-500">half leave by month 17</span>
               </div>
               <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="mt-3 h-[150px] w-full overflow-visible">
@@ -102,8 +102,8 @@ export function ProductPreview() {
                     <stop offset="100%" stopColor="rgba(56,189,248,0)" />
                   </linearGradient>
                   <linearGradient id="pp-km-line" x1="0" y1="0" x2="1" y2="0">
-                    <stop offset="0%" stopColor="#5eead4" />
-                    <stop offset="100%" stopColor="#818cf8" />
+                    <stop offset="0%" stopColor="#2dd4bf" />
+                    <stop offset="100%" stopColor="#86b8ab" />
                   </linearGradient>
                 </defs>
                 {[0.25, 0.5, 0.75].map((g) => <line key={g} x1="0" x2={W} y1={g * H} y2={g * H} stroke="rgba(255,255,255,0.05)" vectorEffect="non-scaling-stroke" />)}
@@ -113,8 +113,8 @@ export function ProductPreview() {
               <div className="mt-3 grid grid-cols-3 gap-2">
                 {[["At risk", "1,284"], ["Model accuracy", "74%"], ["Real patterns", "9 of 24"]].map(([k, v]) => (
                   <div key={k} data-pp="stat" className="rounded-lg bg-white/[0.03] px-2.5 py-2">
-                    <div className="text-[9.5px] uppercase tracking-[0.1em] text-zinc-500">{k}</div>
-                    <div className="font-display text-[17px] font-semibold text-zinc-50">{v}</div>
+                    <div className="font-mono text-[9.5px] text-zinc-500">{k}</div>
+                    <div className="font-sans text-[17px] font-semibold text-zinc-50">{v}</div>
                   </div>
                 ))}
               </div>
@@ -123,7 +123,7 @@ export function ProductPreview() {
             {/* drivers + causes */}
             <div className="flex flex-col gap-3">
               <div className="rounded-xl border border-white/6 bg-white/[0.02] p-4">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-indigo-300">What raises churn</span>
+                <span className="font-mono text-[10px] font-normal text-indigo-300">What raises churn</span>
                 <div className="mt-3 flex flex-col gap-2.5">
                   {DRIVERS.map((d) => (
                     <div key={d.k}>
@@ -132,14 +132,14 @@ export function ProductPreview() {
                         <span className={d.ns ? "text-zinc-600" : "text-zinc-400"}>{d.ns ? "not significant" : `${d.hr}× risk`}</span>
                       </div>
                       <div className="mt-1 h-1.5 rounded-full bg-white/[0.04]">
-                        <div data-pp="bar" className={`h-full rounded-full ${d.ns ? "bg-zinc-700" : "bg-gradient-to-r from-brand-2 to-brand-3"}`} style={{ width: `${d.w * 100}%` }} />
+                        <div data-pp="bar" className={`h-full rounded-full ${d.ns ? "bg-zinc-700" : "bg-brand-2"}`} style={{ width: `${d.w * 100}%` }} />
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
               <div className="rounded-xl border border-white/6 bg-white/[0.02] p-4">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-fuchsia-300">Main causes</span>
+                <span className="font-mono text-[10px] font-normal text-fuchsia-300">Main causes</span>
                 <div className="mt-2.5 flex flex-col gap-2">
                   {CAUSES.map((c, i) => (
                     <div key={c.t} data-pp="cause" className="flex items-center gap-2.5 rounded-lg bg-white/[0.03] px-2.5 py-2">
@@ -156,7 +156,7 @@ export function ProductPreview() {
             <div className="grid grid-cols-3 gap-3 md:col-span-2">
               {PLAN.map((p) => (
                 <div key={p.d} data-pp="plan" className="rounded-xl border border-white/6 bg-gradient-to-b from-emerald-400/[0.05] to-transparent p-3.5">
-                  <div className="font-display text-[20px] font-semibold text-emerald-300">{p.d}<span className="ml-1 text-[11px] font-normal text-zinc-500">days</span></div>
+                  <div className="font-sans text-[20px] font-semibold text-emerald-300">{p.d}<span className="ml-1 text-[11px] font-normal text-zinc-500">days</span></div>
                   <ul className="mt-2 space-y-1.5 text-[11.5px] text-zinc-300">
                     {p.items.map((it) => <li key={it} className="flex gap-1.5"><span className="text-emerald-400">›</span>{it}</li>)}
                   </ul>
@@ -165,7 +165,7 @@ export function ProductPreview() {
             </div>
           </div>
         </div>
-        <p className="mt-4 text-center font-mono text-[10.5px] uppercase tracking-[0.14em] text-zinc-600">example dashboard · illustrative values</p>
+        <p className="mt-4 text-center font-mono text-[10.5px] text-zinc-600">example dashboard · illustrative values</p>
       </div>
     </section>
   );

@@ -152,10 +152,10 @@ export function CopilotPanel({ jobId, open, onClose }: { jobId: string; open: bo
 
   return (
     <div ref={panel} data-lenis-prevent role="dialog" aria-label={`Ask ${BRAND.name}`}
-      className="fixed inset-0 z-[70] flex flex-col overflow-hidden bg-[#0b0c10] sm:inset-auto sm:bottom-24 sm:right-6 sm:h-[min(680px,calc(100vh-8rem))] sm:w-[420px] sm:rounded-2xl sm:border sm:border-white/10 sm:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.02)]"
+      className="fixed inset-0 z-[70] flex flex-col overflow-hidden bg-[#0a0d0c] sm:inset-auto sm:bottom-24 sm:right-6 sm:h-[min(680px,calc(100vh-8rem))] sm:w-[420px] sm:rounded-2xl sm:border sm:border-white/10 sm:shadow-[0_30px_80px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.02)]"
       style={{ opacity: 0, visibility: "hidden" }} aria-hidden={!open} inert={!open}>
       <div className="flex items-center gap-3 border-b border-white/8 px-5 py-4">
-        <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-brand via-brand-2 to-brand-3"><Bot className="h-4 w-4 text-ink" /></span>
+        <span className="grid h-8 w-8 place-items-center rounded-xl bg-brand"><Bot className="h-4 w-4 text-ink" /></span>
         <div>
           <div className="text-[14px] font-semibold">Ask {BRAND.name}</div>
           <div className="font-mono text-[10.5px] text-zinc-500">answers from your data and shows its sources</div>
@@ -179,7 +179,7 @@ export function CopilotPanel({ jobId, open, onClose }: { jobId: string; open: bo
         )}
         {msgs.map((m, i) => m.role === "user" ? (
           <div key={i} className="flex justify-end">
-            <div className="max-w-[85%] rounded-2xl rounded-br-md bg-gradient-to-br from-brand-2/25 to-brand-3/15 px-3.5 py-2 text-[13.5px] text-zinc-50">{m.text}</div>
+            <div className="max-w-[85%] rounded-2xl rounded-br-md bg-brand/15 px-3.5 py-2 text-[13.5px] text-zinc-50">{m.text}</div>
           </div>
         ) : (
           <div key={i} className="flex gap-2.5">
@@ -212,7 +212,7 @@ export function CopilotPanel({ jobId, open, onClose }: { jobId: string; open: bo
             placeholder="Ask about your customers, risk or ideas to try…"
             className="max-h-32 min-h-[36px] flex-1 resize-none bg-transparent py-2 text-[13.5px] text-zinc-100 outline-none placeholder:text-zinc-600" />
           <button type="submit" disabled={busy || !input.trim()} aria-label="Send"
-            className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand via-brand-2 to-brand-3 text-ink transition-opacity disabled:opacity-40">
+            className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-xl bg-brand text-ink transition-opacity disabled:opacity-40">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUp className="h-4 w-4" strokeWidth={2.5} />}
           </button>
         </div>
@@ -237,15 +237,15 @@ export function CopilotLauncher({ open, onClick }: { open: boolean; onClick: () 
   return (
     <button ref={el} type="button" onClick={onClick} aria-expanded={open} aria-label={open ? "Close chat" : `Ask ${BRAND.name}`}
       className={cn(
-        "group fixed bottom-6 right-6 z-[75] inline-flex h-14 items-center gap-2.5 rounded-full border border-white/12 bg-[#0d0f14] text-[14px] font-medium text-zinc-100 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.9),0_0_0_1px_rgba(94,234,212,0.08)] transition-[padding,background-color,border-color] duration-300 hover:border-brand/40",
+        "group fixed bottom-6 right-6 z-[75] inline-flex h-14 items-center gap-2.5 rounded-full border border-white/12 bg-[#0e1312] text-[14px] font-medium text-zinc-100 shadow-[0_18px_50px_-12px_rgba(0,0,0,0.9),0_0_0_1px_rgba(45,212,191,0.08)] transition-[padding,background-color,border-color] duration-300 hover:border-brand/40",
         open ? "w-14 justify-center" : "pl-2 pr-5",
         open && "max-sm:hidden",
       )}>
-      <span className={cn("grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-brand to-brand-2 transition-transform duration-300", open && "rotate-90 scale-90")}>
+      <span className={cn("grid h-10 w-10 place-items-center rounded-full bg-brand transition-transform duration-300", open && "rotate-90 scale-90")}>
         {open ? <X className="h-4.5 w-4.5 text-ink" strokeWidth={2.5} /> : <Bot className="h-5 w-5 text-ink" />}
       </span>
       {!open && <span>Ask {BRAND.name}</span>}
-      {!open && <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#0d0f14] bg-brand" />}
+      {!open && <span className="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full border-2 border-[#0e1312] bg-brand" />}
     </button>
   );
 }

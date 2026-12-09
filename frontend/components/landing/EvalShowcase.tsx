@@ -43,10 +43,10 @@ export function EvalShowcase() {
   );
 
   return (
-    <section ref={root} id="evals" className="relative border-y border-white/6 bg-[linear-gradient(180deg,rgba(94,234,212,0.03),transparent_40%)]">
+    <section ref={root} id="evals" className="relative border-y border-white/6 bg-[linear-gradient(180deg,rgba(45,212,191,0.03),transparent_40%)]">
       <div className="mx-auto grid max-w-site gap-14 px-4 py-28 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-brand">Proven accuracy</p>
+          <p className="font-mono text-[12px] text-brand">Proven accuracy</p>
           <SplitReveal className="mt-3 font-display text-[34px] font-semibold leading-[1.05] tracking-[-0.035em] text-zinc-50 sm:text-[44px]">
             We hide the answer.{" "}
             <span data-keep className="inline-block font-serif font-normal italic text-zinc-400">Then check we find it.</span>
@@ -74,14 +74,14 @@ export function EvalShowcase() {
             <div key={r.label} data-eval="row">
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="text-[15px] font-medium text-zinc-100">{r.label}</h3>
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-500">
+                <span className="font-mono text-[10.5px] text-zinc-500">
                   {r.better === "lower" ? "lower is better" : "higher is better"}
                 </span>
               </div>
               <p className="mt-1 text-[12.5px] text-zinc-500">{r.note}</p>
               <div className="mt-3 flex flex-col gap-2">
                 {[
-                  { v: r.bh, cls: "bg-gradient-to-r from-brand to-teal-300", text: "text-brand" },
+                  { v: r.bh, cls: "bg-brand", text: "text-brand" },
                   { v: r.raw, cls: "bg-zinc-600", text: "text-zinc-400" },
                 ].map((b, i) => (
                   <div key={i} className="flex items-center gap-3">
@@ -100,7 +100,7 @@ export function EvalShowcase() {
               </div>
             </div>
           ))}
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-zinc-600">source · {EVAL_RESULTS.source}</p>
+          <p className="font-mono text-[10.5px] text-zinc-600">source · {EVAL_RESULTS.source}</p>
         </div>
       </div>
     </section>

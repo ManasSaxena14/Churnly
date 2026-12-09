@@ -104,7 +104,7 @@ export function PipelineScroll() {
       <div className="mx-auto w-full max-w-site px-4 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-brand">How it thinks</p>
+            <p className="font-mono text-[12px] text-brand">How it thinks</p>
             <SplitReveal className="mt-3 max-w-2xl font-display text-[34px] font-semibold leading-[1.05] tracking-[-0.035em] text-zinc-50 sm:text-[48px]">
               Statistics first. <span data-keep className="inline-block font-serif font-normal italic text-zinc-400">AI second.</span>
             </SplitReveal>
@@ -115,7 +115,7 @@ export function PipelineScroll() {
           </p>
         </div>
         <div className="mt-8 hidden h-px w-full overflow-hidden bg-white/8 lg:block">
-          <div data-pipe="bar" className="h-full origin-left scale-x-0 bg-gradient-to-r from-brand via-violet-400 to-emerald-400" />
+          <div data-pipe="bar" className="h-full origin-left scale-x-0 bg-brand" />
         </div>
       </div>
 
@@ -138,7 +138,7 @@ export function PipelineScroll() {
                 <s.icon className={cn("h-5 w-5 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6", s.tone)} strokeWidth={1.6} />
               </span>
               <span className="ml-3 mr-auto font-mono text-[12px] text-zinc-600">{s.n}</span>
-              <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-400">{s.tag}</span>
+              <span className="rounded-full border border-white/10 px-2.5 py-1 font-mono text-[10px] text-zinc-400">{s.tag}</span>
             </div>
             <div data-pipe="reveal" className="mt-5 transition-transform duration-500 group-hover:-translate-y-0.5">
               <Visual />

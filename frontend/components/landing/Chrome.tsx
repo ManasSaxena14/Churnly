@@ -223,13 +223,13 @@ export function SiteFooter() {
           <p className="mt-4 max-w-sm text-[13.5px] leading-[1.7] text-zinc-500">{BRAND.tagline}. Proven statistics and a team of AI agents, with evidence behind every recommendation.</p>
         </div>
         <div className="flex flex-col gap-2.5 text-[13.5px]">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-zinc-600">Product</span>
+          <span className="font-mono text-[10.5px] text-zinc-600">Product</span>
           {[["How it works", "#how"], ["What you get", "#product"], ["Accuracy", "#evals"], ["FAQ", "#faq"]].map(([l, h]) => (
             <a key={h} href={h} className="w-fit text-zinc-400 transition-colors hover:text-zinc-50">{l}</a>
           ))}
         </div>
         <div className="flex flex-col gap-2.5 text-[13.5px]">
-          <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-zinc-600">Start</span>
+          <span className="font-mono text-[10.5px] text-zinc-600">Start</span>
           <Link href="/form" className="w-fit text-zinc-400 transition-colors hover:text-zinc-50">Analyze your data</Link>
           <a href="https://github.com/Abhayanthk/Retain_AI" target="_blank" rel="noreferrer" className="w-fit text-zinc-400 transition-colors hover:text-zinc-50">Original Retain AI project ↗</a>
         </div>
@@ -239,7 +239,7 @@ export function SiteFooter() {
         <div data-ft="letter" className="mx-auto w-full max-w-[1180px]">
           <div
             data-ft="fill"
-            className="aspect-[1358/224] w-full bg-[linear-gradient(100deg,#5eead4_0%,#818cf8_30%,#e879f9_50%,rgba(255,255,255,0.06)_60%,rgba(255,255,255,0.06)_100%)] bg-[length:250%_100%] [mask-image:url(/brand/churnly-wordmark.svg)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] [-webkit-mask-image:url(/brand/churnly-wordmark.svg)] [-webkit-mask-position:center] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:contain]"
+            className="aspect-[1002/298] w-full bg-[linear-gradient(100deg,#2dd4bf_0%,#86b8ab_30%,#d9c48f_50%,rgba(255,255,255,0.06)_60%,rgba(255,255,255,0.06)_100%)] bg-[length:250%_100%] [mask-image:url(/brand/churnly-wordmark.svg)] [mask-position:center] [mask-repeat:no-repeat] [mask-size:contain] [-webkit-mask-image:url(/brand/churnly-wordmark.svg)] [-webkit-mask-position:center] [-webkit-mask-repeat:no-repeat] [-webkit-mask-size:contain]"
           />
         </div>
       </div>

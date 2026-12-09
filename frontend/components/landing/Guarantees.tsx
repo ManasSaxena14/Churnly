@@ -3,8 +3,7 @@
 import { useRef } from "react";
 import { BadgeCheck, Dices, FlaskConical, Scale, ShieldAlert, Sigma } from "lucide-react";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
-import { useSpotlight } from "@/lib/useSpotlight";
-import { SplitReveal, Tilt } from "@/components/motion";
+import { SplitReveal } from "@/components/motion";
 
 const ITEMS = [
   {
@@ -35,14 +34,17 @@ const ITEMS = [
 
 export function Guarantees() {
   const root = useRef<HTMLElement>(null);
-  const onMove = useSpotlight<HTMLDivElement>();
 
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      gsap.from("[data-g='card']", {
-        y: 48, opacity: 0, duration: 0.9, ease: "power3.out", stagger: { each: 0.08, grid: "auto", from: "start" },
-        scrollTrigger: { trigger: root.current, start: "top 75%" },
+      gsap.from("[data-g='row']", {
+        y: 36, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.09,
+        scrollTrigger: { trigger: root.current, start: "top 70%" },
+      });
+      gsap.from("[data-g='rule']", {
+        scaleX: 0, transformOrigin: "left", duration: 1.4, ease: "expo.inOut", stagger: 0.09,
+        scrollTrigger: { trigger: root.current, start: "top 70%" },
       });
     },
     { scope: root },
@@ -50,27 +52,27 @@ export function Guarantees() {
 
   return (
     <section ref={root} id="why" className="relative mx-auto max-w-site px-4 py-28 sm:px-8">
-      <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-brand">Why it&apos;s different</p>
-      <SplitReveal className="mt-3 max-w-3xl font-display text-[34px] font-semibold leading-[1.05] tracking-[-0.035em] text-zinc-50 sm:text-[48px]">
-        No guesswork. <span data-keep className="inline-block font-serif font-normal italic text-brand-gradient">Every claim</span> is checked.
+      <p className="font-mono text-[12px] text-brand">Why it&apos;s different</p>
+      <SplitReveal className="mt-3 max-w-3xl font-display text-[40px] leading-[1.02] text-zinc-50 sm:text-[64px]">
+        No guesswork. <span data-keep className="inline-block italic text-brand">Every claim</span> is checked.
       </SplitReveal>
-      <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {ITEMS.map(({ icon: Icon, title, body }) => (
-          <Tilt key={title} max={6} className="rounded-3xl">
-          <div
-            data-g="card"
-            onPointerMove={onMove}
-            className="group spotlight spotlight-border h-full rounded-3xl bg-white/[0.02] p-7"
-          >
-            <div className="grid h-11 w-11 place-items-center rounded-2xl border border-white/10 bg-gradient-to-br from-brand/15 to-violet-500/10 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-[-8deg]">
-              <Icon className="h-5 w-5 text-brand" strokeWidth={1.6} />
+      <ol className="mt-16 grid gap-x-16 md:grid-cols-2">
+        {ITEMS.map(({ icon: Icon, title, body }, i) => (
+          <li key={title} data-g="row" className="group relative py-8">
+            <span data-g="rule" aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-white/12 transition-colors duration-500 group-hover:bg-brand/60" />
+            <div className="flex items-start gap-6">
+              <span className="font-display text-[44px] leading-none text-zinc-600 tnum transition-colors duration-500 group-hover:text-brand">{String(i + 1).padStart(2, "0")}</span>
+              <div className="min-w-0">
+                <h3 className="flex items-center gap-2.5 font-sans text-[18px] font-medium tracking-[-0.01em] text-zinc-50">
+                  {title}
+                  <Icon className="h-4 w-4 text-zinc-600 transition-colors duration-500 group-hover:text-brand" strokeWidth={1.6} aria-hidden="true" />
+                </h3>
+                <p className="mt-2.5 max-w-md text-[14.5px] leading-[1.7] text-zinc-400">{body}</p>
+              </div>
             </div>
-            <h3 className="mt-6 font-display text-[19px] font-semibold tracking-[-0.02em] text-zinc-50">{title}</h3>
-            <p className="mt-3 text-[14px] leading-[1.7] text-zinc-400">{body}</p>
-          </div>
-          </Tilt>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   );
 }

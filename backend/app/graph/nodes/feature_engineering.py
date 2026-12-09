@@ -57,7 +57,7 @@ def feature_engineering_node(state: RetentionGraphState) -> dict:
                             "mean": round(float(col_data.mean()), 3),
                             "std": round(col_std, 3),
                         }
-                except:
+                except Exception:
                     pass
 
         # 2. Engagement velocity (avg logins per month vs population mean)
@@ -67,7 +67,7 @@ def feature_engineering_node(state: RetentionGraphState) -> dict:
                 feature_store["velocity_metrics"]["avg_logins_per_month"] = round(float(usage_data.mean()), 2)
                 feature_store["velocity_metrics"]["logins_std"] = round(float(usage_data.std()), 2)
                 feature_store["velocity_metrics"]["low_engagement_threshold"] = round(float(usage_data.quantile(0.25)), 2)
-            except:
+            except Exception:
                 pass
 
         # 3. LTV estimates from actual LTV column
@@ -77,7 +77,7 @@ def feature_engineering_node(state: RetentionGraphState) -> dict:
                 feature_store["ltv_estimates"]["mean_ltv"] = round(float(ltv_data.mean()), 2)
                 feature_store["ltv_estimates"]["median_ltv"] = round(float(ltv_data.median()), 2)
                 feature_store["ltv_estimates"]["ltv_col"] = ltv_col
-            except:
+            except Exception:
                 pass
 
         # 4. Engagement cohorts split by logins (actual engagement signal)
@@ -90,7 +90,7 @@ def feature_engineering_node(state: RetentionGraphState) -> dict:
                     "high": float(col_percentiles.get(0.75, 0)),
                     "column": usage_col,
                 }
-            except:
+            except Exception:
                 pass
 
         # 5. Predictive Churn Modeling (Survival Analysis - CoxPH)

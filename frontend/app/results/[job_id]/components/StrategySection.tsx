@@ -22,7 +22,7 @@ function GroundednessStrip({ report }: { report: GroundednessReport }) {
   return (
     <div className={cn("mb-[18px] rounded-[10px] border px-4 py-3", tone)}>
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
-        <span className="text-[9.5px] font-semibold uppercase tracking-[0.12em] text-zinc-400">Evidence score</span>
+        <span className="font-mono text-[9.5px] font-normal text-zinc-400">Evidence score</span>
         <span className="tnum text-[18px] font-bold tracking-[-0.02em] text-zinc-50">{pct(report.grounded_rate)}</span>
         <span className="text-zinc-400">of problems are fully backed by data, a source and a simulation</span>
         <span className="ml-auto flex flex-wrap gap-1.5">
@@ -110,7 +110,7 @@ export function StrategySection({
                 </ul>
                 {ph.p!.key_milestones && ph.p!.key_milestones.length > 0 && (
                   <div className="mb-3 flex flex-col gap-[5px] border-t border-white/6 pt-2.5">
-                    <div className="mb-0.5 text-[9.5px] font-semibold uppercase tracking-[0.12em] text-zinc-500">Milestones</div>
+                    <div className="font-mono mb-0.5 text-[9.5px] font-normal text-zinc-500">Milestones</div>
                     {ph.p!.key_milestones.map((m, i) => {
                       // Only treat the prefix as a day/week marker when it's
                       // short — plain-sentence milestones render full-width.

@@ -51,7 +51,7 @@ export function ProblemCard({ p, ctx, defaultOpen }: { p: ProblemSolution; ctx: 
           { label: "Confidence", val: `${Math.round(p.retention_impact.confidence * 100)}%` },
         ].map((s) => (
           <div key={s.label}>
-            <div className="mb-1 text-[9.5px] font-semibold uppercase tracking-[0.1em] text-zinc-500">{s.label}</div>
+            <div className="font-mono mb-1 text-[9.5px] font-normal text-zinc-500">{s.label}</div>
             <div className={cn("tnum text-[15px] font-semibold tracking-[-0.01em]", s.emerald && "text-emerald-500")}>{s.val}</div>
           </div>
         ))}
@@ -64,7 +64,7 @@ export function ProblemCard({ p, ctx, defaultOpen }: { p: ProblemSolution; ctx: 
       </button>
       {open && (
         <div className="mt-3 overflow-hidden border-t border-white/6 pt-3.5">
-          <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-zinc-500">Solution · {p.solution.title}</div>
+          <div className="font-mono mb-1.5 text-[11px] font-normal text-zinc-500">Solution · {p.solution.title}</div>
           <div className="mb-1.5 text-[13px] font-medium text-zinc-50">{p.solution.description}</div>
           <div className="mb-3.5 text-[11px] tracking-[0.02em] text-violet-600">Framework · {p.solution.framework_used}</div>
           {p.rationale_chain && <RationaleChainStrip chain={p.rationale_chain} />}

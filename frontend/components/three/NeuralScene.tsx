@@ -188,9 +188,9 @@ export function NeuralScene({ progressRef, className }: { progressRef?: MutableR
     nodeGeo.setAttribute("aSize", new THREE.BufferAttribute(nodeSize, 1));
     nodeGeo.setAttribute("aHue", new THREE.BufferAttribute(nodeHue, 1));
     const colors = {
-      uA: { value: new THREE.Color("#5eead4") },
-      uB: { value: new THREE.Color("#818cf8") },
-      uC: { value: new THREE.Color("#e879f9") },
+      uA: { value: new THREE.Color("#2dd4bf") },
+      uB: { value: new THREE.Color("#86b8ab") },
+      uC: { value: new THREE.Color("#d9c48f") },
     };
     const nodeUniforms = { ...colors, uPixelRatio: { value: pixelRatio }, uBoost: { value: 0 } };
     const nodeMat = new THREE.ShaderMaterial({
@@ -202,7 +202,7 @@ export function NeuralScene({ progressRef, className }: { progressRef?: MutableR
     // ── edges with vertex colors ───────────────────────────────────
     const edgePos = new Float32Array(edges.length * 6);
     const edgeCol = new Float32Array(edges.length * 6);
-    const cA = new THREE.Color("#5eead4"), cB = new THREE.Color("#818cf8"), cC = new THREE.Color("#e879f9");
+    const cA = new THREE.Color("#2dd4bf"), cB = new THREE.Color("#86b8ab"), cC = new THREE.Color("#d9c48f");
     const hueColor = (h: number) => (h < 0.6 ? cA.clone().lerp(cB, h / 0.6) : cB.clone().lerp(cC, (h - 0.6) / 0.4));
     edges.forEach(([a, b], e) => {
       edgePos.set([base[a].x, base[a].y, base[a].z, base[b].x, base[b].y, base[b].z], e * 6);
@@ -272,9 +272,9 @@ export function NeuralScene({ progressRef, className }: { progressRef?: MutableR
     cv.width = cv.height = 256;
     const g = cv.getContext("2d")!;
     const grad = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-    grad.addColorStop(0, "rgba(232,121,249,0.55)");
-    grad.addColorStop(0.2, "rgba(129,140,248,0.32)");
-    grad.addColorStop(0.5, "rgba(94,234,212,0.08)");
+    grad.addColorStop(0, "rgba(217,196,143,0.55)");
+    grad.addColorStop(0.2, "rgba(134,184,171,0.32)");
+    grad.addColorStop(0.5, "rgba(45,212,191,0.08)");
     grad.addColorStop(1, "rgba(0,0,0,0)");
     g.fillStyle = grad;
     g.fillRect(0, 0, 256, 256);
@@ -398,7 +398,7 @@ export function NeuralScene({ progressRef, className }: { progressRef?: MutableR
     <div
       ref={mountRef}
       aria-hidden="true"
-      className={"pointer-events-none data-[fallback=true]:bg-[radial-gradient(circle_at_center,rgba(129,140,248,0.18),transparent_60%)] " + (className ?? "")}
+      className={"pointer-events-none data-[fallback=true]:bg-[radial-gradient(circle_at_center,rgba(134,184,171,0.18),transparent_60%)] " + (className ?? "")}
     />
   );
 }
