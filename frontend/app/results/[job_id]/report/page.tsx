@@ -215,7 +215,7 @@ export default function ReportPage() {
               {pb.company ? `${pb.company} · ` : ""}{created} · job <code>{jobId.split("-")[0]}</code>{data.demo ? " · cached demo run" : ""}
             </div>
           </div>
-          <div className="flex items-center gap-2 text-[13px] font-semibold"><LogoMark tone="ink" className="h-6 w-6" /> <Wordmark className="text-[15px] text-zinc-900" /></div>
+          <div className="flex items-center gap-2 text-[13px] font-semibold"><LogoMark tone="ink" className="h-6 w-6" /> <Wordmark className="text-[19px] text-zinc-900" /></div>
         </header>
 
         <H2>Executive summary</H2>
