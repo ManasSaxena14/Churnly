@@ -1,27 +1,21 @@
 """
 Retention knowledge retrieval.
 ===============================
-Default backend: BM25 keyword search over the curated corpus — pure Python,
-built in milliseconds, near-zero memory. With 66 short, keyword-dense
-documents it retrieves as well as dense embeddings, and it keeps the API
-inside the 512 MB free hosting tier (the ONNX embedding model alone costs
-~160 MB and was getting the server OOM-killed during analyses).
-
-RAG_BACKEND=embeddings switches to Chroma + MiniLM (app/rag/dense.py) on
-machines with memory to spare. Either way retrieve() returns
-[{id, text, source, topic, score}, …] and signal tags add a +0.05 boost.
+BM25 keyword search over the curated corpus — pure Python, built in
+milliseconds, near-zero memory. With 66 short, keyword-dense documents it
+retrieves as well as dense embeddings, and it keeps the API inside the 512 MB
+free hosting tier. retrieve() returns [{id, text, source, topic, score}, …]
+and signal tags add a +0.05 boost.
 """
 
 from __future__ import annotations
 
 import math
-import os
 import re
 import threading
 from collections import Counter
 from typing import Any
 
-RAG_BACKEND = (os.getenv("RAG_BACKEND") or "lexical").strip().lower()
 
 _TOKEN = re.compile(r"[a-z0-9]+")
 _STOP = frozenset("""
@@ -117,10 +111,6 @@ def retrieve(query: str, k: int = 5, signals: list[str] | None = None) -> list[d
     """Top-k knowledge chunks for `query`, optionally boosted toward chunks
     tagged with any of `signals`. Never raises: retrieval failure → []."""
     try:
-        if RAG_BACKEND == "embeddings":
-            from app.rag import dense
-
-            return dense.retrieve(query, k=k, signals=signals)
         return _retrieve_lexical(query, k, signals)
     except Exception as e:
         print(f"[RAG] retrieve() error: {e}")

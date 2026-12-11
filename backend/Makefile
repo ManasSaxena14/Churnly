@@ -10,22 +10,11 @@ UVICORN_BIN := $(PYTHON_BIN) -m uvicorn
 APP_MODULE := app.main:app
 PORT ?= 8000
 INNGEST_URL := http://127.0.0.1:$(PORT)/api/inngest
-ONNX_CACHE_DIR := app/rag/onnx_cache
 
-# Symlink $HOME/.cache/chroma to a project-dir cache BEFORE ingest runs, so the
-# ONNX model Chroma downloads on first use lands inside /opt/render/project/src
-# (which Render preserves to runtime) instead of $HOME/.cache (ephemeral). This
-# avoids re-downloading the 80MB model at runtime, which OOM-kills the 512MB
-# free tier.
 install:
 	python3 -m venv $(PYTHON_VENV)
 	$(PYTHON_VENV)/bin/pip install -r requirements-dev.txt
-	mkdir -p $(ONNX_CACHE_DIR)
-	mkdir -p $$HOME/.cache
-	rm -rf $$HOME/.cache/chroma
-	ln -sfn $(abspath $(ONNX_CACHE_DIR)) $$HOME/.cache/chroma
 	$(PYTHON_BIN) -m app.warmup
-	@echo "[install] onnx cache contents:" && ls -lah $(ONNX_CACHE_DIR) || true
 
 build: install
 
