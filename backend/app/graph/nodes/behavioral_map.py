@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import duckdb
 import numpy as np
-from lifelines import KaplanMeierFitter
 from app.graph.state import RetentionGraphState
 from app.graph.utils import get_churn_column
 
@@ -51,6 +50,7 @@ def behavioral_map_node(state: RetentionGraphState) -> dict:
                     # No churn label: treat all as observed events
                     events = np.ones(len(valid_idx), dtype=int)
 
+                from lifelines import KaplanMeierFitter  # heavy: loaded on first use
                 kmf = KaplanMeierFitter()
                 kmf.fit(durations, event_observed=events, label="retention")
 

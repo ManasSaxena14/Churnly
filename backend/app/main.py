@@ -4,6 +4,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from dotenv import load_dotenv
 import logging
 from contextlib import asynccontextmanager
+import importlib
+import threading
 import time
 import uuid
 import traceback
@@ -13,26 +15,9 @@ import asyncio
 import json
 import math
 import os
-import pathlib
 
 load_dotenv()
 
-# Re-link ONNX model cache into project dir so Render preserves it across cold
-# starts. Chroma's default embedder downloads ~80MB to ~/.cache/chroma at first
-# query; on ephemeral filesystems that download repeats every restart and the
-# spike OOM-kills the process. Build step pre-warms the project-dir cache; this
-# symlink makes runtime Chroma find it.
-_onnx_cache_target = pathlib.Path(__file__).resolve().parent / "rag" / "onnx_cache"
-if _onnx_cache_target.exists():
-    _onnx_cache_link = pathlib.Path.home() / ".cache" / "chroma"
-    if not _onnx_cache_link.exists():
-        _onnx_cache_link.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            _onnx_cache_link.symlink_to(_onnx_cache_target)
-        except OSError:
-            pass
-
-from app.graph.builder import build_retention_graph
 from app.shared import active_streams, push_event, JobCancelled, UPLOAD_DIR
 from app import observability as obs
 from app.quality import groundedness_report
@@ -56,16 +41,14 @@ def _sanitize(obj):
         return [_sanitize(v) for v in obj]
     return obj
 
-def _prewarm_rag() -> None:
-    """Load Chroma + the ONNX embedder in the background at boot.
-
-    First rag query otherwise pays ~5-30s of lazy model loading mid-pipeline —
-    on Render free tier that cost recurs after every spin-down.
-    """
-    import threading
-
+def _prewarm() -> None:
+    """Load the heavy parts (survival library, analysis graph, knowledge base) in
+    the background at boot. The server answers requests straight away, and the
+    first analysis doesn't pay for the loading."""
     def _warm():
         try:
+            importlib.import_module("lifelines")  # load now so the first analysis doesn't wait
+            get_graph()
             from app.rag.store import retrieve
             retrieve("warmup", k=1)
             print("[startup] RAG prewarm complete", flush=True)
@@ -77,7 +60,7 @@ def _prewarm_rag() -> None:
 
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
-    _prewarm_rag()
+    _prewarm()
     yield
 
 
@@ -201,7 +184,7 @@ async def _run_analysis_job(ctx, step):
                 active_streams.pop(job_id, None)
 
         try:
-            async for state in graph.astream(
+            async for state in get_graph().astream(
                 initial_state,
                 config={"configurable": {"job_id": job_id}},
                 stream_mode="values",
@@ -389,7 +372,20 @@ async def _run_analysis_job(ctx, step):
         raise e
 
 
-graph = build_retention_graph()
+_graph = None
+_graph_lock = threading.Lock()
+
+
+def get_graph():
+    """Compile the LangGraph pipeline on first use (and at boot, in the background)
+    so the server can start answering requests before the heavy libraries load."""
+    global _graph
+    if _graph is None:
+        with _graph_lock:
+            if _graph is None:
+                from app.graph.builder import build_retention_graph
+                _graph = build_retention_graph()
+    return _graph
 
 
 # ── Job dispatch ─────────────────────────────────────────────────────────
