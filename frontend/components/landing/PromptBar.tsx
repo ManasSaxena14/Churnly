@@ -46,13 +46,13 @@ export function PromptBar() {
     <Link
       href="/form"
       className="group flex w-full max-w-xl items-center gap-3 rounded-full border border-white/14 bg-[#0a0d0c]/80 p-1.5 pl-2 backdrop-blur-sm transition-[border-color,background-color] duration-300 hover:border-brand/50 hover:bg-[#0e1312]"
-      aria-label="Start an analysis"
     >
-      <span className="inline-flex h-9 flex-shrink-0 items-center gap-1.5 rounded-full border border-white/10 px-3 font-mono text-[11.5px] text-zinc-300">
+      <span className="sr-only">Start an analysis</span>
+      <span aria-hidden="true" className="inline-flex h-9 flex-shrink-0 items-center gap-1.5 rounded-full border border-white/10 px-3 font-mono text-[11.5px] text-zinc-300">
         <Paperclip className="h-3.5 w-3.5 text-brand" /> <span className="hidden sm:inline">customers.csv</span>
       </span>
-      <span className="caret min-w-0 flex-1 truncate text-[14.5px] text-zinc-300">{text}</span>
-      <span className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-full bg-brand text-ink transition-transform duration-300 ease-out group-hover:scale-105 group-active:scale-95">
+      <span aria-hidden="true" className="caret min-w-0 flex-1 truncate text-[14.5px] text-zinc-300">{text}</span>
+      <span aria-hidden="true" className="grid h-10 w-10 flex-shrink-0 place-items-center rounded-full bg-brand text-ink transition-transform duration-300 ease-out group-hover:scale-105 group-active:scale-95">
         <ArrowUp className="h-4.5 w-4.5" strokeWidth={2.5} />
       </span>
     </Link>

@@ -1,7 +1,5 @@
 "use client";
 
-import { API_BASE } from "./demo";
-
 /* Backend availability. On free hosting the API sleeps when idle and needs
    ~30–60 s to wake. Instead of failing during that window, requests wait for
    it: the first page load pings /healthz (which also starts the wake-up), the
@@ -36,8 +34,8 @@ async function ping(): Promise<boolean> {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), PING_TIMEOUT_MS);
   try {
-    const res = await fetch(`${API_BASE}/healthz`, { cache: "no-store", signal: ctrl.signal });
-    return res.ok;
+    const res = await fetch("/status", { cache: "no-store", signal: ctrl.signal });
+    return res.ok && (await res.json()).ok === true;
   } catch {
     return false;
   } finally {

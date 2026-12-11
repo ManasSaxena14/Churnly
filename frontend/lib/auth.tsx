@@ -51,7 +51,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     let alive = true;
-    backendFetch(`${API_BASE}/auth/me`, { credentials: "include", cache: "no-store" })
+    backendFetch("/session", { credentials: "include", cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => { if (alive) { setUser(d?.user ?? null); setStatus(d?.user ? "authed" : "anon"); } })
       .catch(() => { if (alive) setStatus("anon"); });
