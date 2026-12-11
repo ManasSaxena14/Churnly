@@ -8,7 +8,7 @@ Heaviest node in the graph. Runs in parallel with [`pattern_matcher`](./pattern-
 
 1. **Compute statistical evidence** — 8 stat buckets covering channel, integration, plan tier, contract cadence, support volume, usage decile, tenure bucket, time-to-churn. Every bucket carries a two-proportion z-test (`p_value`, `significant`) against the rest of the population.
 2. **Derive signal tags** from those stats (`30_day_cliff`, `low_integration`, `plan_tier_churn`, …).
-3. **HyDE pass 1 — broad retrieval** — write a 3-sentence hypothetical answer for the priority segment, embed it, query Chroma with `k=6` + signal tags.
+3. **HyDE pass 1 — broad retrieval** — write a 3-sentence hypothetical answer for the priority segment, search the knowledge base with `k=6` + signal tags.
 4. **Self-consistency vote** — fire the candidate-cause prompt in parallel: **1 run** at temp 0.3 in quick mode, **3 runs** at temps 0.2 / 0.5 / 0.7 in deep mode (each gets a different Gemini key via the round-robin factory). In deep mode, keep only causes appearing in ≥2 of 3 runs; in quick mode the single run's causes pass through unvoted.
 5. **Per-cause RAG pass** — for each top-3 voted cause, retrieve `k=3` more chunks using the cause text itself as the query.
 6. **Merge citations** — union of LLM-self-cited ids + per-cause retrieval ids.

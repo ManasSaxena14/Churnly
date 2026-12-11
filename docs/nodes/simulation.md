@@ -145,7 +145,7 @@ Try/except. On failure returns `{simulations: {error: str(e)}, lift_percent: 0.0
 
 ## Wall time
 
-3–8 s. RAG queries are local Chroma (1–5 ms each); the bulk is the 10k-sample NumPy draw × 3 strategies.
+3–8 s. RAG queries are local keyword search (1–5 ms each); the bulk is the 10k-sample NumPy draw × 3 strategies.
 
 ## Why fixed seed isn't a problem
 

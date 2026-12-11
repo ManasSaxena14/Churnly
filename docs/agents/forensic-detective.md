@@ -231,7 +231,7 @@ Requirements:
 | Failure | Result |
 |---|---|
 | CSV missing / DuckDB parse error | Returns `{agent, error}`. Whole agent output is an error stub. Diagnosis_merge sees zero causes. |
-| Chroma collection empty | `evidence_block = "(no retrieved frameworks — reason from stats alone)"`. No citations. |
+| Knowledge base returns nothing | `evidence_block = "(no retrieved frameworks — reason from stats alone)"`. No citations. |
 | All 3 self-consistency runs fail | Raises `RuntimeError("All self-consistency runs failed: ...")` — caught by outer try/except, returns error stub. |
 | 1-2 of 3 runs fail | Vote falls back to top-3 by max-confidence; `consensus_metadata.fallback_used = True`; surviving run errors recorded under `partial_failures`. |
 | LLM returns invalid JSON | `safe_llm_invoke` raises `ValueError`. Caught per-run. |
@@ -242,9 +242,9 @@ Requirements:
 
 Quick mode: ~5–10 s total on Render free tier (fast-tier model, single run, no thread-pool). Deep mode: 40–60 s. Deep-mode breakdown:
 - HyDE: 1–3 s
-- Broad RAG: ~1 s (local Chroma)
+- Broad RAG: ~1 s (local keyword search)
 - 3× self-consistency (parallel): 30–50 s (max of three concurrent Gemini structured-output calls)
-- Per-cause RAG: ~2 s (3 Chroma queries)
+- Per-cause RAG: ~2 s (3 knowledge-base queries)
 - Aggregation + citation merge: <100 ms
 
 In deep mode the dominant cost is the parallel Gemini block — adding more keys won't reduce it (it's max-bound, not sum-bound); shrinking the prompt or output schema would. Quick mode is disproportionately faster than "1/3 of deep mode" because `gemini-3.1-flash-lite` is also simply much faster per call than the deep-tier model on structured output (bench: ~2s vs 130s+ for an equivalent 4k-token call).

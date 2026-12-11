@@ -42,7 +42,7 @@ Wall time depends on the questionnaire's `analysis_depth` toggle: **quick** (~2�
 | Nodes | `backend/app/graph/nodes/*.py` | One file per node. Some are thin wrappers around an agent. |
 | Agents | `backend/app/graph/agents/{discovery,execution}/*.py` | LLM-driven reasoning units called by node wrappers. |
 | LLM factory | `backend/app/config.py` | Round-robin key pool + failover for Gemini and Groq. |
-| RAG | `backend/app/rag/{corpus_data,ingest,store,hyde}.py` | Chroma-backed retrieval with HyDE + signal-boosted scoring. |
+| RAG | `backend/app/rag/{corpus_data,store,hyde}.py` | BM25 keyword retrieval with HyDE + signal-boosted scoring. |
 | SSE infra | `backend/app/shared.py` + `backend/app/graph/stream_utils.py` | `active_streams` dict (append-only event history + subscriber wake signals); `push_event()` / `push_progress()` broadcast events to every open connection. |
 
 ---
@@ -219,11 +219,11 @@ On critic-retry the HITL node short-circuits: it reuses the prior answers from s
 
 - **DuckDB** — reads any CSV without writing schema. Used in `input_ingest`, `data_audit`, `feature_engineering`, `behavioral_map`.
 - **lifelines** — Kaplan-Meier + CoxPH. `feature_engineering` fits the CoxPH model and extracts top-5 hazard drivers; `behavioral_map` fits KM for the survival curve.
-- **Chroma** — vector DB for the retention-framework corpus. Default embedder `all-MiniLM-L6-v2`. Persistent on disk at `backend/app/rag/chroma_db/`.
+- **BM25** — keyword search over the retention-framework corpus, built in memory at startup.
 - **Gemini** — discovery + architect. `forensic_detective`, `pattern_matcher`, `professional_skeptic`, `strategy_skeptic`, `adaptive_hitl`, `strategy_critic`, `execution_architect`, HyDE. Fast tier (`gemini-3.1-flash-lite`) by default; reasoning-heavy nodes promote to the deep tier (`gemini-3-flash-preview`) when `questionnaire.analysis_depth == "deep"`. Round-robins across `GOOGLE_API_KEY[_1..32]`. See [llm-factory.md](./llm-factory.md).
 - **Groq** — strategy agents. `unit_economist`, `jtbd_specialist`, `growth_hacker` on `openai/gpt-oss-120b`. Round-robins across `GROQ_API_KEY[_1..32]`.
 - **Inngest** — durable background job runner. Decouples the slow LangGraph stream from the API request that started it.
-- **Render** — production host. Free tier is constrained on RSS, which is why the retry loops are disabled and why `app/main.py` symlinks `~/.cache/chroma` to the project dir so the ONNX cache survives cold starts.
+- **Render** — production host. Free tier is constrained on RSS, which is why the retry loops are disabled.
 
 ---
 

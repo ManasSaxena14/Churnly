@@ -222,7 +222,7 @@ Three callers retrieve from the knowledge base:
 - **competitor_research** — if the churn-destination questionnaire answer signals a competitor loss, matches against ~40 known competitors (Slack/Teams, HubSpot/Salesforce, Notion/Confluence, Asana/Jira/Linear, …), retrieves k=4 chunks tagged `competitor_positioning`, and parses `Counter-play:` markers into actionable counter-positioning items.
 - **simulation** — per strategy, retrieves k=2 chunks and regex-extracts lift ranges (`10-15%`, `8 pp`) to seed Monte Carlo μ. Falls back to the LLM's self-reported lift only if no citable prior is found in the corpus.
 
-All retrievals get a `+0.05` score boost per matching signal tag (e.g. `30_day_cliff`, `low_integration`, `competitor_threat`). Corpus lives in [`backend/app/rag/corpus_data.py`](./backend/app/rag/corpus_data.py). Retrieval is BM25 keyword search by default: on the 66-document corpus it scored 83% on-topic top-3 precision vs 62% for MiniLM embeddings, loads instantly and needs no model in memory (the free 512 MB host was OOM-killing the embedding model). `RAG_BACKEND=embeddings` switches to Chroma + MiniLM.
+All retrievals get a `+0.05` score boost per matching signal tag (e.g. `30_day_cliff`, `low_integration`, `competitor_threat`). Corpus lives in [`backend/app/rag/corpus_data.py`](./backend/app/rag/corpus_data.py). Retrieval is BM25 keyword search by default: on the 66-document corpus it scored 83% on-topic top-3 precision vs 62% for MiniLM embeddings, loads instantly and needs no model in memory (the free 512 MB host was OOM-killing the embedding model).
 
 ```mermaid
 flowchart LR
@@ -298,7 +298,7 @@ Full detail in [docs/ui-flow.md](./docs/ui-flow.md).
 | LLMs      | Google Gemini (fast tier + deep tier, selected per `analysis_depth`), Groq `openai/gpt-oss-120b` (strategy + critic) |
 | Data      | DuckDB (CSV parsing), Pandas, NumPy, SciPy (two-proportion z-tests + Benjamini-Hochberg), lifelines (KM + CoxPH) |
 | Observability | Per-run metrics over SSE, optional Langfuse tracing |
-| RAG       | BM25 over a curated 66-doc corpus + signal boost (optional ChromaDB/MiniLM backend)    |
+| RAG       | BM25 over a curated 66-doc corpus + signal boost                                       |
 | Transport | Server-Sent Events (SSE), broadcast + replay model — refresh-safe                      |
 
 ---

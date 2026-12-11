@@ -1,6 +1,6 @@
 # RAG Layer
 
-Chroma-backed retention-framework retrieval used by three callers:
+Keyword-search retention-framework retrieval used by three callers:
 - `forensic_detective` — broad HyDE-anchored pass + per-cause focused pass.
 - `competitor_research` — competitor-positioning pass (only when `churn_destination` matches a known competitor).
 - `simulation` — lift-prior pass (extract `10–15%` lift numbers from retrieved text to seed Monte Carlo μ).
@@ -12,8 +12,7 @@ Strategy agents do **not** retrieve from RAG directly — they receive the merge
 | File | Role |
 |---|---|
 | [`backend/app/rag/corpus_data.py`](../backend/app/rag/corpus_data.py) | The corpus — a Python list of `{id, text, metadata}` chunks. |
-| [`backend/app/rag/store.py`](../backend/app/rag/store.py) | Chroma client, collection, `retrieve()` with signal boost. |
-| [`backend/app/rag/ingest.py`](../backend/app/rag/ingest.py) | `python -m app.rag.ingest` — wipes and reloads the collection. |
+| [`backend/app/rag/store.py`](../backend/app/rag/store.py) | BM25 index and `retrieve()` with signal boost. |
 | [`backend/app/rag/hyde.py`](../backend/app/rag/hyde.py) | HyDE wrapper — see [rag/hyde.md](./rag/hyde.md). |
 
 ## Corpus
@@ -37,19 +36,9 @@ Each chunk:
 
 `signals` is a comma-separated list of semantic tags that describe which observed data patterns the chunk is most relevant to. Competitor-positioning chunks include `Counter-play:` markers in the text that `competitor_research` parses into discrete counter-positioning items.
 
-## Vector store
+## Search method
 
-```python
-chromadb.PersistentClient(path="app/rag/chroma_db")
-collection = client.get_or_create_collection(
-    name="retention_knowledge",
-    metadata={"hnsw:space": "cosine"},
-)
-```
-
-- **Embedder:** Chroma's default `all-MiniLM-L6-v2`. 80 MB ONNX bundle downloaded on first use; on Render, `app/main.py` symlinks `~/.cache/chroma` to the project's `backend/app/rag/onnx_cache/` so the cache survives cold starts.
-- **Persistence:** on-disk at `backend/app/rag/chroma_db/`.
-- **Telemetry:** `anonymized_telemetry=False`.
+BM25 keyword search, built in memory at startup in milliseconds. No model, no vector database, no files to load, so it starts instantly and fits the 512 MB free host. Scores are relative (best match = 1) plus a `+0.05` boost per matching signal tag.
 
 ## Retrieval API
 
@@ -172,10 +161,9 @@ Result: `forensic_detective_output.citations = {cause: [chunk_id, ...]}` — the
 
 | Change | Steps |
 |---|---|
-| Add a new chunk | Append to `CORPUS` with a unique `id`, set `signals` to whatever data patterns it answers to. Re-run `python -m app.rag.ingest`. |
-| Add a new signal tag | (1) Add it to `metadata.signals` on relevant chunks. (2) Teach `_derive_signals()` in `forensic_detective.py` to emit it when the matching stat pattern appears (e.g. plan-tier disparity → `plan_tier_churn`). Re-ingest. |
-| Add a new known competitor | Extend `KNOWN_COMPETITORS` in `app/graph/nodes/competitor_research.py`. Add corresponding `topic: competitor_positioning` chunks to `corpus_data.py` with a `Counter-play:` marker. Re-ingest. |
-| Swap embedder | Pass `embedding_function` to `get_or_create_collection()`. Will require re-ingest. |
+| Add a new chunk | Append to `CORPUS` with a unique `id`, set `signals` to whatever data patterns it answers to. |
+| Add a new signal tag | (1) Add it to `metadata.signals` on relevant chunks. (2) Teach `_derive_signals()` in `forensic_detective.py` to emit it when the matching stat pattern appears (e.g. plan-tier disparity → `plan_tier_churn`). |
+| Add a new known competitor | Extend `KNOWN_COMPETITORS` in `app/graph/nodes/competitor_research.py`. Add corresponding `topic: competitor_positioning` chunks to `corpus_data.py` with a `Counter-play:` marker. |
 | Use RAG from a strategy agent | Import `from app.rag.store import retrieve as rag_retrieve`. The query → retrieve → evidence_block → cited JSON pattern is portable. |
 
 ## Operations
